@@ -212,10 +212,8 @@
   "ok": true
  },
  "Meesho": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-11-28T15:22:37+00:00",
-  "fails": 2,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
   "fails": 0,
@@ -246,10 +244,8 @@
   "ok": true
  },
  "Netomi": {
-  "error": "ConnectTimeout: _ssl.c:1011: The handshake operation timed out",
-  "failing_since": "2026-11-28T15:32:38+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nike": {
   "fails": 0,
