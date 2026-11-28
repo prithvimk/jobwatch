@@ -180,10 +180,8 @@
   "ok": true
  },
  "JPMC": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-11-28T15:22:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Johnson & Johnson": {
   "fails": 0,
@@ -216,7 +214,7 @@
  "Meesho": {
   "error": "ReadTimeout: The read operation timed out",
   "failing_since": "2026-11-28T15:22:37+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Microsoft": {
@@ -228,10 +226,8 @@
   "ok": true
  },
  "Mindtickle": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-11-28T15:22:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Moody's": {
   "fails": 0,
@@ -250,8 +246,10 @@
   "ok": true
  },
  "Netomi": {
-  "fails": 0,
-  "ok": true
+  "error": "ConnectTimeout: _ssl.c:1011: The handshake operation timed out",
+  "failing_since": "2026-11-28T15:32:38+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Nike": {
   "fails": 0,
