@@ -364,10 +364,8 @@
   "ok": true
  },
  "Teradata": {
-  "error": "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://careers.teradata.com/graphql'\nFor more information check: https://developer.mozilla.org/en-US/",
-  "failing_since": "2026-11-29T16:52:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Twilio": {
   "fails": 0,
