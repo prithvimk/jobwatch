@@ -252,8 +252,10 @@
   "ok": true
  },
  "Nomura": {
-  "fails": 0,
-  "ok": true
+  "error": "RemoteProtocolError: Server disconnected without sending a response.",
+  "failing_since": "2026-11-29T13:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Northern Trust": {
   "fails": 0,
