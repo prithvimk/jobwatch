@@ -304,8 +304,10 @@
   "ok": true
  },
  "Rubrik": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+  "failing_since": "2026-11-29T16:12:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "S&P Global": {
   "fails": 0,
