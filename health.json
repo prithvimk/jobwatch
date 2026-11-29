@@ -32,10 +32,8 @@
   "ok": true
  },
  "BNY": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-11-29T19:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bank of America": {
   "fails": 0,
