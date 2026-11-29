@@ -288,8 +288,10 @@
   "ok": true
  },
  "Qualcomm": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+  "failing_since": "2026-11-29T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Razorpay": {
   "fails": 0,
