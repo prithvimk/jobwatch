@@ -31593,6 +31593,10 @@
      "req": "Ugo (GTM_AMER L6 AMER US COMM CNTL#23652)",
      "status": "baseline"
     },
+    "8396130": {
+     "first_seen": "2026-11-30T17:52:38+00:00",
+     "status": "filtered"
+    },
     "8397865": {
      "first_seen": "2026-11-25T05:52:36+00:00",
      "status": "baseline"
@@ -31929,6 +31933,11 @@
      "first_seen": "2026-11-21T20:12:36+00:00",
      "req": "P75544",
      "status": "baseline"
+    },
+    "7572514": {
+     "first_seen": "2026-11-30T17:52:38+00:00",
+     "req": "P75800",
+     "status": "filtered"
     },
     "7611263": {
      "first_seen": "2026-11-21T20:12:36+00:00",
