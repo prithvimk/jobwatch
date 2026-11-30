@@ -415,4 +415,8 @@ boards:
     careers_url: https://careers.roche.com/global/en/search-results
     hints: {workday: "https://roche.wd3.myworkdayjobs.com/roche-ext"}
     note: "Added 2026-11-27. Phenom front end; apply goes to Workday. Hyderabad, Pune, Chennai"
+  - name: American Express
+    careers_url: https://careers.americanexpress.com/en/sites/CX_1/jobs
+    hints: {oracle: "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"}
+    note: "Added 2026-11-30. careers.americanexpress.com is Oracle Recruiting Cloud on a custom domain (backend egug.fa.us2.oraclecloud.com)"
 # Removed 2026-11-21 at user request: Prodigal (replaced by Bank of America), Zwayam.
