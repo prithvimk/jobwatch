@@ -23698,6 +23698,12 @@
      "first_seen": "2026-11-30T13:32:36+00:00",
      "req": "2032882",
      "status": "screened"
+    },
+    "2032930-1": {
+     "first_seen": "2026-11-30T17:02:36+00:00",
+     "jd_score": 4,
+     "req": "2032930",
+     "status": "filtered"
     }
    }
   },
@@ -57171,6 +57177,12 @@
      "jd_score": 0,
      "req": "R205008",
      "status": "filtered"
+    },
+    "R205012": {
+     "first_seen": "2026-11-30T17:02:36+00:00",
+     "jd_score": 0,
+     "req": "R205012",
+     "status": "filtered"
     }
    }
   },
@@ -77693,6 +77705,10 @@
     "850fe52e-5137-4fbb-966a-ef8e89cf6245": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "8565303f-287a-4000-9230-22c09afdd2aa": {
+     "first_seen": "2026-11-30T17:02:36+00:00",
+     "status": "filtered"
     },
     "86da04ed-74b3-4cde-aa86-98cb580f63a6": {
      "first_seen": "2026-11-26T12:27:36+00:00",
