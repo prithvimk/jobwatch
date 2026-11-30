@@ -31898,6 +31898,10 @@
      "req": "CF1_AMER_TBH#23940",
      "status": "filtered"
     },
+    "8415455": {
+     "first_seen": "2026-11-30T22:42:37+00:00",
+     "status": "filtered"
+    },
     "8416549": {
      "first_seen": "2026-11-26T15:57:36+00:00",
      "status": "filtered"
@@ -31956,6 +31960,14 @@
     },
     "8430128": {
      "first_seen": "2026-11-30T21:32:37+00:00",
+     "status": "filtered"
+    },
+    "8430150": {
+     "first_seen": "2026-11-30T22:42:37+00:00",
+     "status": "filtered"
+    },
+    "8430182": {
+     "first_seen": "2026-11-30T22:42:37+00:00",
      "status": "filtered"
     }
    }
@@ -32137,6 +32149,11 @@
      "first_seen": "2026-11-21T20:12:36+00:00",
      "req": "GCX-CPRMA04IE-Q326",
      "status": "baseline"
+    },
+    "8031207": {
+     "first_seen": "2026-11-30T22:42:37+00:00",
+     "req": "P77407",
+     "status": "filtered"
     },
     "8031260": {
      "first_seen": "2026-11-21T20:12:36+00:00",
@@ -83614,6 +83631,11 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
      "status": "baseline"
+    },
+    "8317310": {
+     "first_seen": "2026-11-30T22:42:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
     },
     "8318509": {
      "first_seen": "2026-11-26T12:27:36+00:00",
