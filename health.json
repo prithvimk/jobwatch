@@ -132,8 +132,10 @@
   "ok": true
  },
  "GSK": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://gsk.wd5.myworkdayjobs.com",
+  "failing_since": "2026-11-30T15:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Glance": {
   "fails": 0,
@@ -188,8 +190,10 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://jj.wd5.myworkdayjobs.com",
+  "failing_since": "2026-11-30T15:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "LSEG": {
   "fails": 0,
@@ -360,8 +364,10 @@
   "ok": true
  },
  "Takeda": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://takeda.wd502.myworkdayjobs.com",
+  "failing_since": "2026-11-30T15:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Target": {
   "fails": 0,
