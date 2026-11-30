@@ -144,10 +144,8 @@
   "ok": true
  },
  "Goldman Sachs": {
-  "error": "ConnectTimeout: _ssl.c:1011: The handshake operation timed out",
-  "failing_since": "2026-11-30T14:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Groww": {
   "fails": 0,
