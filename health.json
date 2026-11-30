@@ -228,10 +228,8 @@
   "ok": true
  },
  "Mindtickle": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-11-30T20:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Moody's": {
   "fails": 0,
@@ -250,10 +248,8 @@
   "ok": true
  },
  "Netomi": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-11-30T20:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nike": {
   "fails": 0,
