@@ -25244,6 +25244,12 @@
      "req": "261001424",
      "status": "baseline"
     },
+    "261001427": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "jd_score": 0,
+     "req": "261001427",
+     "status": "filtered"
+    },
     "261001464": {
      "first_seen": "2026-11-21T16:10:33+00:00",
      "req": "261001464",
@@ -40057,6 +40063,30 @@
      "req": "R0457628",
      "status": "filtered"
     },
+    "R0457629": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "jd_score": 0,
+     "req": "R0457629",
+     "status": "filtered"
+    },
+    "R0457630": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "jd_score": 0,
+     "req": "R0457630",
+     "status": "filtered"
+    },
+    "R0457631": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "jd_score": 0,
+     "req": "R0457631",
+     "status": "filtered"
+    },
+    "R0457633": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "jd_score": 0,
+     "req": "R0457633",
+     "status": "filtered"
+    },
     "R0457665": {
      "first_seen": "2026-11-21T17:56:03+00:00",
      "req": "R0457665",
@@ -40748,6 +40778,11 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "Cannon Street Office",
      "status": "baseline"
+    },
+    "J70717-1": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "req": "FIL Bengaluru Office",
+     "status": "screened"
     },
     "J70844": {
      "first_seen": "2026-11-26T07:47:37+00:00",
@@ -43222,6 +43257,12 @@
      "first_seen": "2026-11-27T06:22:37+00:00",
      "req": "R5058285",
      "status": "baseline"
+    },
+    "R5058293-2": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "jd_score": 0,
+     "req": "R5058293",
+     "status": "filtered"
     },
     "R5058359-2": {
      "first_seen": "2026-11-27T06:22:37+00:00",
@@ -54840,6 +54881,12 @@
      "first_seen": "2026-11-27T06:42:37+00:00",
      "req": "R428291",
      "status": "baseline"
+    },
+    "R428379": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "jd_score": 3,
+     "req": "R428379",
+     "status": "filtered"
     },
     "R428390-1": {
      "first_seen": "2026-11-27T06:42:37+00:00",
@@ -89012,6 +89059,11 @@
      "first_seen": "2026-11-26T05:37:37+00:00",
      "req": "R-2694951",
      "status": "baseline"
+    },
+    "R-2696001": {
+     "first_seen": "2026-11-30T11:02:37+00:00",
+     "req": "R-2696001",
+     "status": "filtered"
     },
     "R-2696006": {
      "first_seen": "2026-11-26T05:37:37+00:00",
