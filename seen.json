@@ -71531,6 +71531,11 @@
      "req": "52465",
      "status": "baseline"
     },
+    "52570": {
+     "first_seen": "2026-12-01T14:42:37+00:00",
+     "req": "52570",
+     "status": "filtered"
+    },
     "52600": {
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "52600",
@@ -85139,6 +85144,11 @@
      "req": "See Opening ID",
      "status": "baseline"
     },
+    "8201690": {
+     "first_seen": "2026-12-01T14:42:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
     "8201702": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
@@ -94366,6 +94376,12 @@
      "first_seen": "2026-11-30T10:02:37+00:00",
      "req": "R-588482",
      "status": "screened"
+    },
+    "R-588485-1": {
+     "first_seen": "2026-12-01T14:42:37+00:00",
+     "jd_score": 0,
+     "req": "R-588485",
+     "status": "filtered"
     },
     "R-588651": {
      "first_seen": "2026-12-01T07:12:37+00:00",
