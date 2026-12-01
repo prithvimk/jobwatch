@@ -87620,6 +87620,11 @@
      "req": "See Opening ID",
      "status": "baseline"
     },
+    "8415328": {
+     "first_seen": "2026-12-01T18:52:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
     "8415333": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
@@ -97360,6 +97365,11 @@
     "5307787007": {
      "first_seen": "2026-11-24T08:57:37+00:00",
      "req": "260722_I81597",
+     "status": "filtered"
+    },
+    "5308657007": {
+     "first_seen": "2026-12-01T18:52:36+00:00",
+     "req": "261124_T61042",
      "status": "filtered"
     },
     "5308660007": {
