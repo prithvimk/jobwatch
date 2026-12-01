@@ -33235,6 +33235,14 @@
      "first_seen": "2026-11-30T11:12:37+00:00",
      "status": "filtered"
     },
+    "8419924": {
+     "first_seen": "2026-12-01T22:42:36+00:00",
+     "status": "filtered"
+    },
+    "8419926": {
+     "first_seen": "2026-12-01T22:42:36+00:00",
+     "status": "filtered"
+    },
     "8430128": {
      "first_seen": "2026-11-30T21:32:37+00:00",
      "status": "filtered"
@@ -33249,6 +33257,11 @@
     },
     "8430182": {
      "first_seen": "2026-11-30T22:42:37+00:00",
+     "status": "filtered"
+    },
+    "8433972": {
+     "first_seen": "2026-12-01T22:42:36+00:00",
+     "req": "GTM_2027Plan_AMER US NMD E SE#24877",
      "status": "filtered"
     }
    }
