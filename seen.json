@@ -61038,6 +61038,11 @@
      "req": "JR047215",
      "status": "filtered"
     },
+    "JR047248": {
+     "first_seen": "2026-12-01T04:32:37+00:00",
+     "req": "JR047248",
+     "status": "filtered"
+    },
     "PT-JR037393-1": {
      "first_seen": "2026-11-21T17:49:26+00:00",
      "req": "PT-JR037393",
