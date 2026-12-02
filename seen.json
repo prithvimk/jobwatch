@@ -50851,6 +50851,12 @@
      "req": "65145",
      "status": "baseline"
     },
+    "563774612557539": {
+     "first_seen": "2026-12-02T21:32:36+00:00",
+     "jd_score": 0,
+     "req": "65165",
+     "status": "filtered"
+    },
     "563774612558842": {
      "first_seen": "2026-11-30T21:32:37+00:00",
      "req": "65194",
@@ -87514,6 +87520,11 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
      "status": "baseline"
+    },
+    "8107136": {
+     "first_seen": "2026-12-02T21:32:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
     },
     "8109607": {
      "first_seen": "2026-11-26T12:27:36+00:00",
