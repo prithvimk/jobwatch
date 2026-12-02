@@ -24,8 +24,10 @@
   "ok": true
  },
  "Apollo": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://athene.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-02T06:52:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AstraZeneca": {
   "fails": 0,
