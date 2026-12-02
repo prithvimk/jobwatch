@@ -248,8 +248,10 @@
   "ok": true
  },
  "Netomi": {
-  "fails": 0,
-  "ok": true
+  "error": "HTTPStatusError: Server error '502 Bad Gateway' for url 'https://api.lever.co/v0/postings/netomi?mode=json'\nFor more information check: https://developer.mozilla.org/e",
+  "failing_since": "2026-12-02T03:12:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Nike": {
   "fails": 0,
