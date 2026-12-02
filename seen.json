@@ -57636,6 +57636,11 @@
      "jd_score": 0,
      "req": "R-113809",
      "status": "filtered"
+    },
+    "R-114417-2": {
+     "first_seen": "2026-12-02T23:02:36+00:00",
+     "req": "R-114417",
+     "status": "filtered"
     }
    }
   },
