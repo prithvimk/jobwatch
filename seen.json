@@ -42234,6 +42234,11 @@
      "req": "R0457667",
      "status": "filtered"
     },
+    "R0457706": {
+     "first_seen": "2026-12-02T05:52:37+00:00",
+     "req": "R0457706",
+     "status": "filtered"
+    },
     "R0457777": {
      "first_seen": "2026-11-26T13:02:36+00:00",
      "req": "R0457777",
@@ -43052,6 +43057,11 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "Gurgaon Office",
      "status": "baseline"
+    },
+    "J72213-1": {
+     "first_seen": "2026-12-02T05:52:37+00:00",
+     "req": "Gurgaon Office",
+     "status": "filtered"
     },
     "J72790-1": {
      "first_seen": "2026-11-27T07:22:37+00:00",
@@ -57088,6 +57098,12 @@
      "first_seen": "2026-12-01T13:52:37+00:00",
      "jd_score": 0,
      "req": "R0124706",
+     "status": "filtered"
+    },
+    "R0124708": {
+     "first_seen": "2026-12-02T05:52:37+00:00",
+     "jd_score": 0,
+     "req": "R0124708",
      "status": "filtered"
     },
     "R0124726": {
@@ -79490,6 +79506,11 @@
      "first_seen": "2026-11-21T11:59:32+00:00",
      "status": "baseline"
     },
+    "327d0c5d-b58f-4ed3-8df7-555b7ee39a91": {
+     "alerted_at": "2026-12-02T05:58:11+00:00",
+     "first_seen": "2026-12-02T05:52:37+00:00",
+     "status": "alerted"
+    },
     "36f89b00-2010-4d23-aae3-17a2f53d9eaa": {
      "alerted_at": "2026-11-24T10:44:39+00:00",
      "first_seen": "2026-11-24T10:42:36+00:00",
@@ -79572,6 +79593,10 @@
     "ae7aa8a8-1f60-45f2-ac9d-09b48d4adbef": {
      "first_seen": "2026-11-21T11:59:32+00:00",
      "status": "baseline"
+    },
+    "b0ece9d4-b18a-4847-aa25-7b7b05982961": {
+     "first_seen": "2026-12-02T05:52:37+00:00",
+     "status": "screened"
     },
     "b2201b5e-1e96-497a-962c-bca1768f75fd": {
      "first_seen": "2026-11-21T11:59:32+00:00",
