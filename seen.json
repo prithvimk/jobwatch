@@ -70446,6 +70446,12 @@
      "req": "REQ-10093775",
      "status": "filtered"
     },
+    "REQ-10093810-1": {
+     "first_seen": "2026-12-02T16:22:37+00:00",
+     "jd_score": 0,
+     "req": "REQ-10093810",
+     "status": "filtered"
+    },
     "REQ-10093816": {
      "first_seen": "2026-12-02T16:12:37+00:00",
      "jd_score": 0,
@@ -83807,6 +83813,10 @@
     "be15bb2b-f43e-427a-9c59-9d09eab48d66": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "be406932-652d-4967-aa7d-47e74cf583dd": {
+     "first_seen": "2026-12-02T16:22:37+00:00",
+     "status": "filtered"
     },
     "be98e986-1fef-4ea9-8921-442137354ed8": {
      "first_seen": "2026-11-26T12:27:36+00:00",
