@@ -116,10 +116,8 @@
   "ok": true
  },
  "Fidelity International": {
-  "error": "WorkdayError: HTTP 429 from https://fil.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-02T22:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Franklin Templeton": {
   "fails": 0,
@@ -306,10 +304,8 @@
   "ok": true
  },
  "Roche": {
-  "error": "WorkdayError: HTTP 429 from https://roche.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-02T22:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Rubrik": {
   "fails": 0,
