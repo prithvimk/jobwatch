@@ -216,10 +216,8 @@
   "ok": true
  },
  "Meesho": {
-  "error": "HTTPStatusError: Server error '502 Bad Gateway' for url 'https://api.lever.co/v0/postings/meesho?mode=json'\nFor more information check: https://developer.mozilla.org/e",
-  "failing_since": "2026-12-02T17:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
   "fails": 0,
