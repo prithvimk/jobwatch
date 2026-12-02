@@ -96,10 +96,8 @@
   "ok": true
  },
  "Deutsche Bank": {
-  "error": "WorkdayError: HTTP 429 from https://db.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-02T17:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Eightfold AI": {
   "fails": 0,
