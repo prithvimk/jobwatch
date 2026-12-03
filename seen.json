@@ -41824,6 +41824,11 @@
      "req": "FEQ427R382",
      "status": "baseline"
     },
+    "8934249002": {
+     "first_seen": "2026-12-03T16:52:37+00:00",
+     "req": "FEQ128R191",
+     "status": "filtered"
+    },
     "8934786002": {
      "first_seen": "2026-11-21T11:59:32+00:00",
      "req": "FEQ128R96",
@@ -42157,6 +42162,11 @@
     "8969701002": {
      "first_seen": "2026-12-03T05:12:37+00:00",
      "req": "SLSQ128R302",
+     "status": "filtered"
+    },
+    "8970734002": {
+     "first_seen": "2026-12-03T16:52:37+00:00",
+     "req": "FEQ128R73",
      "status": "filtered"
     }
    }
@@ -98338,6 +98348,13 @@
      "jd_score": 0,
      "req": "REF091121W",
      "status": "filtered"
+    },
+    "REF091202W": {
+     "first_seen": "2026-12-03T16:52:37+00:00",
+     "jd_score": 12,
+     "req": "REF091202W",
+     "status": "screened",
+     "via": "jd"
     }
    }
   },
