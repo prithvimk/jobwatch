@@ -36817,6 +36817,11 @@
      "first_seen": "2026-12-01T21:07:36+00:00",
      "req": "P79022",
      "status": "filtered"
+    },
+    "8439585": {
+     "first_seen": "2026-12-03T18:42:37+00:00",
+     "req": "P79300",
+     "status": "filtered"
     }
    }
   },
@@ -91098,6 +91103,11 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
      "status": "baseline"
+    },
+    "8223113": {
+     "first_seen": "2026-12-03T18:42:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
     },
     "8223712": {
      "first_seen": "2026-11-26T12:27:36+00:00",
