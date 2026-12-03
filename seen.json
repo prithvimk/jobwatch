@@ -29405,6 +29405,12 @@
      "req": "261006947",
      "status": "filtered"
     },
+    "261006948": {
+     "first_seen": "2026-12-03T13:52:37+00:00",
+     "jd_score": 0,
+     "req": "261006948",
+     "status": "filtered"
+    },
     "261006949": {
      "first_seen": "2026-12-03T07:12:37+00:00",
      "jd_score": 0,
@@ -46775,6 +46781,11 @@
      "first_seen": "2026-12-01T06:02:37+00:00",
      "jd_score": 0,
      "req": "R4050249",
+     "status": "filtered"
+    },
+    "R4050352-1": {
+     "first_seen": "2026-12-03T13:52:37+00:00",
+     "req": "R4050352",
      "status": "filtered"
     },
     "R4050400": {
@@ -76203,6 +76214,11 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "Macro & Alternatives Trade Support Associate_6143",
      "status": "baseline"
+    },
+    "8960110002": {
+     "first_seen": "2026-12-03T13:52:37+00:00",
+     "req": "Intl Trade Support Analyst _6158",
+     "status": "filtered"
     }
    }
   },
@@ -88771,6 +88787,11 @@
      "first_seen": "2026-12-03T07:32:37+00:00",
      "jd_score": 0,
      "req": "R-801784",
+     "status": "filtered"
+    },
+    "R-801799": {
+     "first_seen": "2026-12-03T13:52:37+00:00",
+     "req": "R-801799",
      "status": "filtered"
     },
     "R-801815": {
