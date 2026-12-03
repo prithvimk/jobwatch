@@ -25608,6 +25608,11 @@
      "req": "2030036",
      "status": "filtered"
     },
+    "2030040-1": {
+     "first_seen": "2026-12-03T10:52:36+00:00",
+     "req": "2030040",
+     "status": "filtered"
+    },
     "2030055": {
      "first_seen": "2026-11-21T16:10:33+00:00",
      "req": "2030055",
@@ -43666,6 +43671,11 @@
      "req": "R0454541",
      "status": "baseline"
     },
+    "R0454918-1": {
+     "first_seen": "2026-12-03T10:52:36+00:00",
+     "req": "R0454918",
+     "status": "filtered"
+    },
     "R0454968-1": {
      "first_seen": "2026-11-21T17:56:03+00:00",
      "req": "R0454968",
@@ -55020,6 +55030,12 @@
      "jd_score": 0,
      "req": "JR0289686",
      "status": "filtered"
+    },
+    "JR0289719": {
+     "first_seen": "2026-12-03T10:52:36+00:00",
+     "jd_score": 0,
+     "req": "JR0289719",
+     "status": "filtered"
     }
    }
   },
@@ -55392,6 +55408,12 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "R-15867",
      "status": "baseline"
+    },
+    "R-15871-1": {
+     "first_seen": "2026-12-03T10:52:36+00:00",
+     "jd_score": 0,
+     "req": "R-15871",
+     "status": "filtered"
     },
     "R-15890": {
      "first_seen": "2026-12-01T06:42:37+00:00",
@@ -70981,6 +71003,12 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "R162418",
      "status": "baseline"
+    },
+    "R162431-1": {
+     "first_seen": "2026-12-03T10:52:36+00:00",
+     "jd_score": 0,
+     "req": "R162431",
+     "status": "filtered"
     },
     "R162447-1": {
      "first_seen": "2026-11-30T05:32:37+00:00",
@@ -92366,6 +92394,11 @@
      "req": "See Opening ID",
      "status": "filtered"
     },
+    "8430966": {
+     "first_seen": "2026-12-03T10:52:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
     "8432344": {
      "first_seen": "2026-12-02T01:42:37+00:00",
      "req": "See Opening ID",
@@ -93694,6 +93727,12 @@
      "first_seen": "2026-11-27T06:42:37+00:00",
      "req": "R0190292",
      "status": "baseline"
+    },
+    "R0190560": {
+     "first_seen": "2026-12-03T10:52:36+00:00",
+     "jd_score": 2,
+     "req": "R0190560",
+     "status": "filtered"
     },
     "R0190760": {
      "first_seen": "2026-11-27T06:42:37+00:00",
