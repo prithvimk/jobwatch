@@ -40,8 +40,10 @@
   "ok": true
  },
  "Bank of America": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ghr.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T11:52:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Barclays": {
   "fails": 0,
@@ -180,8 +182,10 @@
   "ok": true
  },
  "Invesco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T11:52:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "JPMC": {
   "fails": 0,
