@@ -97975,6 +97975,18 @@
      "req": "R0189845",
      "status": "filtered"
     },
+    "R0189846": {
+     "first_seen": "2026-12-07T08:22:37+00:00",
+     "jd_score": 2,
+     "req": "R0189846",
+     "status": "filtered"
+    },
+    "R0189847": {
+     "first_seen": "2026-12-07T08:22:37+00:00",
+     "jd_score": 2,
+     "req": "R0189847",
+     "status": "filtered"
+    },
     "R0190051": {
      "first_seen": "2026-12-07T08:12:37+00:00",
      "req": "R0190051",
@@ -102165,6 +102177,11 @@
      "req": "REF091202W",
      "status": "screened",
      "via": "jd"
+    },
+    "REF091369W": {
+     "first_seen": "2026-12-07T08:22:37+00:00",
+     "req": "REF091369W",
+     "status": "filtered"
     }
    }
   },
