@@ -172,10 +172,8 @@
   "ok": true
  },
  "Intel": {
-  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-07T12:12:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Intuit": {
   "fails": 0,
@@ -214,10 +212,8 @@
   "ok": true
  },
  "Mastercard": {
-  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-07T12:12:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Meesho": {
   "fails": 0,
@@ -352,8 +348,10 @@
   "ok": true
  },
  "State Street": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T12:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Stripe": {
   "fails": 0,
