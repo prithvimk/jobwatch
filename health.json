@@ -116,10 +116,8 @@
   "ok": true
  },
  "Fidelity International": {
-  "error": "WorkdayError: HTTP 429 from https://fil.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-07T19:47:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Franklin Templeton": {
   "fails": 0,
