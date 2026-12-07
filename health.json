@@ -48,8 +48,10 @@
   "ok": true
  },
  "BlackRock": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://blackrock.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T10:12:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Blackstone": {
   "fails": 0,
@@ -220,10 +222,8 @@
   "ok": true
  },
  "Microsoft": {
-  "error": "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
-  "failing_since": "2026-12-07T10:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Millennium": {
   "fails": 0,
