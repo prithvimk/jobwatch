@@ -47531,6 +47531,11 @@
      "req": "R33566",
      "status": "baseline"
     },
+    "R33573": {
+     "first_seen": "2026-12-07T17:12:37+00:00",
+     "req": "R33573",
+     "status": "filtered"
+    },
     "R33576": {
      "first_seen": "2026-11-25T10:27:36+00:00",
      "jd_score": 0,
@@ -50928,6 +50933,12 @@
      "first_seen": "2026-12-07T15:42:36+00:00",
      "jd_score": 1,
      "req": "R5060995",
+     "status": "filtered"
+    },
+    "R5061138-1": {
+     "first_seen": "2026-12-07T17:12:37+00:00",
+     "jd_score": 0,
+     "req": "R5061138",
      "status": "filtered"
     }
    }
