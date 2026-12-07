@@ -4,8 +4,10 @@
   "ok": true
  },
  "Adobe": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-07T11:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AlphaGrep": {
   "fails": 0,
@@ -72,8 +74,10 @@
   "ok": true
  },
  "Citi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-07T11:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Cloudflare": {
   "fails": 0,
@@ -124,8 +128,10 @@
   "ok": true
  },
  "GE HealthCare": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gehc.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-07T11:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GE Vernova": {
   "fails": 0,
@@ -272,8 +278,10 @@
   "ok": true
  },
  "P&G": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://pg.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-07T11:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "PayPal": {
   "fails": 0,
@@ -380,8 +388,10 @@
   "ok": true
  },
  "Vanguard": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-07T11:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Visa": {
   "fails": 0,
