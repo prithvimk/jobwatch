@@ -20,8 +20,10 @@
   "ok": true
  },
  "Amgen": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T10:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Apollo": {
   "fails": 0,
@@ -40,8 +42,10 @@
   "ok": true
  },
  "Bank of America": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ghr.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T10:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Barclays": {
   "fails": 0,
@@ -116,8 +120,10 @@
   "ok": true
  },
  "Fidelity International": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://fil.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-07T10:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Franklin Templeton": {
   "fails": 0,
@@ -276,8 +282,10 @@
   "ok": true
  },
  "PayPal": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T10:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Pfizer": {
   "fails": 0,
@@ -384,8 +392,10 @@
   "ok": true
  },
  "Visa": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-07T10:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Walmart Global Tech": {
   "fails": 0,
