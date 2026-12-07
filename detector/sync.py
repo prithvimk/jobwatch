@@ -144,6 +144,7 @@ def sync() -> int:
     print(f"screening: {'on' if ok else 'off (' + why + ')'}")
     rc = detector.run(None, dry_run=False, screen_roles=ok)
     send_digest()
+    ledger.pull()  # taps made during the pass (passes take minutes), so reminders and the status page see them
     try:
         remind.run()  # closing-date reminders, 5-day follow-ups, Sunday lists
     except Exception as e:  # a reminder bug must not stop state from being committed

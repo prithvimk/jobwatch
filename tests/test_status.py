@@ -78,6 +78,18 @@ def test_buttons_use_reply_topic(env, monkeypatch):
     assert 'REPLY="https://ntfy.sh/secret-topic-reply"' in status.build(NOW)
 
 
+def test_clicks_stay_sent_until_the_reply_topic_is_read(env):
+    # the page is rewritten at the end of a pass, but taps are read at its start and end: a click
+    # made after the last read must still show as sent, so the page compares against READ, not GENERATED
+    seed(env)
+    assert "READ=0," in status.build(NOW)
+    d = ledger.load()
+    d["reply_read_at"] = iso(NOW - timedelta(minutes=7))
+    ledger.save(d)
+    html = status.build(NOW)
+    assert f"READ={int((NOW - timedelta(minutes=7)).timestamp() * 1000)}," in html and "m.t > READ" in html
+
+
 def test_boards_failing_first_unknown_visible_and_counts(env):
     seed(env)
     boards = status.build(NOW).split("<h2>Boards <span class='count'>(")[1]

@@ -193,6 +193,7 @@ def pull(c: httpx.Client | None = None) -> list[tuple[str, str]]:
     if not enabled() or not reply_topic():
         return []
     d = load()
+    read_at = state.now_iso()  # taken before the request: a tap after this is not in the reply
     try:
         if c is None:
             with httpx.Client(timeout=15) as cc:
@@ -203,8 +204,8 @@ def pull(c: httpx.Client | None = None) -> list[tuple[str, str]]:
         print(f"ledger: reading phone replies failed: {type(e).__name__}: {str(e)[:150]}")
         return []
     done = apply_replies(d, msgs)
-    if msgs:
-        save(d)
+    d["reply_read_at"] = read_at  # the status page shows a tap made after this as still to be read
+    save(d)
     for k, status in done:
         print(f"ledger: {k} -> {status} (phone)")
     return done

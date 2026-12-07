@@ -3,7 +3,8 @@
 A static page (no server) to open in a browser instead of running the ledger and log commands:
   - roles to act on: SHOWN ledger entries, best fit first, with the screener's verdict, gaps,
     stated closing date, kit and links. Applied / Skip / Undo buttons POST the same message as the
-    phone buttons to the ntfy reply topic, so the next pass records them (as with a phone tap).
+    phone buttons to the ntfy reply topic, so the next pass records them (as with a phone tap). A
+    click made after the last read of the reply topic stays shown as sent across page rewrites.
   - recently resolved roles (APPLIED / SKIPPED, last 30 days)
   - runner: when this page was written (the page warns once that is over 15 min ago), the last
     state commit and which runner made it, and problems logged by the current pass
@@ -290,7 +291,7 @@ function show(tr, s, t) {
 }
 document.querySelectorAll('tr[data-key]').forEach(tr => {
   const m = marks[tr.dataset.key];
-  if (m && m.t > GENERATED) show(tr, m.s, m.t);  // clicked after this page was written
+  if (m && m.t > READ) show(tr, m.s, m.t);  // clicked after the reply topic was last read: not in the ledger yet
   tr.querySelectorAll('button').forEach(b => b.onclick = async () => {
     const s = b.dataset.s, k = tr.dataset.key;
     if (!REPLY) { prompt('No reply topic set. Run this instead:', `uv run python -m detector.ledger ${s} ${k}`); return; }
@@ -346,7 +347,9 @@ def build(now: datetime | None = None) -> str:
     reply = f"{ledger._server()}/{topic}" if topic else ""
     auth = f"Bearer {os.environ['NTFY_TOKEN']}" if os.environ.get("NTFY_TOKEN") else ""
     n_shown = sum(e.get("status") == ledger.SHOWN for e in led["roles"].values())
-    consts = (f"const GENERATED={int(now.timestamp() * 1000)}, STALE={STALE_MIN}, "
+    read = _t(led.get("reply_read_at"))  # last read of the reply topic; clicks after it are still pending
+    consts = (f"const GENERATED={int(now.timestamp() * 1000)}, READ={int(read.timestamp() * 1000) if read else 0}, "
+              f"STALE={STALE_MIN}, "
               f"REPLY={json.dumps(reply)}, AUTH={json.dumps(auth)};")
     sections = [
         ("act", "To act on", "To act on", (roles_section(led, verdicts, now), str(n_shown))),

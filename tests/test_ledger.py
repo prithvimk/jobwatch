@@ -104,8 +104,12 @@ def test_pull_applies_phone_taps_and_remembers_position(tmp_path, monkeypatch):
     assert d["roles"]["Bank of America:R-1"] == {"board": "Bank of America", "id": "R-1", "status": "APPLIED",
                                                  "marked_at": "2026-11-18T11:06:40+00:00"}
     assert d["reply_since"] == "m3" and "secret-reply/json" in asked[0] and "since=12h" in asked[0]
-    ledger.pull(c)
-    assert "since=m3" in asked[1]
+    assert d["reply_read_at"]  # the status page keeps later clicks shown as sent
+    lines[:] = []
+    d["reply_read_at"] = "2026-01-01T00:00:00+00:00"
+    ledger.save(d)
+    assert ledger.pull(c) == []
+    assert "since=m3" in asked[1] and ledger.load()["reply_read_at"] > "2026-01-01"  # updated with no new taps too
 
 
 def test_pull_failure_is_printed_not_raised(tmp_path, monkeypatch, capsys):
@@ -113,6 +117,7 @@ def test_pull_failure_is_printed_not_raised(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("NTFY_TOPIC", "secret")
     c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
     assert ledger.pull(c) == [] and "reading phone replies failed" in capsys.readouterr().out
+    assert "reply_read_at" not in ledger.load()  # not read: clicks stay shown as sent
 
 
 def test_find_by_key_id_req_and_state():
