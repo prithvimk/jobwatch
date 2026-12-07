@@ -172,8 +172,10 @@
   "ok": true
  },
  "Intel": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T12:12:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Intuit": {
   "fails": 0,
@@ -212,14 +214,14 @@
   "ok": true
  },
  "Mastercard": {
-  "fails": 0,
-  "ok": true
- },
- "Meesho": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-12-07T12:02:37+00:00",
+  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-07T12:12:37+00:00",
   "fails": 1,
   "ok": false
+ },
+ "Meesho": {
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
   "fails": 0,
@@ -262,10 +264,8 @@
   "ok": true
  },
  "Northern Trust": {
-  "error": "WorkdayError: HTTP 429 from https://ntrs.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-07T12:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Novartis": {
   "fails": 0,
