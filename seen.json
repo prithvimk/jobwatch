@@ -437,8 +437,9 @@
     },
     "R172584-1": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "R172584",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R172762": {
      "first_seen": "2026-11-21T20:12:36+00:00",
@@ -20910,8 +20911,9 @@
     },
     "26041864-1": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 1,
      "req": "26041864",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "26042255": {
      "first_seen": "2026-11-21T17:56:03+00:00",
@@ -21122,8 +21124,9 @@
     },
     "JR-0000059400": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "JR-0000059400",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR-0000060053": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -21517,8 +21520,9 @@
     },
     "JR-0000104618": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR-0000104618",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR-0000104731-1": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -22172,8 +22176,9 @@
     },
     "JR-0000121160": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "JR-0000121160",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR-0000121275": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -22232,8 +22237,9 @@
     },
     "JR-0000122172": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR-0000122172",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR-0000122323-1": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -22340,8 +22346,9 @@
     },
     "JR-0000124332": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR-0000124332",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR-0000124333": {
      "first_seen": "2026-11-30T05:22:36+00:00",
@@ -22526,8 +22533,9 @@
     },
     "JR-0000126844": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 1,
      "req": "JR-0000126844",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR-0000126876": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -23046,8 +23054,9 @@
     },
     "JR-0000135525": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "JR-0000135525",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR-0000135535-1": {
      "first_seen": "2026-12-02T02:02:37+00:00",
@@ -23502,8 +23511,9 @@
     },
     "JR-0000142584": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR-0000142584",
-     "status": "jdcheck"
+     "status": "filtered"
     }
    }
   },
@@ -30770,8 +30780,9 @@
     },
     "261008550": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "261008550",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "261008554": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -31315,8 +31326,9 @@
     },
     "261010159": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "261010159",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "261010187": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -31479,8 +31491,9 @@
     },
     "261010762": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "261010762",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "261010805": {
      "first_seen": "2026-11-23T14:57:37+00:00",
@@ -31746,8 +31759,9 @@
     },
     "261012025": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "261012025",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "261012028": {
      "first_seen": "2026-11-23T11:22:37+00:00",
@@ -31912,8 +31926,9 @@
     },
     "261013407": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "261013407",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "261013449": {
      "first_seen": "2026-12-03T07:02:37+00:00",
@@ -32713,8 +32728,9 @@
     },
     "26990751": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "26990751",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "26991045": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -56132,8 +56148,9 @@
    "jobs": {
     "JR0278171": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 3,
      "req": "JR0278171",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR0283198": {
      "first_seen": "2026-11-21T20:12:36+00:00",
@@ -56773,8 +56790,9 @@
     },
     "JR0289657": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR0289657",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR0289686": {
      "first_seen": "2026-11-30T06:12:36+00:00",
@@ -56808,8 +56826,9 @@
     },
     "JR0289725": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR0289725",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR0289738": {
      "first_seen": "2026-12-03T17:12:37+00:00",
@@ -61333,8 +61352,9 @@
     },
     "R0123080": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "R0123080",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R0123081": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -62171,13 +62191,15 @@
     },
     "R0125287": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "R0125287",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R0125307": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "R0125307",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R0125315-1": {
      "first_seen": "2026-12-01T10:52:36+00:00",
@@ -62203,9 +62225,12 @@
      "status": "filtered"
     },
     "R0125363": {
+     "alerted_at": "2026-12-07T03:23:06+00:00",
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 17,
      "req": "R0125363",
-     "status": "jdcheck"
+     "status": "alerted",
+     "via": "jd"
     },
     "R0125393-1": {
      "first_seen": "2026-11-26T11:12:37+00:00",
@@ -62280,9 +62305,12 @@
      "status": "filtered"
     },
     "R0125673": {
+     "alerted_at": "2026-12-07T03:23:07+00:00",
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 16,
      "req": "R0125673",
-     "status": "jdcheck"
+     "status": "alerted",
+     "via": "jd"
     },
     "R0125674": {
      "first_seen": "2026-11-26T07:37:37+00:00",
@@ -63942,8 +63970,9 @@
     },
     "R198823": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "R198823",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R199121": {
      "first_seen": "2026-11-25T05:52:36+00:00",
@@ -64125,8 +64154,9 @@
     },
     "R200499": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "R200499",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R200505": {
      "first_seen": "2026-11-25T05:52:36+00:00",
@@ -65118,8 +65148,9 @@
     },
     "R205173": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "R205173",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R205234": {
      "first_seen": "2026-12-01T05:22:37+00:00",
@@ -70880,8 +70911,9 @@
     },
     "JR2029176": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR2029176",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR2029180": {
      "first_seen": "2026-11-21T20:12:36+00:00",
@@ -70988,8 +71020,9 @@
     },
     "JR2030398": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR2030398",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR2030483": {
      "first_seen": "2026-11-25T01:47:36+00:00",
@@ -71030,8 +71063,9 @@
     },
     "JR2030575": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "JR2030575",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR2030586": {
      "first_seen": "2026-12-01T16:32:37+00:00",
@@ -71108,8 +71142,9 @@
     },
     "JR2031148-1": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "JR2031148",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "JR2031158": {
      "first_seen": "2026-12-07T02:32:38+00:00",
@@ -84047,9 +84082,12 @@
      "status": "filtered"
     },
     "8405194": {
+     "alerted_at": "2026-12-07T03:23:06+00:00",
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 5,
      "req": "INSW11868",
-     "status": "jdcheck"
+     "status": "alerted",
+     "via": "jd"
     },
     "8405566": {
      "first_seen": "2026-11-26T07:07:37+00:00",
@@ -84059,8 +84097,9 @@
     },
     "8405589": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 2,
      "req": "INSW11870",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "8406183": {
      "first_seen": "2026-11-23T16:02:38+00:00",
@@ -84160,8 +84199,9 @@
     },
     "326675": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "326675",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "326961-1": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -84683,8 +84723,9 @@
     },
     "333186-1": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "333186",
-     "status": "jdcheck"
+     "status": "filtered"
     }
    }
   },
@@ -85526,8 +85567,10 @@
     },
     "JR370375": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 11,
      "req": "JR370375",
-     "status": "jdcheck"
+     "status": "screened",
+     "via": "jd"
     },
     "JR370480": {
      "first_seen": "2026-12-07T02:32:38+00:00",
@@ -90259,6 +90302,11 @@
      "req": "R-800018",
      "status": "baseline"
     },
+    "R-800020": {
+     "first_seen": "2026-12-07T03:12:36+00:00",
+     "req": "R-800020",
+     "status": "filtered"
+    },
     "R-800052-1": {
      "first_seen": "2026-11-21T20:12:36+00:00",
      "req": "R-800052",
@@ -91137,8 +91185,9 @@
     },
     "R-801522": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "R-801522",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R-801552": {
      "first_seen": "2026-11-26T07:42:37+00:00",
@@ -91240,8 +91289,9 @@
     },
     "R-801872": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "R-801872",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "R-801880": {
      "first_seen": "2026-12-07T02:32:38+00:00",
@@ -100802,8 +100852,9 @@
     },
     "REF090635W": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "REF090635W",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "REF090643W": {
      "first_seen": "2026-11-21T16:10:33+00:00",
@@ -100879,8 +100930,9 @@
     },
     "REF091153W-1": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "jd_score": 0,
      "req": "REF091153W",
-     "status": "jdcheck"
+     "status": "filtered"
     },
     "REF091202W": {
      "first_seen": "2026-12-03T16:52:37+00:00",
