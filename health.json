@@ -24,10 +24,8 @@
   "ok": true
  },
  "Apollo": {
-  "error": "WorkdayError: HTTP 429 from https://athene.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-07T19:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AstraZeneca": {
   "fails": 0,
@@ -42,10 +40,8 @@
   "ok": true
  },
  "Bank of America": {
-  "error": "WorkdayError: HTTP 429 from https://ghr.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-07T19:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Barclays": {
   "fails": 0,
@@ -120,8 +116,10 @@
   "ok": true
  },
  "Fidelity International": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://fil.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-07T19:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Franklin Templeton": {
   "fails": 0,
@@ -132,10 +130,8 @@
   "ok": true
  },
  "GE Vernova": {
-  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-07T19:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GSK": {
   "fails": 0,
@@ -222,10 +218,8 @@
   "ok": true
  },
  "Meesho": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-12-07T19:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
   "fails": 0,
