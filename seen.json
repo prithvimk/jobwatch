@@ -79019,6 +79019,11 @@
      "req": "REQ5219",
      "status": "filtered"
     },
+    "8431725": {
+     "first_seen": "2026-12-07T20:57:37+00:00",
+     "req": "REQ5257",
+     "status": "filtered"
+    },
     "8432323": {
      "first_seen": "2026-12-01T16:12:37+00:00",
      "req": "REQ5248",
@@ -98377,6 +98382,11 @@
     },
     "8442867": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8443028": {
+     "first_seen": "2026-12-07T20:57:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
