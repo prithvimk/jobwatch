@@ -132,8 +132,10 @@
   "ok": true
  },
  "GSK": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://gsk.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-08T12:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Glance": {
   "fails": 0,
@@ -204,10 +206,8 @@
   "ok": true
  },
  "MSD": {
-  "error": "WorkdayError: HTTP 429 from https://msd.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T11:52:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Maersk": {
   "fails": 0,
