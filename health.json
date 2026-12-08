@@ -220,8 +220,10 @@
   "ok": true
  },
  "Microsoft": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadTimeout: The read operation timed out",
+  "failing_since": "2026-12-08T07:12:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Millennium": {
   "fails": 0,
