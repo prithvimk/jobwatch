@@ -276,8 +276,10 @@
   "ok": true
  },
  "PayPal": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-08T09:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Pfizer": {
   "fails": 0,
