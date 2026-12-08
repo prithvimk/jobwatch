@@ -12,70 +12,52 @@
   "ok": true
  },
  "Amazon": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "American Express": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 0 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
   "ok": true
  },
  "AstraZeneca": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Atlassian": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "BNY": {
   "fails": 0,
   "ok": true
  },
  "Bank of America": {
-  "error": "WorkdayError: HTTP 0 from https://ghr.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Barclays": {
-  "error": "WorkdayError: HTTP 0 from https://barclays.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "BlackRock": {
-  "error": "WorkdayError: HTTP 0 from https://blackrock.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Blackstone": {
   "fails": 0,
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "error": "WorkdayError: HTTP 0 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Capital One": {
   "fails": 0,
@@ -86,54 +68,40 @@
   "ok": true
  },
  "Cisco": {
-  "error": "WorkdayError: HTTP 0 from https://cisco.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Citi": {
-  "error": "WorkdayError: HTTP 0 from https://citi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Cloudflare": {
   "fails": 0,
   "ok": true
  },
  "Coinbase": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Composio": {
   "fails": 0,
   "ok": true
  },
  "D. E. Shaw India": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Databricks": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Deutsche Bank": {
-  "error": "WorkdayError: HTTP 0 from https://db.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Eightfold AI": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Eli Lilly": {
   "fails": 0,
@@ -160,16 +128,12 @@
   "ok": true
  },
  "GE Vernova": {
-  "error": "WorkdayError: HTTP 0 from https://gevernova.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GSK": {
-  "error": "WorkdayError: HTTP 0 from https://gsk.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Glance": {
   "fails": 0,
@@ -180,30 +144,24 @@
   "ok": true
  },
  "Goldman Sachs": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Groww": {
   "fails": 0,
   "ok": true
  },
  "HERE": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "HSBC": {
   "fails": 0,
   "ok": true
  },
  "HackerRank": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "IMC": {
   "fails": 0,
@@ -218,70 +176,52 @@
   "ok": true
  },
  "Intuit": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Invesco": {
   "fails": 0,
   "ok": true
  },
  "JPMC": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 0 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
-  "error": "WorkdayError: HTTP 0 from https://lseg.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Lowe's": {
   "fails": 0,
   "ok": true
  },
  "MSCI": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "MSD": {
-  "error": "WorkdayError: HTTP 0 from https://msd.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Maersk": {
   "fails": 0,
   "ok": true
  },
  "Mastercard": {
-  "error": "WorkdayError: HTTP 0 from https://mastercard.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Meesho": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Millennium": {
   "fails": 0,
@@ -292,16 +232,12 @@
   "ok": true
  },
  "Moody's": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Morgan Stanley": {
-  "error": "WorkdayError: HTTP 0 from https://ms.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Morningstar": {
   "fails": 0,
@@ -312,10 +248,8 @@
   "ok": true
  },
  "Netomi": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nike": {
   "fails": 0,
@@ -330,16 +264,12 @@
   "ok": true
  },
  "Novartis": {
-  "error": "WorkdayError: HTTP 0 from https://novartis.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Okta": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "P&G": {
   "fails": 0,
@@ -350,10 +280,8 @@
   "ok": true
  },
  "Pfizer": {
-  "error": "WorkdayError: HTTP 0 from https://pfizer.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
@@ -364,60 +292,44 @@
   "ok": true
  },
  "Qualcomm": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Razorpay": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Rippling": {
   "fails": 0,
   "ok": true
  },
  "Roche": {
-  "error": "WorkdayError: HTTP 0 from https://roche.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Rubrik": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "S&P Global": {
-  "error": "WorkdayError: HTTP 0 from https://spgi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Salesforce": {
   "fails": 0,
   "ok": true
  },
  "Sanofi": {
-  "error": "WorkdayError: HTTP 0 from https://sanofi.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sarvam": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "ServiceNow": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Shell": {
   "fails": 0,
@@ -428,10 +340,8 @@
   "ok": true
  },
  "Snowflake": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Squarepoint": {
   "fails": 0,
@@ -442,38 +352,28 @@
   "ok": true
  },
  "Stripe": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Swiggy": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Takeda": {
-  "error": "WorkdayError: HTTP 0 from https://takeda.wd502.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Target": {
   "fails": 0,
   "ok": true
  },
  "Teradata": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Twilio": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "UBS": {
   "fails": 0,
@@ -484,29 +384,23 @@
   "ok": true
  },
  "Visa": {
-  "error": "WorkdayError: HTTP 0 from https://visa.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Walmart Global Tech": {
   "fails": 0,
   "ok": true
  },
  "Wells Fargo": {
-  "error": "WorkdayError: HTTP 0 from https://wd1.myworkdaysite.com",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "WorldQuant": {
   "fails": 0,
   "ok": true
  },
  "Zscaler": {
-  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
-  "failing_since": "2026-12-08T21:57:59+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  }
 }
