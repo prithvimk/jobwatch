@@ -4,8 +4,10 @@
   "ok": true
  },
  "Adobe": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://adobe.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-08T02:52:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AlphaGrep": {
   "fails": 0,
@@ -136,8 +138,10 @@
   "ok": true
  },
  "Glance": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+  "failing_since": "2026-12-08T02:52:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Glean": {
   "fails": 0,
