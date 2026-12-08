@@ -14339,6 +14339,11 @@
      "req": "10621690",
      "status": "filtered"
     },
+    "10621719": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
+     "req": "10621719",
+     "status": "filtered"
+    },
     "10621725": {
      "first_seen": "2026-12-07T05:42:36+00:00",
      "jd_score": 2,
@@ -24380,6 +24385,12 @@
      "first_seen": "2026-12-08T07:02:37+00:00",
      "jd_score": 2,
      "req": "JR-0000137918",
+     "status": "filtered"
+    },
+    "JR-0000137920": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
+     "jd_score": 2,
+     "req": "JR-0000137920",
      "status": "filtered"
     },
     "JR-0000137921-1": {
@@ -47546,6 +47557,11 @@
      "req": "R0458039",
      "status": "filtered"
     },
+    "R0458053": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
+     "req": "R0458053",
+     "status": "filtered"
+    },
     "R0458097": {
      "first_seen": "2026-12-02T08:52:36+00:00",
      "req": "R0458097",
@@ -47881,6 +47897,12 @@
      "first_seen": "2026-11-26T05:02:36+00:00",
      "req": "R-109993",
      "status": "baseline"
+    },
+    "R-110326": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
+     "jd_score": 0,
+     "req": "R-110326",
+     "status": "filtered"
     },
     "R-111125-1": {
      "first_seen": "2026-11-26T05:02:36+00:00",
@@ -48535,8 +48557,18 @@
      "req": "Hong Kong Office New",
      "status": "baseline"
     },
+    "J70920": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
+     "req": "FIL Bengaluru Office",
+     "status": "filtered"
+    },
     "J71060": {
      "first_seen": "2026-12-07T09:22:37+00:00",
+     "req": "Gurgaon Office",
+     "status": "filtered"
+    },
+    "J71207-2": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
      "req": "Gurgaon Office",
      "status": "filtered"
     },
@@ -78422,6 +78454,11 @@
      "req": "REQ-10093569",
      "status": "filtered"
     },
+    "REQ-10093602": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
+     "req": "REQ-10093602",
+     "status": "screened"
+    },
     "REQ-10093603": {
      "first_seen": "2026-12-08T10:22:38+00:00",
      "req": "REQ-10093603",
@@ -86081,6 +86118,12 @@
      "first_seen": "2026-12-08T07:22:38+00:00",
      "jd_score": 3,
      "req": "3100147",
+     "status": "filtered"
+    },
+    "446722537757": {
+     "first_seen": "2026-12-08T11:32:36+00:00",
+     "jd_score": 0,
+     "req": "3099966",
      "status": "filtered"
     },
     "446722544427": {
