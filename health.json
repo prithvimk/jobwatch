@@ -184,9 +184,10 @@
   "ok": true
  },
  "JPMC": {
-  "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
+  "alerted": true,
+  "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-09T04:42:50+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Johnson & Johnson": {
