@@ -75425,6 +75425,11 @@
      "req": "PT-JR047466",
      "status": "filtered"
     },
+    "PT-JR047469": {
+     "first_seen": "2026-12-09T14:57:37+00:00",
+     "req": "PT-JR047469",
+     "status": "filtered"
+    },
     "PT-JR047470-1": {
      "first_seen": "2026-12-07T12:52:36+00:00",
      "req": "PT-JR047470",
@@ -110597,6 +110602,12 @@
      "first_seen": "2026-12-09T11:02:36+00:00",
      "jd_score": 2,
      "req": "R-2728659",
+     "status": "filtered"
+    },
+    "R-2728669": {
+     "first_seen": "2026-12-09T14:57:37+00:00",
+     "jd_score": 2,
+     "req": "R-2728669",
      "status": "filtered"
     },
     "R-2728670": {
