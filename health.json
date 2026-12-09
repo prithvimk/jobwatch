@@ -4,10 +4,8 @@
   "ok": true
  },
  "Adobe": {
-  "error": "WorkdayError: HTTP 0 from https://adobe.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-09T09:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AlphaGrep": {
   "fails": 0,
@@ -50,10 +48,8 @@
   "ok": true
  },
  "BlackRock": {
-  "error": "WorkdayError: HTTP 520 from https://blackrock.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-09T09:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Blackstone": {
   "fails": 0,
@@ -116,10 +112,8 @@
   "ok": true
  },
  "FactSet": {
-  "error": "WorkdayError: HTTP 0 from https://factset.wd108.myworkdayjobs.com",
-  "failing_since": "2026-12-09T09:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Fidelity International": {
   "fails": 0,
