@@ -320,8 +320,10 @@
   "ok": true
  },
  "Sanofi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://sanofi.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-09T18:22:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Sarvam": {
   "fails": 0,
