@@ -98,7 +98,7 @@ def v2_row(i):
             "custom_data": {"postedDate": None}}
 
 
-def v2_client(total, detail=None, sf_title="Career Opportunities: Data Scientist (64903)"):
+def v2_client(total, detail=None, sf_title="Career Opportunities: Data Scientist (64903)", sf_listing=None):
     calls = []
 
     def handler(req: httpx.Request):
@@ -110,6 +110,9 @@ def v2_client(total, detail=None, sf_title="Career Opportunities: Data Scientist
         if req.url.path.startswith("/api/apply/v2/jobs/"):
             return httpx.Response(200, json=detail) if detail else httpx.Response(404, text="not found")
         if "successfactors" in req.url.host:
+            if req.url.params["career_ns"] == "job_listing":
+                assert "src" not in req.url.params and req.url.params["career_job_req_id"] == "64903"
+                return httpx.Response(200, text=sf_listing or f"<html><title>{sf_title}</title></html>")
             return httpx.Response(200, text=f"<html><title>{sf_title}</title></html>")
         return httpx.Response(200, text="<html></html>")
     return httpx.Client(transport=httpx.MockTransport(handler)), calls
@@ -149,6 +152,42 @@ def test_v2_successfactors_signin_page_is_not_live():
     [j] = eightfold.fetch(c, V2)
     eightfold.enrich(c, j)
     assert not eightfold.live(c, j)[0]
+
+
+# SuccessFactors' listing page for a closed or unknown requisition (req 62093, recorded 2026-12-08)
+SF_CLOSED_LISTING = ("<html><head><title></title></head><body><input type='hidden' name='career_os' value=''> "
+                     "This job cannot be viewed at the moment. It has either been deleted or is no longer available "
+                     "for application. For more job opportunities, please click <a href='/portalcareer'>here</a></body></html>")
+
+
+def test_v2_successfactors_closed_listing_is_not_live():
+    # Eightfold's detail API and job page and the application page all still answer; the listing decides
+    c, _ = v2_client(1, detail={"apply_redirect_url": SF + "&src=Eightfold"}, sf_listing=SF_CLOSED_LISTING)
+    [j] = eightfold.fetch(c, V2)
+    eightfold.enrich(c, j)
+    ok, why = eightfold.live(c, j)
+    assert not ok and "no longer available" in why
+    from detector.outcomes import CLOSED_RE
+    assert CLOSED_RE.search(why)  # applied roles get closed_at from the daily closure check
+
+
+def test_v2_successfactors_application_page_saying_gone_is_not_live():
+    # a closed requisition's application page can still name it in the title (req 63114)
+    page = "<html><title>Career Opportunities: Data Scientist (64903)</title>" + SF_CLOSED_LISTING
+    c, _ = v2_client(1, detail={"apply_redirect_url": SF})
+    real = c._transport.handler
+    c._transport.handler = lambda req: (httpx.Response(200, text=page)
+                                        if req.url.params.get("career_ns") == "job_application" else real(req))
+    [j] = eightfold.fetch(c, V2)
+    eightfold.enrich(c, j)
+    ok, why = eightfold.live(c, j)
+    assert not ok and "no longer available" in why
+
+
+def test_sf_listing_url():
+    assert eightfold.sf_listing_url(SF + "&src=Eightfold&lang=en_GB") == (
+        "https://career2.successfactors.eu/careers?company=hsbcholdin&career_ns=job_listing"
+        "&career_job_req_id=64903&lang=en_GB")
 
 
 def test_v2_closed_detail_404_raises():

@@ -21,6 +21,11 @@ boards.yaml `endpoint` = https://<host>/api/apply/v2/jobs?domain=<domain>.
 - `/api/apply/v2/jobs/<id>` gives the JD and `apply_redirect_url`; it and the job page 404 once closed.
 - HSBC applies on SuccessFactors (`career2.successfactors.eu`), which answers 200 for any requisition,
   showing a sign-in page for unknown ones. An open one's title names the requisition "(<id>)".
+- The Eightfold detail API, the job page and the SuccessFactors application page can all stay up after
+  SuccessFactors has closed the posting (req 62093, re-listed on Eightfold 2026-12-08: the application
+  form loads, then says "deleted or is no longer available" when used). The SuccessFactors job listing
+  page (`career_ns=job_listing`) decides: an open posting's title names the requisition, a closed or
+  unknown one has an empty title and says "This job cannot be viewed at the moment".
 """
 
 from __future__ import annotations
@@ -28,7 +33,7 @@ from __future__ import annotations
 import re
 import time
 from datetime import datetime, timezone
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 import httpx
 
@@ -158,6 +163,17 @@ def enrich_v2(c: httpx.Client, job: Job) -> None:
         job.apply_url = d["apply_redirect_url"]
 
 
+SF_GONE = "It has either been deleted or is no longer available"  # SuccessFactors' closed/unknown posting text
+
+
+def sf_listing_url(apply_url: str) -> str:
+    """The SuccessFactors job listing page for the same requisition as an application link."""
+    u = urlsplit(apply_url)
+    q = {k: v[0] for k, v in parse_qs(u.query).items() if k != "src"}
+    q["career_ns"] = "job_listing"
+    return urlunsplit(u._replace(query=urlencode(q)))
+
+
 def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
     if "successfactors" in job.apply_url and job.req_id:
         try:
@@ -167,10 +183,21 @@ def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
             return False, f"{type(e).__name__}"
         if jd != 200:
             return False, f"JD HTTP {jd}"
+        if SF_GONE in r.text:
+            return False, f"SuccessFactors says requisition {job.req_id} is no longer available"
         title = re.search(r"<title>([^<]*)", r.text)  # ~300 KB into a ~600 KB page
         if r.status_code != 200 or not title or f"({job.req_id})" not in title.group(1):
             return False, f"SuccessFactors page does not name requisition {job.req_id}"
-        return True, "details API open; JD loads; SuccessFactors names the requisition"
+        try:
+            listing = get(c, sf_listing_url(job.apply_url))
+        except httpx.HTTPError as e:
+            return False, f"SuccessFactors listing {type(e).__name__}"
+        title = re.search(r"<title>([^<]*)", listing.text)
+        if SF_GONE in listing.text:
+            return False, f"SuccessFactors listing says requisition {job.req_id} is no longer available"
+        if listing.status_code != 200 or not title or f"({job.req_id})" not in title.group(1):
+            return False, f"SuccessFactors listing does not name requisition {job.req_id}"
+        return True, "details API open; JD loads; SuccessFactors lists the requisition"
     for label, url in (("JD", job.url), ("apply", job.apply_url)):
         try:
             code = get(c, url).status_code
