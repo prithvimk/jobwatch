@@ -15967,6 +15967,11 @@
      "req": "26017485",
      "status": "filtered"
     },
+    "26017561": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "req": "26017561",
+     "status": "filtered"
+    },
     "26017581": {
      "first_seen": "2026-12-08T22:12:39+00:00",
      "req": "26017581",
@@ -20280,6 +20285,12 @@
     "563877691983593": {
      "first_seen": "2026-12-07T13:42:36+00:00",
      "req": "R-265932",
+     "status": "filtered"
+    },
+    "563877692012461": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "jd_score": 0,
+     "req": "R-266120",
      "status": "filtered"
     }
    }
@@ -48324,6 +48335,12 @@
      "first_seen": "2026-11-26T05:02:36+00:00",
      "req": "R-111810",
      "status": "baseline"
+    },
+    "R-112200": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "jd_score": 3,
+     "req": "R-112200",
+     "status": "filtered"
     },
     "R-112348": {
      "first_seen": "2026-12-01T08:52:37+00:00",
@@ -79286,6 +79303,17 @@
      "req": "REQ-10094347",
      "status": "filtered"
     },
+    "REQ-10094350": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "req": "REQ-10094350",
+     "status": "filtered"
+    },
+    "REQ-10094351": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "jd_score": 0,
+     "req": "REQ-10094351",
+     "status": "filtered"
+    },
     "REQ-10094355-1": {
      "first_seen": "2026-12-07T02:32:38+00:00",
      "jd_score": 0,
@@ -86893,6 +86921,12 @@
      "first_seen": "2026-12-08T22:23:09+00:00",
      "req": "3100037",
      "status": "filtered"
+    },
+    "446722572680": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "jd_score": 0,
+     "req": "3100026",
+     "status": "filtered"
     }
    }
   },
@@ -87029,6 +87063,11 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "14984",
      "status": "baseline"
+    },
+    "4756464005": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "req": "14986",
+     "status": "filtered"
     },
     "4757678005": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -92352,6 +92391,12 @@
      "req": "R211866",
      "status": "filtered"
     },
+    "R212276-1": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "jd_score": 0,
+     "req": "R212276",
+     "status": "filtered"
+    },
     "R213234": {
      "first_seen": "2026-11-26T09:42:37+00:00",
      "jd_score": 0,
@@ -92376,6 +92421,11 @@
     "R214006": {
      "first_seen": "2026-12-02T12:02:37+00:00",
      "req": "R214006",
+     "status": "filtered"
+    },
+    "R214979": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "req": "R214979",
      "status": "filtered"
     },
     "R215561": {
@@ -92751,6 +92801,10 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "0be92cda-a07a-4df5-a8a3-5ca11c3f791d": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "0d7f4c12-fc1b-481d-b61b-4984ece8606d": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -92770,6 +92824,10 @@
     "0f2d263b-37c1-4e5c-92b7-007818fbc0d5": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "0feab5e1-6c73-4fe6-818f-22abfc064c14": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
     },
     "117c0d64-ab16-4041-b82a-af7b6084305e": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -92902,6 +92960,10 @@
     "22344641-a2c9-4b19-8068-c6e0e80ac4e1": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "22d479f0-d6ed-488f-bc54-cb28b31d3643": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
     },
     "22e84b77-4bc4-4a31-99fb-f325ed9a9590": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -93107,6 +93169,10 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "39edc34d-fe15-47f5-a785-f527074362ba": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "3b88b373-39b0-472c-99ec-410efdf37a15": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -93219,6 +93285,10 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "4869759f-e75d-408b-b747-a81fd48bd898": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "49342b76-029a-451d-bf8c-1488c07a3440": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -93273,6 +93343,10 @@
     },
     "5008c8de-ee9b-48d0-bede-b0ed77c67af3": {
      "first_seen": "2026-11-30T15:12:37+00:00",
+     "status": "filtered"
+    },
+    "50618cb1-bd34-4b5b-99b1-dd51a4a3c457": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
      "status": "filtered"
     },
     "506940e8-ae10-4ce2-815a-ab5823dcbb94": {
@@ -93353,6 +93427,10 @@
     },
     "588be0e2-889d-4324-a72a-48fc0b1d9594": {
      "first_seen": "2026-11-30T18:32:37+00:00",
+     "status": "filtered"
+    },
+    "58937cf4-7faf-4c91-9004-8b68bcb6a733": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
      "status": "filtered"
     },
     "598e3053-884a-44b7-88fb-1505838e4097": {
@@ -93531,6 +93609,10 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "7417e7ab-8ad2-4968-ad4b-fac7406b5d5f": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "752270ca-cdc2-4942-9a8a-a69200af0a75": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -93633,6 +93715,10 @@
     },
     "820669bf-939c-406a-850b-805825b0b6a5": {
      "first_seen": "2026-12-07T02:32:38+00:00",
+     "status": "filtered"
+    },
+    "826a07d2-ed38-4861-9442-8e687d9ba061": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
      "status": "filtered"
     },
     "829e9786-6661-4134-b7cd-aef3bed75c1c": {
@@ -93868,6 +93954,10 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "a054ee9e-3137-45c9-b57a-0ab7caed6f05": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "a14ea6ec-9be5-4de1-8494-1a044a319c4e": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -93919,6 +94009,10 @@
     "a51a1e30-94ec-4550-b39f-90ef328dfa87": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "a5363c05-6def-43d1-9491-d7acea0061cf": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
     },
     "a5d35cfe-21f4-495a-9914-3267264477d5": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -94000,9 +94094,17 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "aed3879e-4337-469d-ae9a-97c9fd308f9a": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "afaaccae-b713-4432-9c04-cc8b1be52d59": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "b03d6227-9b7e-4159-8aa3-bac14c8eaf73": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
     },
     "b071b406-6bd0-4def-ba95-380b1cbf6de5": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -94060,6 +94162,10 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "b7dc65f3-e27f-4309-9350-ad3f96a32e44": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "b81e83f8-ad8e-420a-b8dd-2c4c919d8777": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -94099,6 +94205,10 @@
     "bd570db9-73d3-4aa9-a238-307407677cc5": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "bdfa43b2-c989-4e7b-a0f6-7481ae9271ba": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
     },
     "be15bb2b-f43e-427a-9c59-9d09eab48d66": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -94160,6 +94270,10 @@
      "first_seen": "2026-12-07T16:12:37+00:00",
      "status": "filtered"
     },
+    "c82c0fbd-8d59-4a07-8023-3f559acf9c19": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "c8604e76-c715-4709-b46e-26639c35649e": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -94183,6 +94297,10 @@
     "cbc2087c-f5fc-48b7-8d23-114836a42e3e": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "cc7fedac-7dbd-4fc6-a54a-451010726911": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
     },
     "ccc6c304-07da-46cf-95da-877eed922e11": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -94356,6 +94474,10 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "e4ce88d4-88c1-4e91-93ea-5cb92e327b4d": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
+    },
     "e558c15c-2360-4745-8e85-1cc4dfa456f7": {
      "first_seen": "2026-11-30T16:22:38+00:00",
      "status": "filtered"
@@ -94523,6 +94645,10 @@
     "fbe9833c-f148-4f45-93ad-f34895a85b0a": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "fc24afeb-7431-4055-bc23-9d25a2cd7baf": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "status": "filtered"
     },
     "fc98783b-7f20-4885-a6e1-bea215e65dbf": {
      "first_seen": "2026-11-26T12:27:36+00:00",
@@ -106041,6 +106167,12 @@
      "req": "182497",
      "status": "baseline"
     },
+    "182498": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "jd_score": 0,
+     "req": "182498",
+     "status": "filtered"
+    },
     "182500": {
      "first_seen": "2026-12-07T02:32:38+00:00",
      "req": "182500",
@@ -108912,6 +109044,11 @@
      "first_seen": "2026-11-21T16:10:33+00:00",
      "req": "R-575608",
      "status": "baseline"
+    },
+    "R-575928": {
+     "first_seen": "2026-12-09T04:42:50+00:00",
+     "req": "R-575928",
+     "status": "filtered"
     },
     "R-575951": {
      "first_seen": "2026-11-30T13:32:36+00:00",
