@@ -74330,6 +74330,11 @@
      "first_seen": "2026-12-08T13:32:37+00:00",
      "req": "REQ-32255",
      "status": "filtered"
+    },
+    "755960240230": {
+     "first_seen": "2026-12-09T17:42:37+00:00",
+     "req": "REQ-32274",
+     "status": "filtered"
     }
    }
   },
@@ -112455,6 +112460,24 @@
      "first_seen": "2026-12-09T17:37:37+00:00",
      "jd_score": 0,
      "req": "R-590791",
+     "status": "filtered"
+    },
+    "R-590793": {
+     "first_seen": "2026-12-09T17:42:37+00:00",
+     "jd_score": 0,
+     "req": "R-590793",
+     "status": "filtered"
+    },
+    "R-590796": {
+     "first_seen": "2026-12-09T17:42:37+00:00",
+     "jd_score": 0,
+     "req": "R-590796",
+     "status": "filtered"
+    },
+    "R-590798": {
+     "first_seen": "2026-12-09T17:42:37+00:00",
+     "jd_score": 0,
+     "req": "R-590798",
      "status": "filtered"
     },
     "R-591003": {
