@@ -92654,6 +92654,11 @@
      "req": "JR369342",
      "status": "filtered"
     },
+    "JR369395": {
+     "first_seen": "2026-12-09T16:42:37+00:00",
+     "req": "JR369395",
+     "status": "filtered"
+    },
     "JR369417": {
      "first_seen": "2026-11-26T05:37:37+00:00",
      "jd_score": 0,
@@ -103279,6 +103284,11 @@
      "req": "See Opening ID",
      "status": "filtered"
     },
+    "8465140": {
+     "first_seen": "2026-12-09T16:42:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
     "8465328": {
      "first_seen": "2026-12-08T22:32:41+00:00",
      "req": "See Opening ID",
@@ -103286,6 +103296,16 @@
     },
     "8467493": {
      "first_seen": "2026-12-09T16:32:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8469387": {
+     "first_seen": "2026-12-09T16:42:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8469389": {
+     "first_seen": "2026-12-09T16:42:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     }
@@ -106775,6 +106795,11 @@
      "req": "R261102",
      "status": "baseline"
     },
+    "8120421": {
+     "first_seen": "2026-12-09T16:42:37+00:00",
+     "req": "50890",
+     "status": "filtered"
+    },
     "8125581": {
      "first_seen": "2026-11-21T20:12:36+00:00",
      "req": "50694",
@@ -107431,6 +107456,11 @@
     "8447760": {
      "first_seen": "2026-12-07T02:32:38+00:00",
      "req": "50168",
+     "status": "filtered"
+    },
+    "8447879": {
+     "first_seen": "2026-12-09T16:42:37+00:00",
+     "req": "51696",
      "status": "filtered"
     },
     "8448058": {
