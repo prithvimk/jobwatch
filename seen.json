@@ -60528,6 +60528,11 @@
      "first_seen": "2026-12-08T21:57:59+00:00",
      "req": "REQ-05001",
      "status": "filtered"
+    },
+    "5072928101": {
+     "first_seen": "2026-12-09T21:52:36+00:00",
+     "req": "REQ-05002",
+     "status": "filtered"
     }
    }
   },
@@ -100407,6 +100412,11 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
      "status": "baseline"
+    },
+    "8163183": {
+     "first_seen": "2026-12-09T21:52:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
     },
     "8163193": {
      "first_seen": "2026-11-26T12:27:36+00:00",
