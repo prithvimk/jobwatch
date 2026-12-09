@@ -367,24 +367,96 @@ def test_health_pushes_group_a_platform_outage():
     down = [("NVIDIA", "workday", 3, "WorkdayError: HTTP 403 from https://nvidia.wd5.myworkdayjobs.com"),
             ("Citi", "workday", 3, "WorkdayError: HTTP 403 from https://citi.wd5.myworkdayjobs.com"),
             ("Roche", "workday", 3, "WorkdayError: HTTP 403 from https://roche.wd3.myworkdayjobs.com")]
-    [(title, body, tags)] = runmod.health_pushes(down, [])
+    [(title, body, tags, boards)] = runmod.health_pushes(down, [])
     assert title == "jobwatch: Workday unreachable (3 boards)"
     assert body == "3 runs failed. Status unknown.\nWorkdayError: HTTP 403\nNVIDIA, Citi, Roche"
-    assert tags == ["warning"]
+    assert tags == ["warning"] and boards == ["NVIDIA", "Citi", "Roche"]
 
 
 def test_health_pushes_single_board_and_distinct_errors_stay_separate():
     down = [("NVIDIA", "workday", 3, "WorkdayError: HTTP 403 from https://nvidia.wd5.myworkdayjobs.com"),
             ("Citi", "workday", 3, "WorkdayError: HTTP 500 from https://citi.wd5.myworkdayjobs.com"),
             ("Stripe", "greenhouse", 3, "HTTPStatusError: 503")]
-    titles = [t for t, _, _ in runmod.health_pushes(down, [])]
+    titles = [t for t, *_ in runmod.health_pushes(down, [])]
     assert titles == ["jobwatch: NVIDIA unreachable", "jobwatch: Citi unreachable", "jobwatch: Stripe unreachable"]
-    [(_, body, _)] = runmod.health_pushes(down[:1], [])
+    [(_, body, _, _)] = runmod.health_pushes(down[:1], [])
     assert body == "3 runs failed. Status unknown.\nWorkdayError: HTTP 403 from https://nvidia.wd5.myworkdayjobs.com"
 
 
 def test_health_pushes_group_recovery_by_platform():
     back = [("NVIDIA", "workday", 9), ("Citi", "workday", 8), ("Stripe", "greenhouse", 4)]
     out = runmod.health_pushes([], back)
-    assert out == [("jobwatch: Workday back (2 boards)", "Reachable again: NVIDIA, Citi", []),
-                   ("jobwatch: Stripe back", "Reachable again after 4 failed runs.", [])]
+    assert out == [("jobwatch: Workday back (2 boards)", "Reachable again: NVIDIA, Citi", [], ["NVIDIA", "Citi"]),
+                   ("jobwatch: Stripe back", "Reachable again after 4 failed runs.", [], ["Stripe"])]
+
+
+def _down(*a, **k):
+    raise httpx.ConnectError("[Errno 11001] getaddrinfo failed")
+
+
+def test_offline_pass_changes_nothing(env, monkeypatch):
+    # 2026-12-08: the laptop's DNS went down; every board failed. Not the boards' fault: no failure counts,
+    # no liveness tries, no alerts, no state written.
+    tmp, postings, pushed, live = env
+    boards = [{"name": f"B{i}", "ats": "fake", "locator": ["x"]} for i in range(12)]
+    monkeypatch.setattr(runmod, "load_boards", lambda names: boards)
+    runmod.run(None, dry_run=False)  # baseline, online
+    before = {p: (tmp / p).read_text() for p in ("seen.json", "health.json") if (tmp / p).exists()}
+    monkeypatch.setitem(runmod.FETCHERS, "fake", _down)
+    for _ in range(4):
+        assert runmod.run(None, dry_run=False) == 1
+    assert pushed == [] and {p: (tmp / p).read_text() for p in before} == before
+
+
+def test_back_only_after_a_delivered_unreachable_alert(env, monkeypatch):
+    tmp, postings, pushed, _ = env
+    runmod.run(None, dry_run=False)  # baseline
+    delivered = {"ok": False}
+    monkeypatch.setattr(runmod.notify, "push", lambda title, *a, **k: pushed.append(title) or delivered["ok"])
+    monkeypatch.setitem(runmod.FETCHERS, "fake", _down)
+    for _ in range(4):
+        runmod.run(None, dry_run=False)
+    health = lambda: json.loads((tmp / "health.json").read_text())["Acme"]
+    assert pushed == ["jobwatch: Acme unreachable"] * 2 and not health().get("alerted")  # retried, undelivered
+    monkeypatch.setitem(runmod.FETCHERS, "fake", lambda c, b, **k: list(postings))
+    runmod.run(None, dry_run=False)
+    assert pushed == ["jobwatch: Acme unreachable"] * 2 and health() == {"ok": True, "fails": 0}  # no "back"
+
+    delivered["ok"] = True
+    monkeypatch.setitem(runmod.FETCHERS, "fake", _down)
+    for _ in range(4):
+        runmod.run(None, dry_run=False)
+    assert pushed[2:] == ["jobwatch: Acme unreachable"] and health()["alerted"] is True  # once delivered, once
+    monkeypatch.setitem(runmod.FETCHERS, "fake", lambda c, b, **k: list(postings))
+    runmod.run(None, dry_run=False)
+    assert pushed[3:] == ["jobwatch: Acme back"]
+
+
+def test_no_internet_skips_the_pass_before_any_board(env, monkeypatch):
+    tmp, postings, pushed, _ = env
+    runmod.run(None, dry_run=False)  # baseline
+    before = (tmp / "seen.json").read_text()
+    called = []
+    monkeypatch.setitem(runmod.FETCHERS, "fake", lambda *a, **k: called.append(1) or [])
+    monkeypatch.setattr(runmod, "online", lambda: (False, "ntfy.sh: ConnectError: getaddrinfo failed"))
+    assert runmod.run(None, dry_run=False) == 1
+    assert called == [] and pushed == [] and (tmp / "seen.json").read_text() == before
+
+
+REAL_ONLINE = runmod.online  # taken at import, before conftest replaces it for each test
+
+
+def test_online_probe(monkeypatch):
+    online = REAL_ONLINE
+    asked = []
+
+    def head(url, **k):
+        asked.append(url)
+        if "ntfy" in url:
+            raise httpx.ConnectError("[Errno 11001] getaddrinfo failed")
+        return httpx.Response(403)  # any answer means the network is up
+    monkeypatch.setattr(httpx, "head", head)
+    assert online() == (True, "https://github.com") and asked == ["https://ntfy.sh", "https://github.com"]
+    monkeypatch.setattr(httpx, "head", lambda url, **k: (_ for _ in ()).throw(httpx.ConnectError("getaddrinfo failed")))
+    ok, why = online()
+    assert not ok and "ntfy.sh: ConnectError" in why and "github.com: ConnectError" in why

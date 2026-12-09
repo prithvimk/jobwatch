@@ -32,35 +32,57 @@ SCREEN_WORKERS = 4     # parallel Claude calls per pass
 FULL_SWEEP_EVERY = 12  # 5-min slots; each incremental board (Workday, Amazon, Eightfold) is read in full once per 12, staggered so ~1/12 of boards per pass
 CLOSED_TEXT = ("this job is no longer", "position has been filled", "no longer accepting applications",
                "job you are looking for is no longer")
+# A pass where nearly every board fails is this machine's network, not the boards (2026-12-08: DNS down on
+# the laptop for ~20 min, every board "getaddrinfo failed"). Such a pass changes no state: no failure
+# counts, no liveness tries (3 failed tries mark a pending posting dead), no alerts.
+OFFLINE_MIN_BOARDS = 10
+OFFLINE_SHARE = 0.9
+# Checked before the boards: an offline pass that tries every board takes ~20 min of timeouts (2026-12-08/09,
+# a night of spotty internet), so the next pass, which might find the network back, starts that much later.
+PROBE_URLS = ("https://ntfy.sh", "https://github.com")
 
 
-def health_pushes(down: list[tuple[str, str, int, str]], back: list[tuple[str, str, int]]) -> list[tuple[str, str, list[str]]]:
-    """(title, body, tags) for this pass's board-health changes. `down`: (board, platform, fails, error) for
+def online() -> tuple[bool, str]:
+    """Whether this machine reaches the internet: any probe URL answering at all (any HTTP status)."""
+    import os
+    urls = [os.environ.get("NTFY_SERVER", "").rstrip("/") or PROBE_URLS[0], *PROBE_URLS[1:]]
+    errors = []
+    for url in urls:
+        try:
+            httpx.head(url, timeout=8)
+            return True, url
+        except httpx.HTTPError as e:
+            errors.append(f"{httpx.URL(url).host}: {type(e).__name__}: {str(e)[:60]}")
+    return False, "; ".join(errors)
+
+
+def health_pushes(down: list[tuple[str, str, int, str]], back: list[tuple[str, str, int]]) -> list[tuple[str, str, list[str], list[str]]]:
+    """(title, body, tags, boards) for this pass's board-health changes. `down`: (board, platform, fails, error) for
     boards that reached the alert threshold this pass; `back`: (board, platform, fails) for boards reachable
     again. Boards on one platform failing with the same error (URLs aside: each names its own host) get one
     push, as do boards coming back together, so a platform outage (Workday, 2026-11-28: 41 boards) is one
     alert, not one per board."""
-    out: list[tuple[str, str, list[str]]] = []
+    out: list[tuple[str, str, list[str], list[str]]] = []
     groups: dict[tuple[str, str], list[tuple[str, int, str]]] = {}
     for name, platform, fails, err in down:
         groups.setdefault((platform, re.sub(r"\s*(\bfrom\s+)?\bhttps?://\S+", "", err)), []).append((name, fails, err))
     for (platform, err), xs in groups.items():
         if len(xs) == 1:
             name, fails, full = xs[0]
-            out.append((f"jobwatch: {name} unreachable", f"{fails} runs failed. Status unknown.\n{full}", ["warning"]))
+            out.append((f"jobwatch: {name} unreachable", f"{fails} runs failed. Status unknown.\n{full}", ["warning"], [name]))
         else:
             names = ", ".join(n for n, _, _ in xs)
             out.append((f"jobwatch: {platform.capitalize()} unreachable ({len(xs)} boards)",
-                        f"{xs[0][1]} runs failed. Status unknown.\n{err}\n{names}", ["warning"]))
+                        f"{xs[0][1]} runs failed. Status unknown.\n{err}\n{names}", ["warning"], [n for n, _, _ in xs]))
     by_platform: dict[str, list[tuple[str, int]]] = {}
     for name, platform, fails in back:
         by_platform.setdefault(platform, []).append((name, fails))
     for platform, xs in by_platform.items():
         if len(xs) == 1:
-            out.append((f"jobwatch: {xs[0][0]} back", f"Reachable again after {xs[0][1]} failed runs.", []))
+            out.append((f"jobwatch: {xs[0][0]} back", f"Reachable again after {xs[0][1]} failed runs.", [], [xs[0][0]]))
         else:
             out.append((f"jobwatch: {platform.capitalize()} back ({len(xs)} boards)",
-                        "Reachable again: " + ", ".join(n for n, _ in xs), []))
+                        "Reachable again: " + ", ".join(n for n, _ in xs), [], [n for n, _ in xs]))
     return out
 
 
@@ -202,6 +224,11 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
     ats_of: dict[str, str] = {}
     went_down: list[tuple[str, str, int, str]] = []  # boards reaching the failure-alert threshold this pass
     came_back: list[tuple[str, str, int]] = []        # alerted boards reachable again this pass
+    attempted = failed = 0
+    up, why = online()
+    if not up:
+        print(f"offline: no internet ({why}); pass skipped, no state written")
+        return 1
 
     with client() as c:
         for i, b in enumerate(load_boards(names)):
@@ -214,13 +241,16 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
             baseline = "baseline_at" not in bs
             full = baseline or (pass_no - i) % FULL_SWEEP_EVERY == 0
             skip = {k for k, e in known.items() if e.get("status") not in ("pending", "jdcheck")}
+            attempted += 1
             try:
                 jobs = FETCHERS[kind(b)](c, b, skip=skip, location_ok=pf.location_ok, full=full)
             except Exception as e:
                 h.update(ok=False, error=f"{type(e).__name__}: {str(e)[:150]}", fails=h.get("fails", 0) + 1)
                 h.setdefault("failing_since", ts)
+                failed += 1
                 print(f"{name:<14} UNKNOWN (fetch failed: {h['error']})")
-                if h["fails"] == cfg["board_fail_alert_after"]:
+                # alerted is set only once the push is delivered, so an undelivered alert is retried
+                if h["fails"] >= cfg["board_fail_alert_after"] and not h.get("alerted"):
                     went_down.append((name, kind(b), h["fails"], h["error"]))
                 continue
 
@@ -244,14 +274,20 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
             jd_queue += [j for j in jobs if known.get(j.id, {}).get("status") == "jdcheck" and j not in jd_queue]
             if baseline:
                 bs["baseline_at"] = ts
-            if not h.get("ok", True) and h.get("fails", 0) >= cfg["board_fail_alert_after"]:
+            if not h.get("ok", True) and h.get("alerted"):  # no "back" for an outage never reported
                 came_back.append((name, kind(b), h["fails"]))
             health[name] = {"ok": True, "fails": 0}
             print(f"{name:<14} fetched={len(jobs):<4} new={len(new):<4} passed={passed:<3} "
                   + (f"jd-check={jd_wait} " if jd_wait else "")
                   + ("(baseline: recorded, no alerts)" if baseline else ""))
-        for title, body, tags in health_pushes(went_down, came_back):
-            notify.push(title, body, tags=tags or None, dry_run=dry_run)
+        if attempted >= OFFLINE_MIN_BOARDS and failed >= OFFLINE_SHARE * attempted:
+            print(f"offline: {failed} of {attempted} boards failed; this machine's network looks down, so the pass "
+                  "is not counted (no board-health change, no liveness tries, no alerts, no state written)")
+            return 1
+        for title, body, tags, boards in health_pushes(went_down, came_back):
+            if notify.push(title, body, tags=tags or None, dry_run=dry_run) and tags:  # tags: an "unreachable" push
+                for n in boards:
+                    health[n]["alerted"] = True
 
         enriched: set[str] = set()  # board:id already given its detail lookup this pass
         alerts += jd_pass(c, pf, cfg, seen, jd_queue, ats_of, enriched)
