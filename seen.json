@@ -82951,6 +82951,12 @@
      "req": "REQ-10094640",
      "status": "filtered"
     },
+    "REQ-10094653": {
+     "first_seen": "2026-12-10T21:12:36+00:00",
+     "jd_score": 0,
+     "req": "REQ-10094653",
+     "status": "filtered"
+    },
     "REQ-10094658": {
      "first_seen": "2026-12-09T13:22:37+00:00",
      "req": "REQ-10094658",
