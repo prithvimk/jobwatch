@@ -40050,6 +40050,10 @@
      "first_seen": "2026-12-10T10:12:36+00:00",
      "status": "filtered"
     },
+    "8467602": {
+     "first_seen": "2026-12-10T13:22:37+00:00",
+     "status": "filtered"
+    },
     "8470305": {
      "first_seen": "2026-12-09T22:42:36+00:00",
      "status": "filtered"
@@ -77055,6 +77059,11 @@
      "first_seen": "2026-11-26T09:32:37+00:00",
      "req": "PT-JR046705",
      "status": "screened"
+    },
+    "PT-JR046726": {
+     "first_seen": "2026-12-10T13:22:37+00:00",
+     "req": "PT-JR046726",
+     "status": "filtered"
     },
     "PT-JR046727-2": {
      "first_seen": "2026-11-21T17:49:26+00:00",
