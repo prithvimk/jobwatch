@@ -304,10 +304,8 @@
   "ok": true
  },
  "Roche": {
-  "error": "WorkdayError: HTTP 429 from https://roche.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-10T14:22:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Rubrik": {
   "fails": 0,
