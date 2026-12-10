@@ -208,8 +208,10 @@
   "ok": true
  },
  "Maersk": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://maersk.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-10T18:32:38+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Mastercard": {
   "fails": 0,
