@@ -82900,6 +82900,13 @@
      "req": "REQ-10094497",
      "status": "filtered"
     },
+    "REQ-10094590": {
+     "first_seen": "2026-12-10T18:22:36+00:00",
+     "jd_score": 9,
+     "req": "REQ-10094590",
+     "status": "screened",
+     "via": "jd"
+    },
     "REQ-10094640": {
      "first_seen": "2026-12-10T10:52:38+00:00",
      "jd_score": 0,
