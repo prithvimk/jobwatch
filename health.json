@@ -4,10 +4,8 @@
   "ok": true
  },
  "Adobe": {
-  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AlphaGrep": {
   "fails": 0,
@@ -70,10 +68,8 @@
   "ok": true
  },
  "Cisco": {
-  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Citi": {
   "fails": 0,
@@ -128,10 +124,8 @@
   "ok": true
  },
  "GE HealthCare": {
-  "error": "WorkdayError: HTTP 429 from https://gehc.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GE Vernova": {
   "fails": 0,
@@ -202,10 +196,8 @@
   "ok": true
  },
  "Lowe's": {
-  "error": "WorkdayError: HTTP 429 from https://lowes.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "MSCI": {
   "fails": 0,
@@ -252,10 +244,8 @@
   "ok": true
  },
  "NVIDIA": {
-  "error": "WorkdayError: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Netomi": {
   "fails": 0,
@@ -282,16 +272,12 @@
   "ok": true
  },
  "P&G": {
-  "error": "WorkdayError: HTTP 429 from https://pg.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "PayPal": {
-  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Pfizer": {
   "fails": 0,
@@ -326,10 +312,8 @@
   "ok": true
  },
  "S&P Global": {
-  "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Salesforce": {
   "fails": 0,
@@ -364,10 +348,8 @@
   "ok": true
  },
  "State Street": {
-  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Stripe": {
   "fails": 0,
@@ -382,10 +364,8 @@
   "ok": true
  },
  "Target": {
-  "error": "WorkdayError: HTTP 429 from https://target.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Teradata": {
   "fails": 0,
