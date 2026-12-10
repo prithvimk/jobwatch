@@ -15291,6 +15291,12 @@
      "req": "10626010",
      "status": "filtered"
     },
+    "10626330": {
+     "first_seen": "2026-12-10T20:32:36+00:00",
+     "jd_score": 0,
+     "req": "10626330",
+     "status": "filtered"
+    },
     "3104755": {
      "first_seen": "2026-11-21T17:06:02+00:00",
      "req": "3104755",
@@ -87016,6 +87022,11 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "Data Platform Software Engineer_6105",
      "status": "baseline"
+    },
+    "8941370002": {
+     "first_seen": "2026-12-10T20:32:36+00:00",
+     "req": "Assistant General Counsel_6092",
+     "status": "filtered"
     },
     "8945315002": {
      "first_seen": "2026-11-26T07:47:37+00:00",
