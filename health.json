@@ -20,10 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -50,10 +48,8 @@
   "ok": true
  },
  "BlackRock": {
-  "error": "WorkdayError: HTTP 429 from https://blackrock.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Blackstone": {
   "fails": 0,
@@ -264,10 +260,8 @@
   "ok": true
  },
  "Northern Trust": {
-  "error": "WorkdayError: HTTP 429 from https://ntrs.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Novartis": {
   "fails": 0,
@@ -354,10 +348,8 @@
   "ok": true
  },
  "State Street": {
-  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-10T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Stripe": {
   "fails": 0,
