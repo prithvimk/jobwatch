@@ -15297,6 +15297,11 @@
      "req": "10626330",
      "status": "filtered"
     },
+    "10626357": {
+     "first_seen": "2026-12-10T20:57:36+00:00",
+     "req": "10626357",
+     "status": "filtered"
+    },
     "3104755": {
      "first_seen": "2026-11-21T17:06:02+00:00",
      "req": "3104755",
@@ -105739,6 +105744,11 @@
     },
     "8439340": {
      "first_seen": "2026-12-02T22:02:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8440115": {
+     "first_seen": "2026-12-10T20:57:36+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
