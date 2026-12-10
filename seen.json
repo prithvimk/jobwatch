@@ -40154,6 +40154,11 @@
      "first_seen": "2026-12-07T22:22:37+00:00",
      "status": "filtered"
     },
+    "8461146": {
+     "first_seen": "2026-12-10T16:22:37+00:00",
+     "req": "1068",
+     "status": "filtered"
+    },
     "8462204": {
      "first_seen": "2026-12-10T08:42:37+00:00",
      "status": "filtered"
@@ -113726,6 +113731,12 @@
      "first_seen": "2026-12-07T07:02:39+00:00",
      "jd_score": 0,
      "req": "R-563386",
+     "status": "filtered"
+    },
+    "R-564441": {
+     "first_seen": "2026-12-10T16:22:37+00:00",
+     "jd_score": 0,
+     "req": "R-564441",
      "status": "filtered"
     },
     "R-564504": {
