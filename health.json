@@ -72,8 +72,10 @@
   "ok": true
  },
  "Citi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T13:22:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Cloudflare": {
   "fails": 0,
@@ -180,8 +182,10 @@
   "ok": true
  },
  "Invesco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-11T13:22:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "JPMC": {
   "fails": 0,
