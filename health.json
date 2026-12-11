@@ -44,8 +44,10 @@
   "ok": true
  },
  "Barclays": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://barclays.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-11T21:57:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "BlackRock": {
   "fails": 0,
@@ -192,8 +194,10 @@
   "ok": true
  },
  "LSEG": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://lseg.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-11T21:57:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Lowe's": {
   "fails": 0,
@@ -368,10 +372,8 @@
   "ok": true
  },
  "Teradata": {
-  "error": "Gr8Error: graphql NOT_FOUND",
-  "failing_since": "2026-12-11T21:52:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Twilio": {
   "fails": 0,
