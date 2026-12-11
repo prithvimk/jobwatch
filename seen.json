@@ -84611,6 +84611,11 @@
      "req": "REQ-10094550",
      "status": "filtered"
     },
+    "REQ-10094578-2": {
+     "first_seen": "2026-12-11T18:32:36+00:00",
+     "req": "REQ-10094578",
+     "status": "filtered"
+    },
     "REQ-10094590": {
      "first_seen": "2026-12-10T18:22:36+00:00",
      "jd_score": 9,
