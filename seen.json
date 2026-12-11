@@ -30229,6 +30229,12 @@
      "req": "2032941",
      "status": "filtered"
     },
+    "2032959": {
+     "first_seen": "2026-12-11T09:32:36+00:00",
+     "jd_score": 0,
+     "req": "2032959",
+     "status": "filtered"
+    },
     "2033018": {
      "first_seen": "2026-12-02T05:12:37+00:00",
      "jd_score": 0,
@@ -61541,6 +61547,11 @@
      "req": "70265",
      "status": "filtered"
     },
+    "563774612803090": {
+     "first_seen": "2026-12-11T09:32:36+00:00",
+     "req": "70381",
+     "status": "filtered"
+    },
     "563774612803285": {
      "first_seen": "2026-12-11T06:52:36+00:00",
      "jd_score": 0,
@@ -73366,6 +73377,12 @@
      "req": "R206080",
      "status": "filtered"
     },
+    "R206083": {
+     "first_seen": "2026-12-11T09:32:36+00:00",
+     "jd_score": 0,
+     "req": "R206083",
+     "status": "filtered"
+    },
     "R206237": {
      "first_seen": "2026-12-09T08:52:37+00:00",
      "jd_score": 0,
@@ -77048,6 +77065,10 @@
   "Moody's": {
    "baseline_at": "2026-11-22T13:32:38+00:00",
    "jobs": {
+    "100021822320": {
+     "first_seen": "2026-12-11T09:32:36+00:00",
+     "status": "filtered"
+    },
     "100021822352": {
      "first_seen": "2026-11-22T13:32:38+00:00",
      "status": "baseline"
@@ -79895,10 +79916,22 @@
      "req": "JR2031309",
      "status": "filtered"
     },
+    "JR2031362": {
+     "first_seen": "2026-12-11T09:32:36+00:00",
+     "jd_score": 0,
+     "req": "JR2031362",
+     "status": "filtered"
+    },
     "JR2031379-1": {
      "first_seen": "2026-12-10T12:37:37+00:00",
      "jd_score": 2,
      "req": "JR2031379",
+     "status": "filtered"
+    },
+    "JR2031433-1": {
+     "first_seen": "2026-12-11T09:32:36+00:00",
+     "jd_score": 2,
+     "req": "JR2031433",
      "status": "filtered"
     },
     "JR2031435": {
@@ -99228,6 +99261,10 @@
     "afaaccae-b713-4432-9c04-cc8b1be52d59": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "b02e03bb-57c0-4ab3-ba3d-e9962a51b19c": {
+     "first_seen": "2026-12-11T09:32:36+00:00",
+     "status": "filtered"
     },
     "b03d6227-9b7e-4159-8aa3-bac14c8eaf73": {
      "first_seen": "2026-12-09T04:42:50+00:00",
