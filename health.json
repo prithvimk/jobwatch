@@ -124,10 +124,8 @@
   "ok": true
  },
  "GE HealthCare": {
-  "error": "WorkdayError: HTTP 429 from https://gehc.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-11T12:22:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GE Vernova": {
   "fails": 0,
@@ -314,8 +312,10 @@
   "ok": true
  },
  "S&P Global": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T12:32:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Salesforce": {
   "fails": 0,
