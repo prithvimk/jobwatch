@@ -216,10 +216,8 @@
   "ok": true
  },
  "Meesho": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-12-11T11:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
   "fails": 0,
@@ -314,10 +312,8 @@
   "ok": true
  },
  "S&P Global": {
-  "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-11T11:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Salesforce": {
   "fails": 0,
