@@ -68,8 +68,10 @@
   "ok": true
  },
  "Cisco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T07:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Citi": {
   "fails": 0,
@@ -364,8 +366,10 @@
   "ok": true
  },
  "Target": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://target.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T07:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Teradata": {
   "fails": 0,
@@ -380,12 +384,16 @@
   "ok": true
  },
  "Vanguard": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T07:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Visa": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T07:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Walmart Global Tech": {
   "fails": 0,
