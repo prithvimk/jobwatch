@@ -20,16 +20,12 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-11T10:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
-  "error": "WorkdayError: HTTP 429 from https://athene.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-11T10:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AstraZeneca": {
   "fails": 0,
