@@ -44,10 +44,8 @@
   "ok": true
  },
  "Barclays": {
-  "error": "WorkdayError: HTTP 429 from https://barclays.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-11T21:57:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "BlackRock": {
   "fails": 0,
@@ -194,10 +192,8 @@
   "ok": true
  },
  "LSEG": {
-  "error": "WorkdayError: HTTP 429 from https://lseg.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-11T21:57:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Lowe's": {
   "fails": 0,
