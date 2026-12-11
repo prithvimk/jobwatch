@@ -72,8 +72,10 @@
   "ok": true
  },
  "Citi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T15:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Cloudflare": {
   "fails": 0,
@@ -188,10 +190,8 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-11T14:57:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
   "fails": 0,
@@ -314,8 +314,10 @@
   "ok": true
  },
  "S&P Global": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T15:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Salesforce": {
   "fails": 0,
