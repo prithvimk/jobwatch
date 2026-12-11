@@ -20,8 +20,10 @@
   "ok": true
  },
  "Amgen": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-11T11:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Apollo": {
   "fails": 0,
@@ -124,8 +126,10 @@
   "ok": true
  },
  "GE HealthCare": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gehc.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T11:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GE Vernova": {
   "fails": 0,
@@ -180,8 +184,10 @@
   "ok": true
  },
  "Invesco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-11T11:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "JPMC": {
   "fails": 0,
@@ -196,12 +202,16 @@
   "ok": true
  },
  "Lowe's": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://lowes.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-11T11:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSCI": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadTimeout: The read operation timed out",
+  "failing_since": "2026-12-11T11:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSD": {
   "fails": 0,
@@ -260,8 +270,10 @@
   "ok": true
  },
  "Northern Trust": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ntrs.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-11T11:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Novartis": {
   "fails": 0,
@@ -276,8 +288,10 @@
   "ok": true
  },
  "PayPal": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-11T11:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Pfizer": {
   "fails": 0,
