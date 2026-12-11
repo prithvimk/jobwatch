@@ -202,7 +202,7 @@
  "MSCI": {
   "error": "ReadTimeout: The read operation timed out",
   "failing_since": "2026-12-11T03:52:37+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "MSD": {
