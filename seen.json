@@ -24002,6 +24002,12 @@
      "req": "JR-0000109827",
      "status": "baseline"
     },
+    "JR-0000110023-4": {
+     "first_seen": "2026-12-11T14:32:37+00:00",
+     "jd_score": 0,
+     "req": "JR-0000110023",
+     "status": "filtered"
+    },
     "JR-0000110087": {
      "first_seen": "2026-11-23T06:22:37+00:00",
      "req": "JR-0000110087",
@@ -48229,6 +48235,11 @@
      "req": "P-1110",
      "status": "filtered"
     },
+    "8979905002": {
+     "first_seen": "2026-12-11T14:32:37+00:00",
+     "req": "SLSQ128R268",
+     "status": "filtered"
+    },
     "8979992002": {
      "first_seen": "2026-12-10T02:32:36+00:00",
      "req": "SLSQ128R387",
@@ -62058,12 +62069,24 @@
      "req": "70718",
      "status": "filtered"
     },
+    "563774612810099": {
+     "first_seen": "2026-12-11T14:32:37+00:00",
+     "jd_score": 0,
+     "req": "70725",
+     "status": "filtered"
+    },
     "563774612810100": {
      "first_seen": "2026-12-11T14:22:37+00:00",
      "jd_score": 14,
      "req": "70724",
      "status": "screened",
      "via": "jd"
+    },
+    "563774612810179": {
+     "first_seen": "2026-12-11T14:32:37+00:00",
+     "jd_score": 0,
+     "req": "70727",
+     "status": "filtered"
     }
    }
   },
@@ -87333,6 +87356,12 @@
      "req": "R0139529",
      "status": "filtered"
     },
+    "R0139586": {
+     "first_seen": "2026-12-11T14:32:37+00:00",
+     "jd_score": 0,
+     "req": "R0139586",
+     "status": "filtered"
+    },
     "R0139587": {
      "first_seen": "2026-12-11T09:02:36+00:00",
      "jd_score": 0,
@@ -89019,6 +89048,12 @@
      "first_seen": "2026-12-03T14:32:37+00:00",
      "req": "56718",
      "status": "screened"
+    },
+    "57213": {
+     "first_seen": "2026-12-11T14:32:37+00:00",
+     "jd_score": 0,
+     "req": "57213",
+     "status": "filtered"
     },
     "57411": {
      "first_seen": "2026-12-09T09:02:37+00:00",
@@ -107687,6 +107722,11 @@
     },
     "8469389": {
      "first_seen": "2026-12-09T16:42:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8469541": {
+     "first_seen": "2026-12-11T14:32:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     }
