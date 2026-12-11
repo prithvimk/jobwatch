@@ -86911,6 +86911,16 @@
      "req": "REQ5324",
      "status": "filtered"
     },
+    "8469066": {
+     "first_seen": "2026-12-11T17:42:36+00:00",
+     "req": "REQ5376",
+     "status": "filtered"
+    },
+    "8469071": {
+     "first_seen": "2026-12-11T17:42:36+00:00",
+     "req": "REQ5370",
+     "status": "filtered"
+    },
     "8469682": {
      "first_seen": "2026-12-09T19:22:37+00:00",
      "req": "REQ5395",
@@ -93385,6 +93395,10 @@
     "e2c4f4ac-9d73-4d14-b878-934ac3a8c0dc": {
      "first_seen": "2026-11-26T05:02:36+00:00",
      "status": "baseline"
+    },
+    "e5136ed7-e76a-4960-93fb-ddc74a2e935d": {
+     "first_seen": "2026-12-11T17:42:36+00:00",
+     "status": "filtered"
     },
     "e759f0c1-7e02-48f9-af5a-8db79cd45636": {
      "first_seen": "2026-11-26T05:02:36+00:00",
