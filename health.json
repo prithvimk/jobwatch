@@ -52,10 +52,8 @@
   "ok": true
  },
  "Blackstone": {
-  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T02:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -126,8 +124,10 @@
   "ok": true
  },
  "GE HealthCare": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gehc.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-12T02:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GE Vernova": {
   "fails": 0,
@@ -189,7 +189,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 17,
+  "fails": 18,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -257,8 +257,10 @@
   "ok": true
  },
  "Nike": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nike.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T02:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Nomura": {
   "fails": 0,
@@ -277,8 +279,10 @@
   "ok": true
  },
  "P&G": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://pg.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-12T02:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "PayPal": {
   "fails": 0,
@@ -384,7 +388,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://www.ubs.com/1/e/career_candidates/service.html'\nFor more information check: https://developer.mozilla.or",
   "failing_since": "2026-12-12T00:32:37+00:00",
-  "fails": 11,
+  "fails": 12,
   "ok": false
  },
  "Vanguard": {
