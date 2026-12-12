@@ -108,12 +108,16 @@
   "ok": true
  },
  "Expedia": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://expedia.wd108.myworkdayjobs.com",
+  "failing_since": "2026-12-12T06:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "FactSet": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://factset.wd108.myworkdayjobs.com",
+  "failing_since": "2026-12-12T06:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Fidelity International": {
   "fails": 0,
