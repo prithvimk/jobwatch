@@ -40,32 +40,23 @@
   "ok": true
  },
  "Bank of America": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://ghr.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Barclays": {
   "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://barclays.wd3.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "BlackRock": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://blackrock.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 29,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Blackstone": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -109,9 +100,9 @@
  },
  "Deutsche Bank": {
   "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://db.wd3.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 29,
+  "fails": 30,
   "ok": false
  },
  "Eightfold AI": {
@@ -134,7 +125,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Franklin Templeton": {
@@ -190,22 +181,16 @@
   "ok": true
  },
  "Intel": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://intel.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Intuit": {
   "fails": 0,
   "ok": true
  },
  "Invesco": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "JPMC": {
   "fails": 0,
@@ -217,9 +202,9 @@
  },
  "LSEG": {
   "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://lseg.wd3.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 29,
+  "fails": 30,
   "ok": false
  },
  "Lowe's": {
@@ -236,17 +221,14 @@
  },
  "Maersk": {
   "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://maersk.wd3.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Mastercard": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://mastercard.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Meesho": {
   "fails": 0,
@@ -285,11 +267,8 @@
   "ok": true
  },
  "Nike": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://nike.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nomura": {
   "fails": 0,
@@ -303,7 +282,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Okta": {
@@ -315,18 +294,12 @@
   "ok": true
  },
  "PayPal": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://paypal.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Pfizer": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
@@ -352,7 +325,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Rubrik": {
@@ -371,7 +344,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Sarvam": {
@@ -384,9 +357,9 @@
  },
  "Shell": {
   "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://shell.wd3.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Sigmoid": {
@@ -402,11 +375,8 @@
   "ok": true
  },
  "State Street": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://statestreet.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 30,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Stripe": {
   "fails": 0,
@@ -449,11 +419,8 @@
   "ok": true
  },
  "Wells Fargo": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 403 from https://wd1.myworkdaysite.com",
-  "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 29,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "WorldQuant": {
   "fails": 0,
