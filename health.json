@@ -4,10 +4,8 @@
   "ok": true
  },
  "Adobe": {
-  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T20:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AlphaGrep": {
   "fails": 0,
@@ -174,8 +172,10 @@
   "ok": true
  },
  "Intel": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T20:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Intuit": {
   "fails": 0,
@@ -190,10 +190,8 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T20:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
   "fails": 0,
@@ -244,16 +242,12 @@
   "ok": true
  },
  "Morningstar": {
-  "error": "WorkdayError: HTTP 429 from https://morningstar.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T20:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "NVIDIA": {
-  "error": "WorkdayError: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T20:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Netomi": {
   "fails": 0,
@@ -288,10 +282,8 @@
   "ok": true
  },
  "Pfizer": {
-  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T20:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
@@ -394,10 +386,8 @@
   "ok": true
  },
  "Visa": {
-  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T20:37:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Walmart Global Tech": {
   "fails": 0,
