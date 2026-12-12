@@ -72,10 +72,8 @@
   "ok": true
  },
  "Citi": {
-  "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T15:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Cloudflare": {
   "fails": 0,
@@ -174,18 +172,18 @@
   "ok": true
  },
  "Intel": {
-  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T15:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Intuit": {
   "fails": 0,
   "ok": true
  },
  "Invesco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "JPMC": {
   "fails": 0,
@@ -264,8 +262,10 @@
   "ok": true
  },
  "Northern Trust": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ntrs.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Novartis": {
   "fails": 0,
@@ -352,8 +352,10 @@
   "ok": true
  },
  "State Street": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Stripe": {
   "fails": 0,
