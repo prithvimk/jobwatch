@@ -20,10 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T19:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -58,10 +56,8 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T19:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Capital One": {
   "fails": 0,
@@ -132,10 +128,8 @@
   "ok": true
  },
  "GE Vernova": {
-  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T19:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GSK": {
   "fails": 0,
@@ -282,10 +276,8 @@
   "ok": true
  },
  "PayPal": {
-  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T19:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Pfizer": {
   "fails": 0,
