@@ -72,8 +72,10 @@
   "ok": true
  },
  "Citi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-12T17:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Cloudflare": {
   "fails": 0,
@@ -132,10 +134,8 @@
   "ok": true
  },
  "GSK": {
-  "error": "WorkdayError: HTTP 429 from https://gsk.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Glance": {
   "fails": 0,
@@ -174,8 +174,10 @@
   "ok": true
  },
  "Intel": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T17:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Intuit": {
   "fails": 0,
@@ -190,10 +192,8 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
   "fails": 0,
@@ -208,10 +208,8 @@
   "ok": true
  },
  "MSD": {
-  "error": "WorkdayError: HTTP 429 from https://msd.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Maersk": {
   "fails": 0,
@@ -278,20 +276,18 @@
   "ok": true
  },
  "P&G": {
-  "error": "WorkdayError: HTTP 429 from https://pg.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
- },
- "PayPal": {
   "fails": 0,
   "ok": true
  },
- "Pfizer": {
-  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T17:22:36+00:00",
+ "PayPal": {
+  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T17:32:36+00:00",
   "fails": 1,
   "ok": false
+ },
+ "Pfizer": {
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
