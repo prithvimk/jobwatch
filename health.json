@@ -108,10 +108,8 @@
   "ok": true
  },
  "Expedia": {
-  "error": "WorkdayError: HTTP 500 from https://expedia.wd108.myworkdayjobs.com",
-  "failing_since": "2026-12-12T06:07:36+00:00",
-  "fails": 2,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "FactSet": {
   "fails": 0,
@@ -318,10 +316,8 @@
   "ok": true
  },
  "Salesforce": {
-  "error": "WorkdayError: HTTP 500 from https://salesforce.wd12.myworkdayjobs.com",
-  "failing_since": "2026-12-12T06:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sanofi": {
   "fails": 0,
