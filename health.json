@@ -52,8 +52,10 @@
   "ok": true
  },
  "Blackstone": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T14:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -174,7 +176,7 @@
  "Intel": {
   "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-12T14:12:36+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Intuit": {
@@ -198,10 +200,8 @@
   "ok": true
  },
  "Lowe's": {
-  "error": "WorkdayError: HTTP 429 from https://lowes.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T14:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "MSCI": {
   "fails": 0,
@@ -216,8 +216,10 @@
   "ok": true
  },
  "Mastercard": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T14:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Meesho": {
   "fails": 0,
@@ -256,8 +258,10 @@
   "ok": true
  },
  "Nike": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nike.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T14:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Nomura": {
   "fails": 0,
@@ -280,8 +284,10 @@
   "ok": true
  },
  "PayPal": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T14:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Pfizer": {
   "fails": 0,
