@@ -388,10 +388,8 @@
   "ok": true
  },
  "Walmart Global Tech": {
-  "error": "WorkdayError: HTTP 500 from https://walmart.wd504.myworkdayjobs.com",
-  "failing_since": "2026-12-12T10:32:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Wells Fargo": {
   "fails": 0,
