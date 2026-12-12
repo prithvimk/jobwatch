@@ -20,10 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T16:32:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -50,14 +48,14 @@
   "ok": true
  },
  "BlackRock": {
-  "error": "WorkdayError: HTTP 429 from https://blackrock.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T16:32:36+00:00",
-  "fails": 1,
-  "ok": false
- },
- "Blackstone": {
   "fails": 0,
   "ok": true
+ },
+ "Blackstone": {
+  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T16:42:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -284,10 +282,8 @@
   "ok": true
  },
  "Pfizer": {
-  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T16:32:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
