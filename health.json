@@ -187,7 +187,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 9,
+  "fails": 10,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -382,7 +382,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://www.ubs.com/1/e/career_candidates/service.html'\nFor more information check: https://developer.mozilla.or",
   "failing_since": "2026-12-12T00:32:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Vanguard": {
