@@ -52,8 +52,10 @@
   "ok": true
  },
  "Blackstone": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T02:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -187,7 +189,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 20,
+  "fails": 21,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -211,14 +213,14 @@
   "ok": true
  },
  "Maersk": {
-  "error": "WorkdayError: HTTP 429 from https://maersk.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-12T02:22:36+00:00",
-  "fails": 1,
-  "ok": false
- },
- "Mastercard": {
   "fails": 0,
   "ok": true
+ },
+ "Mastercard": {
+  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T02:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Meesho": {
   "fails": 0,
@@ -285,10 +287,8 @@
   "ok": true
  },
  "Pfizer": {
-  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T02:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
@@ -386,7 +386,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://www.ubs.com/1/e/career_candidates/service.html'\nFor more information check: https://developer.mozilla.or",
   "failing_since": "2026-12-12T00:32:37+00:00",
-  "fails": 14,
+  "fails": 15,
   "ok": false
  },
  "Vanguard": {
