@@ -187,7 +187,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Server error '503 Service Temporarily Unavailable' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?on",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 26,
+  "fails": 27,
   "ok": false
  },
  "Johnson & Johnson": {
