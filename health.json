@@ -20,10 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T13:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -278,14 +276,14 @@
   "ok": true
  },
  "PayPal": {
-  "fails": 0,
-  "ok": true
- },
- "Pfizer": {
-  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T13:22:36+00:00",
+  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T13:32:36+00:00",
   "fails": 1,
   "ok": false
+ },
+ "Pfizer": {
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
@@ -352,8 +350,10 @@
   "ok": true
  },
  "State Street": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T13:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Stripe": {
   "fails": 0,
