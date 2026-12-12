@@ -44,11 +44,8 @@
   "ok": true
  },
  "Barclays": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 33,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "BlackRock": {
   "fails": 0,
@@ -71,8 +68,10 @@
   "ok": true
  },
  "Cisco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-12T10:12:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Citi": {
   "fails": 0,
@@ -99,11 +98,8 @@
   "ok": true
  },
  "Deutsche Bank": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 32,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Eightfold AI": {
   "fails": 0,
@@ -122,11 +118,8 @@
   "ok": true
  },
  "Fidelity International": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 33,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Franklin Templeton": {
   "fails": 0,
@@ -161,8 +154,10 @@
   "ok": true
  },
  "HERE": {
-  "fails": 0,
-  "ok": true
+  "error": "HTTPStatusError: Server error '504 Gateway Time-out' for url 'https://careers.here.com/api/jobs?location=India&limit=100&page=1'\nFor more information check: https://de",
+  "failing_since": "2026-12-12T10:12:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "HSBC": {
   "fails": 0,
@@ -201,11 +196,8 @@
   "ok": true
  },
  "LSEG": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 32,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Lowe's": {
   "fails": 0,
@@ -220,11 +212,8 @@
   "ok": true
  },
  "Maersk": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 33,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Mastercard": {
   "fails": 0,
@@ -251,8 +240,10 @@
   "ok": true
  },
  "Morgan Stanley": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-12T10:12:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Morningstar": {
   "fails": 0,
@@ -303,10 +294,8 @@
   "ok": true
  },
  "Principal": {
-  "error": "HTTPStatusError: Server error '504 Gateway Time-out' for url 'https://careers.principal.com/api/jobs?location=India&limit=100&page=1'\nFor more information check: https",
-  "failing_since": "2026-12-12T10:07:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Qualcomm": {
   "fails": 0,
