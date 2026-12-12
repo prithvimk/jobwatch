@@ -187,7 +187,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=req",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Johnson & Johnson": {
