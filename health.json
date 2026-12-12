@@ -20,10 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T14:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -50,16 +48,12 @@
   "ok": true
  },
  "BlackRock": {
-  "error": "WorkdayError: HTTP 429 from https://blackrock.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T14:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Blackstone": {
-  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T14:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -188,7 +182,7 @@
  "Invesco": {
   "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-12T14:42:36+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "JPMC": {
@@ -204,8 +198,10 @@
   "ok": true
  },
  "Lowe's": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://lowes.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-12T14:47:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSCI": {
   "fails": 0,
@@ -260,10 +256,8 @@
   "ok": true
  },
  "Nike": {
-  "error": "WorkdayError: HTTP 429 from https://nike.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T14:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nomura": {
   "fails": 0,
@@ -358,10 +352,8 @@
   "ok": true
  },
  "State Street": {
-  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-12T14:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Stripe": {
   "fails": 0,
@@ -392,10 +384,8 @@
   "ok": true
  },
  "Vanguard": {
-  "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T14:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Visa": {
   "fails": 0,
