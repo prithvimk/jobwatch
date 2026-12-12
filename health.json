@@ -185,9 +185,9 @@
  },
  "JPMC": {
   "alerted": true,
-  "error": "HTTPStatusError: Server error '503 Service Temporarily Unavailable' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?on",
+  "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 27,
+  "fails": 28,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -203,8 +203,10 @@
   "ok": true
  },
  "MSCI": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadTimeout: The read operation timed out",
+  "failing_since": "2026-12-12T03:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSD": {
   "fails": 0,
