@@ -47,7 +47,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 32,
+  "fails": 33,
   "ok": false
  },
  "BlackRock": {
@@ -102,7 +102,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Eightfold AI": {
@@ -125,7 +125,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 32,
+  "fails": 33,
   "ok": false
  },
  "Franklin Templeton": {
@@ -204,7 +204,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Lowe's": {
@@ -223,7 +223,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 32,
+  "fails": 33,
   "ok": false
  },
  "Mastercard": {
@@ -279,11 +279,8 @@
   "ok": true
  },
  "Novartis": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 32,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Okta": {
   "fails": 0,
@@ -306,8 +303,10 @@
   "ok": true
  },
  "Principal": {
-  "fails": 0,
-  "ok": true
+  "error": "HTTPStatusError: Server error '504 Gateway Time-out' for url 'https://careers.principal.com/api/jobs?location=India&limit=100&page=1'\nFor more information check: https",
+  "failing_since": "2026-12-12T10:07:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Qualcomm": {
   "fails": 0,
@@ -322,11 +321,8 @@
   "ok": true
  },
  "Roche": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 32,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Rubrik": {
   "fails": 0,
@@ -341,11 +337,8 @@
   "ok": true
  },
  "Sanofi": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 32,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sarvam": {
   "fails": 0,
@@ -356,11 +349,8 @@
   "ok": true
  },
  "Shell": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 32,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sigmoid": {
   "fails": 0,
