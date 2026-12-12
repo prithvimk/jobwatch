@@ -187,7 +187,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 14,
+  "fails": 15,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -203,8 +203,10 @@
   "ok": true
  },
  "MSCI": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadTimeout: The read operation timed out",
+  "failing_since": "2026-12-12T01:42:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSD": {
   "fails": 0,
@@ -382,7 +384,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '404 Not Found' for url 'https://www.ubs.com/1/e/career_candidates/service.html'\nFor more information check: https://developer.mozilla.or",
   "failing_since": "2026-12-12T00:32:37+00:00",
-  "fails": 8,
+  "fails": 9,
   "ok": false
  },
  "Vanguard": {
