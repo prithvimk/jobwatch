@@ -20,8 +20,10 @@
   "ok": true
  },
  "Amgen": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T13:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Apollo": {
   "fails": 0,
@@ -280,8 +282,10 @@
   "ok": true
  },
  "Pfizer": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-12T13:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Point72": {
   "fails": 0,
