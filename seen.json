@@ -93322,6 +93322,11 @@
      "first_seen": "2026-11-26T05:02:36+00:00",
      "status": "baseline"
     },
+    "742ae211-c34b-4eb1-b33f-ffb327f88112": {
+     "first_seen": "2026-12-12T07:02:36+00:00",
+     "jd_score": 2,
+     "status": "filtered"
+    },
     "74958f22-116f-41b4-b411-5847b59aef70": {
      "first_seen": "2026-11-26T05:02:36+00:00",
      "status": "baseline"
