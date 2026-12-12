@@ -185,9 +185,9 @@
  },
  "JPMC": {
   "alerted": true,
-  "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
+  "error": "HTTPStatusError: Server error '503 Service Temporarily Unavailable' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?on",
   "failing_since": "2026-12-11T23:42:37+00:00",
-  "fails": 24,
+  "fails": 25,
   "ok": false
  },
  "Johnson & Johnson": {
