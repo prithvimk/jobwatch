@@ -47,7 +47,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "BlackRock": {
@@ -102,7 +102,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Eightfold AI": {
@@ -125,7 +125,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Franklin Templeton": {
@@ -204,7 +204,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:17:36+00:00",
-  "fails": 30,
+  "fails": 31,
   "ok": false
  },
  "Lowe's": {
@@ -223,7 +223,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Mastercard": {
@@ -282,7 +282,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Okta": {
@@ -325,7 +325,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Rubrik": {
@@ -344,7 +344,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Sarvam": {
@@ -359,7 +359,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-12T07:02:36+00:00",
-  "fails": 31,
+  "fails": 32,
   "ok": false
  },
  "Sigmoid": {
