@@ -68,10 +68,8 @@
   "ok": true
  },
  "Cisco": {
-  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T10:12:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Citi": {
   "fails": 0,
@@ -154,10 +152,8 @@
   "ok": true
  },
  "HERE": {
-  "error": "HTTPStatusError: Server error '504 Gateway Time-out' for url 'https://careers.here.com/api/jobs?location=India&limit=100&page=1'\nFor more information check: https://de",
-  "failing_since": "2026-12-12T10:12:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "HSBC": {
   "fails": 0,
@@ -240,10 +236,8 @@
   "ok": true
  },
  "Morgan Stanley": {
-  "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-12T10:12:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Morningstar": {
   "fails": 0,
