@@ -15652,10 +15652,22 @@
      "req": "10627463",
      "status": "filtered"
     },
+    "10627464": {
+     "first_seen": "2026-12-13T07:32:37+00:00",
+     "jd_score": 0,
+     "req": "10627464",
+     "status": "filtered"
+    },
     "10627482": {
      "first_seen": "2026-12-12T09:02:37+00:00",
      "jd_score": 0,
      "req": "10627482",
+     "status": "filtered"
+    },
+    "10627519": {
+     "first_seen": "2026-12-13T07:32:37+00:00",
+     "jd_score": 0,
+     "req": "10627519",
      "status": "filtered"
     },
     "3104755": {

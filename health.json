@@ -36,11 +36,8 @@
   "ok": true
  },
  "BNY": {
-  "alerted": true,
-  "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://eofe.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyDat",
-  "failing_since": "2026-12-13T07:02:37+00:00",
-  "fails": 4,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bank of America": {
   "fails": 0,
@@ -147,11 +144,8 @@
   "ok": true
  },
  "Goldman Sachs": {
-  "alerted": true,
-  "error": "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://hdpc.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=t",
-  "failing_since": "2026-12-13T07:02:37+00:00",
-  "fails": 4,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Groww": {
   "fails": 0,
