@@ -18,8 +18,10 @@
   "ok": true
  },
  "American Express": {
-  "fails": 0,
-  "ok": true
+  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
+  "failing_since": "2026-12-13T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Amgen": {
   "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
@@ -32,8 +34,10 @@
   "ok": true
  },
  "AstraZeneca": {
-  "fails": 0,
-  "ok": true
+  "error": "ConnectError: [Errno 11001] getaddrinfo failed",
+  "failing_since": "2026-12-13T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Atlassian": {
   "fails": 0,
@@ -64,8 +68,10 @@
   "ok": false
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-13T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -324,8 +330,10 @@
   "ok": true
  },
  "Qualcomm": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+  "failing_since": "2026-12-13T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Razorpay": {
   "fails": 0,
@@ -400,8 +408,10 @@
   "ok": true
  },
  "Takeda": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://takeda.wd502.myworkdayjobs.com",
+  "failing_since": "2026-12-13T15:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Target": {
   "error": "WorkdayError: HTTP 429 from https://target.wd5.myworkdayjobs.com",
