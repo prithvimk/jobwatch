@@ -56,8 +56,10 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-13T00:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -204,8 +206,10 @@
   "ok": true
  },
  "MSD": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://msd.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-13T00:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Maersk": {
   "fails": 0,
