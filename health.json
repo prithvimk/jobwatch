@@ -56,8 +56,10 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-13T13:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -68,10 +70,8 @@
   "ok": true
  },
  "Cisco": {
-  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-13T13:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Citi": {
   "fails": 0,
@@ -190,10 +190,8 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-13T13:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
   "fails": 0,
