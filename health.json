@@ -16,8 +16,10 @@
   "ok": true
  },
  "American Express": {
-  "fails": 0,
-  "ok": true
+  "error": "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=t",
+  "failing_since": "2026-12-13T06:57:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Amgen": {
   "fails": 0,
