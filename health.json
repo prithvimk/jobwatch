@@ -4,10 +4,8 @@
   "ok": true
  },
  "Adobe": {
-  "error": "WorkdayError: HTTP 0 from https://adobe.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-14T15:22:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AlphaGrep": {
   "fails": 0,
@@ -174,10 +172,8 @@
   "ok": true
  },
  "Intel": {
-  "error": "WorkdayError: HTTP 0 from https://intel.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-14T15:22:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Intuit": {
   "fails": 0,
@@ -336,8 +332,10 @@
   "ok": true
  },
  "Shell": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://shell.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-14T15:32:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Sigmoid": {
   "fails": 0,
