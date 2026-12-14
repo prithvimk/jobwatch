@@ -24,8 +24,10 @@
   "ok": true
  },
  "Apollo": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://athene.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-14T05:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AstraZeneca": {
   "fails": 0,
@@ -96,8 +98,10 @@
   "ok": true
  },
  "Deutsche Bank": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://db.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-14T05:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Eightfold AI": {
   "fails": 0,
@@ -240,12 +244,16 @@
   "ok": true
  },
  "Morningstar": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://morningstar.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-14T05:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "NVIDIA": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-14T05:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Netomi": {
   "fails": 0,
@@ -348,8 +356,10 @@
   "ok": true
  },
  "State Street": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-14T05:02:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Stripe": {
   "fails": 0,
