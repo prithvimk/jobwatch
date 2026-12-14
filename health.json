@@ -196,8 +196,10 @@
   "ok": true
  },
  "Lowe's": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://lowes.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-14T15:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSCI": {
   "fails": 0,
@@ -334,7 +336,7 @@
  "Shell": {
   "error": "WorkdayError: HTTP 0 from https://shell.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-14T15:32:37+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Sigmoid": {
@@ -350,8 +352,10 @@
   "ok": true
  },
  "State Street": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://statestreet.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-14T15:42:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Stripe": {
   "fails": 0,
