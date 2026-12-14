@@ -12,10 +12,8 @@
   "ok": true
  },
  "Amazon": {
-  "error": "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://www.amazon.jobs/en/search.json?result_limit=100&offset=1400&country=IND&sort=recent'\nFor more ",
-  "failing_since": "2026-12-14T20:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "American Express": {
   "fails": 0,

@@ -97590,6 +97590,11 @@
      "req": "11840",
      "status": "baseline"
     },
+    "8399431": {
+     "first_seen": "2026-12-14T20:07:36+00:00",
+     "req": "11843",
+     "status": "filtered"
+    },
     "8401372": {
      "first_seen": "2026-11-21T20:12:36+00:00",
      "req": "IN11852",
@@ -110552,6 +110557,11 @@
     },
     "8477185": {
      "first_seen": "2026-12-11T18:02:38+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8477964": {
+     "first_seen": "2026-12-14T20:07:36+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     }
