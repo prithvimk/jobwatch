@@ -41940,6 +41940,11 @@
      "req": "1067",
      "status": "filtered"
     },
+    "8448051": {
+     "first_seen": "2026-12-14T20:32:36+00:00",
+     "req": "21132",
+     "status": "filtered"
+    },
     "8448304": {
      "first_seen": "2026-12-07T23:32:37+00:00",
      "status": "filtered"
