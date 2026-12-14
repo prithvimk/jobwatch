@@ -96,8 +96,10 @@
   "ok": true
  },
  "Deutsche Bank": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://db.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-14T15:52:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Eightfold AI": {
   "fails": 0,
@@ -196,10 +198,8 @@
   "ok": true
  },
  "Lowe's": {
-  "error": "WorkdayError: HTTP 0 from https://lowes.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-14T15:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "MSCI": {
   "fails": 0,
@@ -334,10 +334,8 @@
   "ok": true
  },
  "Shell": {
-  "error": "WorkdayError: HTTP 0 from https://shell.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-14T15:32:37+00:00",
-  "fails": 2,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sigmoid": {
   "fails": 0,
@@ -352,10 +350,8 @@
   "ok": true
  },
  "State Street": {
-  "error": "WorkdayError: HTTP 0 from https://statestreet.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-14T15:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Stripe": {
   "fails": 0,
