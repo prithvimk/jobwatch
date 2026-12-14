@@ -4,8 +4,10 @@
   "ok": true
  },
  "Adobe": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://adobe.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-14T15:22:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AlphaGrep": {
   "fails": 0,
@@ -172,8 +174,10 @@
   "ok": true
  },
  "Intel": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 0 from https://intel.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-14T15:22:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Intuit": {
   "fails": 0,
