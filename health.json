@@ -52,10 +52,8 @@
   "ok": true
  },
  "Blackstone": {
-  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-14T17:32:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -174,20 +172,16 @@
   "ok": true
  },
  "Intel": {
-  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-14T17:32:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Intuit": {
   "fails": 0,
   "ok": true
  },
  "Invesco": {
-  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-14T17:32:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "JPMC": {
   "fails": 0,
@@ -286,10 +280,8 @@
   "ok": true
  },
  "Pfizer": {
-  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-14T17:32:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
@@ -356,10 +348,8 @@
   "ok": true
  },
  "State Street": {
-  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-14T17:32:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Stripe": {
   "fails": 0,
