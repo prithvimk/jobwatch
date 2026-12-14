@@ -368,10 +368,8 @@
   "ok": true
  },
  "Teradata": {
-  "error": "Gr8Error: graphql  Request failed with status code 500",
-  "failing_since": "2026-12-14T00:22:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Twilio": {
   "fails": 0,
