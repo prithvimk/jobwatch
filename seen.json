@@ -27676,6 +27676,12 @@
      "req": "46058",
      "status": "baseline"
     },
+    "46059-1": {
+     "first_seen": "2026-12-15T13:22:37+00:00",
+     "jd_score": 0,
+     "req": "46059",
+     "status": "filtered"
+    },
     "46280-1": {
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "46280",
@@ -92608,6 +92614,11 @@
     "8985097002": {
      "first_seen": "2026-12-14T12:12:36+00:00",
      "req": "2358",
+     "status": "filtered"
+    },
+    "8985349002": {
+     "first_seen": "2026-12-15T13:22:37+00:00",
+     "req": "Database Support Engineer_6302",
      "status": "filtered"
     }
    }
