@@ -236,10 +236,8 @@
   "ok": true
  },
  "Morgan Stanley": {
-  "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:07:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Morningstar": {
   "fails": 0,
