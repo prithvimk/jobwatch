@@ -854,6 +854,12 @@
      "req": "R173962",
      "status": "filtered"
     },
+    "R173963": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "jd_score": 0,
+     "req": "R173963",
+     "status": "filtered"
+    },
     "R173980": {
      "first_seen": "2026-12-14T09:57:36+00:00",
      "req": "R173980",
@@ -37744,6 +37750,11 @@
      "req": "261014303",
      "status": "filtered"
     },
+    "261014305": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "req": "261014305",
+     "status": "filtered"
+    },
     "261014334": {
      "first_seen": "2026-12-09T10:32:37+00:00",
      "jd_score": 0,
@@ -56710,6 +56721,11 @@
      "req": "R5057692",
      "status": "baseline"
     },
+    "R5057853-1": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "req": "R5057853",
+     "status": "filtered"
+    },
     "R5057854-2": {
      "first_seen": "2026-11-27T06:22:37+00:00",
      "req": "R5057854",
@@ -61646,6 +61662,12 @@
      "first_seen": "2026-11-25T05:52:36+00:00",
      "req": "62105",
      "status": "baseline"
+    },
+    "563774612393062": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "jd_score": 0,
+     "req": "62276",
+     "status": "filtered"
     },
     "563774612400082": {
      "first_seen": "2026-11-25T05:52:36+00:00",
@@ -76924,6 +76946,12 @@
      "req": "R206237",
      "status": "filtered"
     },
+    "R206240-1": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "jd_score": 0,
+     "req": "R206240",
+     "status": "filtered"
+    },
     "R206273": {
      "first_seen": "2026-12-14T08:12:36+00:00",
      "jd_score": 0,
@@ -91557,6 +91585,11 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "Data Analytics & Research_002",
      "status": "baseline"
+    },
+    "8415878002": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "req": "Software Engineer, Trading and Compliance Technology_3916",
+     "status": "filtered"
     },
     "8428205002": {
      "first_seen": "2026-11-26T07:47:37+00:00",
@@ -117912,6 +117945,12 @@
      "first_seen": "2026-12-08T10:12:36+00:00",
      "req": "184497",
      "status": "filtered"
+    },
+    "184535": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "jd_score": 0,
+     "req": "184535",
+     "status": "filtered"
     }
    }
   },
@@ -120289,6 +120328,12 @@
      "first_seen": "2026-12-10T14:57:37+00:00",
      "jd_score": 2,
      "req": "R-2728558",
+     "status": "filtered"
+    },
+    "R-2728559": {
+     "first_seen": "2026-12-15T10:32:37+00:00",
+     "jd_score": 2,
+     "req": "R-2728559",
      "status": "filtered"
     },
     "R-2728560": {
