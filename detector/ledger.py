@@ -20,6 +20,7 @@ Marking a role:
       uv run python -m detector.ledger skipped <ref>
       uv run python -m detector.ledger shown <ref>     # undo a mark
       uv run python -m detector.ledger pull            # read phone taps now
+      uv run python -m detector.ledger caps            # per-employer application limits (config.yaml company_caps)
 Actions has no private/ directory, so it neither reads nor writes the ledger.
 """
 
@@ -29,7 +30,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -91,6 +92,40 @@ def same_req(d: dict, job: Job) -> dict | None:
             if e.get("board") == job.board and e.get("req") == job.req_id and k != key(job.board, job.id)]
     hits.sort(key=lambda e: e["status"] in RESOLVED, reverse=True)  # a resolved mark wins
     return hits[0] if hits else None
+
+
+def _when(s: str | None) -> datetime | None:
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+    except ValueError:
+        return None
+
+
+def cap_room(d: dict, board: str, cap: dict, now: datetime | None = None) -> tuple[int, str | None]:
+    """Applications left under an employer's rolling limit (cap: max, days), and the date the next slot frees.
+
+    A slot is used by an APPLIED role marked within `days`, or by a SHOWN role (alerted, no reaction yet) shown
+    within `days`: an alert you have not answered already holds the slot it would take. SKIPPED frees it.
+    Returns (room, frees_on): frees_on is set only when room <= 0 (when applications age out far enough).
+    """
+    now = now or datetime.now(timezone.utc)
+    horizon = int(cap["days"]) * 86400
+    applied, shown = [], 0
+    for e in d["roles"].values():
+        if e.get("board") != board:
+            continue
+        if e["status"] == APPLIED and (t := _when(e.get("marked_at"))) and (now - t).total_seconds() < horizon:
+            applied.append(t)
+        elif e["status"] == SHOWN and (t := _when(e.get("shown_at"))) and (now - t).total_seconds() < horizon:
+            shown += 1
+    room = int(cap["max"]) - len(applied) - shown
+    frees = None
+    if room <= 0:
+        applied.sort()
+        need = len(applied) + shown - int(cap["max"]) + 1  # applications that must age out (SHOWN ones go via Skip)
+        if 0 < need <= len(applied):
+            frees = (applied[need - 1] + timedelta(seconds=horizon)).date().isoformat()
+    return room, frees
 
 
 def mark(d: dict, k: str, status: str, at: str | None = None) -> dict:
@@ -231,6 +266,7 @@ def main(argv: list[str] | None = None) -> int:
         p = sub.add_parser(name)
         p.add_argument("refs", nargs="+")
     sub.add_parser("pull")
+    sub.add_parser("caps")
     args = ap.parse_args(argv)
 
     from detector.run import load_env
@@ -240,6 +276,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(done)} mark(s) read from the phone")
         return 0
     d = load()
+    if args.cmd == "caps":
+        import yaml
+        caps = yaml.safe_load((Path(__file__).with_name("config.yaml")).read_text(encoding="utf-8")).get("company_caps") or {}
+        for board, cap in caps.items():
+            room, frees = cap_room(d, board, cap)
+            print(f"{board}: {max(room, 0)} of {cap['max']} free in {cap['days']} days"
+                  + (f", next slot {frees}" if frees else ""))
+        return 0
     if args.cmd == "list":
         rows = [(k, e) for k, e in d["roles"].items() if args.all or e["status"] == SHOWN]
         rows.sort(key=lambda r: r[1].get("shown_at") or "", reverse=True)

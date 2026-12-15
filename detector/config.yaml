@@ -67,6 +67,12 @@ max_liveness_tries: 3
 # Alert once when a board has failed this many runs in a row (visible "unknown" instead of silence).
 board_fail_alert_after: 3
 
+# Employers that limit applications (Expedia: 5 roles per 45 days). Board name -> max applications per rolling
+# `days`. Laptop only (needs the ledger). At the limit, that board's hits are held: not screened, not pushed,
+# still pending. When a slot frees, held roles are alerted best fit first, no more than the free slots.
+company_caps:
+  Expedia: {max: 5, days: 45}
+
 boards:
   Sarvam:
     # AI-native company: any engineering/science title is a candidate, not only ones that say ML.

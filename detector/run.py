@@ -289,6 +289,20 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
                 for n in boards:
                     health[n]["alerted"] = True
 
+        # Employers with an application limit (laptop, needs the ledger): at the limit their hits wait as pending,
+        # unscreened and unpushed, so no detail lookups or Claude calls are spent on them.
+        caps = cfg.get("company_caps") or {}
+        led = ledger.load() if caps and ledger.enabled() else None
+        room: dict[str, int] = {}
+        if led is not None:
+            for board, cap in caps.items():
+                room[board], frees = ledger.cap_room(led, board, cap)
+                if room[board] <= 0 and any(a[0].board == board for a in alerts):
+                    print(f"  at the {board} limit ({cap['max']} per {cap['days']} days)"
+                          + (f", next slot {frees}" if frees else "") + ": its hits are held")
+            alerts = [a for a in alerts if room.get(a[0].board, 1) > 0]
+            jd_queue = [j for j in jd_queue if room.get(j.board, 1) > 0]
+
         enriched: set[str] = set()  # board:id already given its detail lookup this pass
         alerts += jd_pass(c, pf, cfg, seen, jd_queue, ats_of, enriched)
 
@@ -325,7 +339,8 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
             ready.append((job, why, first_seen, entry))
 
         # Ledger (laptop): a repost of a role the user already applied to or skipped is never shown again.
-        led = ledger.load() if ledger.enabled() else None
+        if led is None and ledger.enabled():
+            led = ledger.load()
         reposts: dict[str, dict] = {}
         led_changed = False
         if led is not None:
@@ -379,6 +394,7 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
             v = verdicts.get(key) if screen_roles else None
             results.append((job, why, first_seen, entry, v, notes.get(key, "Screening pending.")))
         results.sort(key=lambda r: (screen.rank(r[4]), r[0].posted_at or "", r[2]), reverse=True)
+        pushed_for: dict[str, int] = {}
         for job, why, first_seen, entry, v, note in results:
             if v and v["verdict"] == "OUT":
                 print(f"  OUT (digest): {job.board} {job.title!r}: {v['out_reason'] or v['one_line']}")
@@ -387,6 +403,9 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
                 entry["status"] = "screened"
                 entry.pop("tries", None)
                 continue
+            if job.board in room and pushed_for.get(job.board, 0) >= room[job.board]:
+                print(f"  held ({job.board} has {room[job.board]} free slot(s), better fits went first): {job.id} {job.title!r}")
+                continue  # stays pending, already screened (verdict cached), retried when a slot frees
             title, body = format_alert(job, first_seen, why, v, note)
             prior = reposts.get(f"{job.board}:{job.id}")
             if prior:
@@ -398,6 +417,7 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
                                priority=4 if v and v["verdict"] == "IN" else 3,
                                actions=ledger.actions(job))
             if sent:
+                pushed_for[job.board] = pushed_for.get(job.board, 0) + 1
                 entry["status"] = "alerted"
                 entry["alerted_at"] = state.now_iso()
                 entry.pop("tries", None)

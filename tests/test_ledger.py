@@ -152,3 +152,35 @@ def test_cli_marks_and_lists(tmp_path, monkeypatch, capsys):
 def test_merge_keeps_repost_status():
     from detector.merge import _job
     assert _job({"first_seen": "a", "status": "pending"}, {"first_seen": "b", "status": "repost"})["status"] == "repost"
+
+
+def _cap_ledger(applied, shown=(), skipped=()):
+    roles = {}
+    for i, t in enumerate(applied):
+        roles[f"X:{i}"] = {"board": "X", "status": ledger.APPLIED, "marked_at": t}
+    for i, t in enumerate(shown):
+        roles[f"X:s{i}"] = {"board": "X", "status": ledger.SHOWN, "shown_at": t}
+    for i, t in enumerate(skipped):
+        roles[f"X:k{i}"] = {"board": "X", "status": ledger.SKIPPED, "marked_at": t, "shown_at": t}
+    return {"roles": roles}
+
+
+def test_cap_room_counts_window_and_names_next_slot():
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+    cap = {"max": 5, "days": 45}
+    d = _cap_ledger(["2026-11-26T09:00:00+00:00", "2026-11-26T13:00:00+00:00", "2026-11-27T19:00:00+00:00",
+                     "2026-12-08T05:00:00+00:00", "2026-12-14T15:00:00+00:00", "2026-12-14T15:10:00+00:00"],
+                    skipped=["2026-12-08T05:00:00+00:00"])
+    room, frees = ledger.cap_room(d, "X", cap, now)
+    assert room == -1 and frees == "2027-01-10"  # 2 must age out to get below 5; the 2nd oldest leaves 2027-01-10
+    # applications older than the window do not count
+    d = _cap_ledger(["2026-10-01T00:00:00+00:00"] * 5)
+    assert ledger.cap_room(d, "X", cap, now) == (5, None)
+
+
+def test_cap_room_holds_a_slot_for_an_unanswered_alert():
+    from datetime import datetime, timezone
+    now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+    d = _cap_ledger(["2026-12-10T00:00:00+00:00"] * 3, shown=["2026-12-14T00:00:00+00:00"])
+    assert ledger.cap_room(d, "X", {"max": 5, "days": 45}, now) == (1, None)
