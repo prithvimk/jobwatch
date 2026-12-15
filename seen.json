@@ -50259,6 +50259,11 @@
      "req": "MKTQ327R21",
      "status": "filtered"
     },
+    "8972941002": {
+     "first_seen": "2026-12-15T22:42:37+00:00",
+     "req": "MKTQ327R24",
+     "status": "filtered"
+    },
     "8972943002": {
      "first_seen": "2026-12-10T09:42:37+00:00",
      "req": "MKTQ327R22",
