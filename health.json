@@ -56,10 +56,8 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Capital One": {
   "fails": 0,
@@ -130,16 +128,12 @@
   "ok": true
  },
  "GE Vernova": {
-  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GSK": {
-  "error": "WorkdayError: HTTP 429 from https://gsk.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Glance": {
   "fails": 0,
@@ -194,10 +188,8 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
   "fails": 0,
@@ -212,10 +204,8 @@
   "ok": true
  },
  "MSD": {
-  "error": "WorkdayError: HTTP 429 from https://msd.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Maersk": {
   "fails": 0,
@@ -246,8 +236,10 @@
   "ok": true
  },
  "Morgan Stanley": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-15T09:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Morningstar": {
   "fails": 0,
@@ -282,10 +274,8 @@
   "ok": true
  },
  "P&G": {
-  "error": "WorkdayError: HTTP 429 from https://pg.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "PayPal": {
   "fails": 0,
@@ -392,10 +382,8 @@
   "ok": true
  },
  "Vanguard": {
-  "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T09:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Visa": {
   "fails": 0,
