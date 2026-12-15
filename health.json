@@ -4,10 +4,8 @@
   "ok": true
  },
  "Adobe": {
-  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T11:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AlphaGrep": {
   "fails": 0,
@@ -70,10 +68,8 @@
   "ok": true
  },
  "Cisco": {
-  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T11:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Citi": {
   "fails": 0,
@@ -128,10 +124,8 @@
   "ok": true
  },
  "GE HealthCare": {
-  "error": "WorkdayError: HTTP 429 from https://gehc.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T11:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GE Vernova": {
   "fails": 0,
@@ -370,10 +364,8 @@
   "ok": true
  },
  "Target": {
-  "error": "WorkdayError: HTTP 429 from https://target.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T11:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Teradata": {
   "fails": 0,
@@ -392,10 +384,8 @@
   "ok": true
  },
  "Visa": {
-  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-15T11:02:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Walmart Global Tech": {
   "fails": 0,
