@@ -44,10 +44,8 @@
   "ok": true
  },
  "Barclays": {
-  "error": "WorkdayError: HTTP 429 from https://barclays.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-15T18:12:38+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "BlackRock": {
   "fails": 0,
