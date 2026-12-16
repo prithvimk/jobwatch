@@ -216,8 +216,10 @@
   "ok": true
  },
  "Meesho": {
-  "fails": 0,
-  "ok": true
+  "error": "ReadTimeout: The read operation timed out",
+  "failing_since": "2026-12-16T13:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Microsoft": {
   "fails": 0,
@@ -304,10 +306,8 @@
   "ok": true
  },
  "Roche": {
-  "error": "WorkdayError: HTTP 0 from https://roche.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-16T13:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Rubrik": {
   "fails": 0,
