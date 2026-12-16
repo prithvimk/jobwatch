@@ -44,10 +44,8 @@
   "ok": true
  },
  "Barclays": {
-  "error": "WorkdayError: HTTP 429 from https://barclays.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-16T21:32:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "BlackRock": {
   "fails": 0,
@@ -189,7 +187,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 14,
+  "fails": 15,
   "ok": false
  },
  "Johnson & Johnson": {
