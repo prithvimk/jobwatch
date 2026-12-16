@@ -52,10 +52,8 @@
   "ok": true
  },
  "Blackstone": {
-  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-16T04:52:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -182,10 +180,8 @@
   "ok": true
  },
  "Invesco": {
-  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-16T04:52:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "JPMC": {
   "fails": 0,
@@ -264,10 +260,8 @@
   "ok": true
  },
  "Northern Trust": {
-  "error": "WorkdayError: HTTP 429 from https://ntrs.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-16T04:52:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Novartis": {
   "fails": 0,
@@ -390,8 +384,10 @@
   "ok": true
  },
  "Visa": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-16T04:57:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Walmart Global Tech": {
   "fails": 0,
