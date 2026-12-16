@@ -43628,6 +43628,11 @@
      "req": "TBH#23645",
      "status": "filtered"
     },
+    "8487096": {
+     "first_seen": "2026-12-16T14:12:36+00:00",
+     "req": "25562",
+     "status": "filtered"
+    },
     "8487231": {
      "first_seen": "2026-12-16T11:07:37+00:00",
      "status": "filtered"
@@ -51078,6 +51083,11 @@
      "req": "SLSQ128R268",
      "status": "filtered"
     },
+    "8979921002": {
+     "first_seen": "2026-12-16T14:12:36+00:00",
+     "req": "FEQ128R292",
+     "status": "filtered"
+    },
     "8979992002": {
      "first_seen": "2026-12-10T02:32:36+00:00",
      "req": "SLSQ128R387",
@@ -51121,6 +51131,16 @@
     "8984921002": {
      "first_seen": "2026-12-16T01:42:39+00:00",
      "req": "P-1638",
+     "status": "filtered"
+    },
+    "8988323002": {
+     "first_seen": "2026-12-16T14:12:36+00:00",
+     "req": "FEQ128R292",
+     "status": "filtered"
+    },
+    "8988324002": {
+     "first_seen": "2026-12-16T14:12:36+00:00",
+     "req": "FEQ128R292",
      "status": "filtered"
     }
    }
