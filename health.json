@@ -4,10 +4,8 @@
   "ok": true
  },
  "Adobe": {
-  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AlphaGrep": {
   "fails": 0,
@@ -182,10 +180,8 @@
   "ok": true
  },
  "Invesco": {
-  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-16T17:12:37+00:00",
-  "fails": 2,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "JPMC": {
   "fails": 0,
@@ -216,10 +212,8 @@
   "ok": true
  },
  "Mastercard": {
-  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-16T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Meesho": {
   "fails": 0,
@@ -318,10 +312,8 @@
   "ok": true
  },
  "S&P Global": {
-  "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Salesforce": {
   "fails": 0,
@@ -372,10 +364,8 @@
   "ok": true
  },
  "Target": {
-  "error": "WorkdayError: HTTP 429 from https://target.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Teradata": {
   "fails": 0,
@@ -390,16 +380,12 @@
   "ok": true
  },
  "Vanguard": {
-  "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Visa": {
-  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T17:22:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Walmart Global Tech": {
   "fails": 0,
