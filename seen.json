@@ -43760,6 +43760,11 @@
      "first_seen": "2026-12-16T17:07:36+00:00",
      "req": "23507",
      "status": "filtered"
+    },
+    "8496263": {
+     "first_seen": "2026-12-16T19:07:36+00:00",
+     "req": "21131",
+     "status": "filtered"
     }
    }
   },
@@ -55262,6 +55267,12 @@
     },
     "J72047": {
      "first_seen": "2026-12-11T09:52:37+00:00",
+     "jd_score": 0,
+     "req": "FIL Bengaluru Office",
+     "status": "filtered"
+    },
+    "J72058-1": {
+     "first_seen": "2026-12-16T19:07:36+00:00",
      "jd_score": 0,
      "req": "FIL Bengaluru Office",
      "status": "filtered"
