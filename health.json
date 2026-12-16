@@ -68,10 +68,8 @@
   "ok": true
  },
  "Cisco": {
-  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Citi": {
   "fails": 0,
@@ -214,10 +212,8 @@
   "ok": true
  },
  "Mastercard": {
-  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-16T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Meesho": {
   "fails": 0,
@@ -240,10 +236,8 @@
   "ok": true
  },
  "Morgan Stanley": {
-  "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Morningstar": {
   "fails": 0,
@@ -278,10 +272,8 @@
   "ok": true
  },
  "P&G": {
-  "error": "WorkdayError: HTTP 429 from https://pg.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "PayPal": {
   "fails": 0,
@@ -372,10 +364,8 @@
   "ok": true
  },
  "Target": {
-  "error": "WorkdayError: HTTP 429 from https://target.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Teradata": {
   "fails": 0,
@@ -390,10 +380,8 @@
   "ok": true
  },
  "Vanguard": {
-  "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-16T07:42:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Visa": {
   "fails": 0,
