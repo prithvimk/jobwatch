@@ -180,18 +180,18 @@
   "ok": true
  },
  "Invesco": {
-  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-16T15:02:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "JPMC": {
   "fails": 0,
   "ok": true
  },
  "Johnson & Johnson": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-16T15:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "LSEG": {
   "fails": 0,
@@ -214,8 +214,10 @@
   "ok": true
  },
  "Mastercard": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-16T15:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Meesho": {
   "fails": 0,
@@ -242,8 +244,10 @@
   "ok": true
  },
  "Morningstar": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://morningstar.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-16T15:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "NVIDIA": {
   "fails": 0,
@@ -382,8 +386,10 @@
   "ok": true
  },
  "Vanguard": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-16T15:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Visa": {
   "fails": 0,
