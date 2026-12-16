@@ -22202,6 +22202,11 @@
      "req": "R-259360",
      "status": "baseline"
     },
+    "563877691438532": {
+     "first_seen": "2026-12-16T09:22:37+00:00",
+     "req": "R-259589",
+     "status": "filtered"
+    },
     "563877691576635": {
      "first_seen": "2026-12-02T09:22:36+00:00",
      "jd_score": 0,
@@ -58575,6 +58580,12 @@
      "req": "R5061578",
      "status": "filtered"
     },
+    "R5061653-2": {
+     "first_seen": "2026-12-16T09:22:37+00:00",
+     "jd_score": 0,
+     "req": "R5061653",
+     "status": "filtered"
+    },
     "R5061687": {
      "first_seen": "2026-12-11T23:42:37+00:00",
      "jd_score": 0,
@@ -60091,6 +60102,12 @@
      "req": "452127",
      "status": "filtered"
     },
+    "452129": {
+     "first_seen": "2026-12-16T09:22:37+00:00",
+     "jd_score": 0,
+     "req": "452129",
+     "status": "filtered"
+    },
     "452131": {
      "first_seen": "2026-12-16T09:12:37+00:00",
      "jd_score": 0,
@@ -60106,6 +60123,12 @@
      "first_seen": "2026-12-09T08:52:37+00:00",
      "jd_score": 1,
      "req": "452135",
+     "status": "filtered"
+    },
+    "452136": {
+     "first_seen": "2026-12-16T09:22:37+00:00",
+     "jd_score": 1,
+     "req": "452136",
      "status": "filtered"
     },
     "452219": {
@@ -105109,6 +105132,12 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
     },
+    "4458a3a8-1ccf-49a4-8887-cebd537151ec": {
+     "first_seen": "2026-12-16T09:22:37+00:00",
+     "jd_score": 8,
+     "status": "screened",
+     "via": "jd"
+    },
     "44a8bfd1-593c-4024-8745-a01cca587cb6": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
@@ -109382,6 +109411,16 @@
      "first_seen": "2026-12-16T07:22:37+00:00",
      "req": "R-802386",
      "status": "screened"
+    },
+    "R-802406": {
+     "first_seen": "2026-12-16T09:22:37+00:00",
+     "req": "R-802406",
+     "status": "filtered"
+    },
+    "R-802408": {
+     "first_seen": "2026-12-16T09:22:37+00:00",
+     "req": "R-802408",
+     "status": "filtered"
     }
    }
   },
