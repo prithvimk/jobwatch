@@ -17900,6 +17900,11 @@
      "req": "26017266",
      "status": "filtered"
     },
+    "26017268": {
+     "first_seen": "2026-12-16T18:42:37+00:00",
+     "req": "26017268",
+     "status": "filtered"
+    },
     "26017273": {
      "first_seen": "2026-12-01T05:02:37+00:00",
      "req": "26017273",
@@ -114917,6 +114922,11 @@
     },
     "8447251": {
      "first_seen": "2026-12-16T16:32:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8447253": {
+     "first_seen": "2026-12-16T18:42:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
