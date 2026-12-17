@@ -4,8 +4,10 @@
   "ok": true
  },
  "Adobe": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T06:52:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AlphaGrep": {
   "fails": 0,
@@ -187,7 +189,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 85,
+  "fails": 86,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -367,8 +369,10 @@
   "ok": true
  },
  "Target": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://target.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T06:52:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Teradata": {
   "fails": 0,
