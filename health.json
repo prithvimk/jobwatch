@@ -187,7 +187,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 136,
+  "fails": 137,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -195,10 +195,8 @@
   "ok": true
  },
  "LSEG": {
-  "error": "WorkdayError: HTTP 0 from https://lseg.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-17T13:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Lowe's": {
   "fails": 0,
