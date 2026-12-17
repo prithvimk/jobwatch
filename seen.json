@@ -58220,10 +58220,26 @@
      "req": "R4051098",
      "status": "filtered"
     },
+    "R4051108-1": {
+     "first_seen": "2026-12-17T18:47:37+00:00",
+     "req": "R4051108",
+     "status": "filtered"
+    },
     "R4051125": {
      "first_seen": "2026-12-14T15:02:37+00:00",
      "jd_score": 0,
      "req": "R4051125",
+     "status": "filtered"
+    },
+    "R4051146-1": {
+     "first_seen": "2026-12-17T18:47:37+00:00",
+     "req": "R4051146",
+     "status": "filtered"
+    },
+    "R4051188-1": {
+     "first_seen": "2026-12-17T18:47:37+00:00",
+     "jd_score": 0,
+     "req": "R4051188",
      "status": "filtered"
     }
    }
