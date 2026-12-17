@@ -51246,6 +51246,11 @@
      "req": "P-1636",
      "status": "filtered"
     },
+    "8979821002": {
+     "first_seen": "2026-12-17T00:07:37+00:00",
+     "req": "P-1636",
+     "status": "filtered"
+    },
     "8979905002": {
      "first_seen": "2026-12-11T14:32:37+00:00",
      "req": "SLSQ128R268",
@@ -56062,6 +56067,11 @@
      "first_seen": "2026-12-11T14:12:37+00:00",
      "jd_score": 0,
      "req": "870746",
+     "status": "filtered"
+    },
+    "870961": {
+     "first_seen": "2026-12-17T00:07:37+00:00",
+     "req": "870961",
      "status": "filtered"
     }
    }
@@ -115212,6 +115222,11 @@
     },
     "8477185": {
      "first_seen": "2026-12-11T18:02:38+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8477558": {
+     "first_seen": "2026-12-17T00:07:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
