@@ -957,6 +957,12 @@
      "first_seen": "2026-12-17T08:22:37+00:00",
      "req": "R174229",
      "status": "filtered"
+    },
+    "R174235": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "jd_score": 0,
+     "req": "R174235",
+     "status": "filtered"
     }
    }
   },
@@ -16957,6 +16963,12 @@
      "first_seen": "2026-12-17T10:02:38+00:00",
      "jd_score": 0,
      "req": "10631752",
+     "status": "filtered"
+    },
+    "10631771": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "jd_score": 0,
+     "req": "10631771",
      "status": "filtered"
     },
     "3104755": {
@@ -54651,6 +54663,12 @@
      "req": "R0458576",
      "status": "baseline"
     },
+    "R0458585-1": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "jd_score": 0,
+     "req": "R0458585",
+     "status": "filtered"
+    },
     "R0458626": {
      "first_seen": "2026-11-25T05:42:36+00:00",
      "req": "R0458626",
@@ -55918,6 +55936,11 @@
     },
     "J72790-1": {
      "first_seen": "2026-11-27T07:22:37+00:00",
+     "req": "Gurgaon Office",
+     "status": "filtered"
+    },
+    "J72861": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
      "req": "Gurgaon Office",
      "status": "filtered"
     },
@@ -61401,6 +61424,11 @@
      "first_seen": "2026-12-10T14:32:37+00:00",
      "jd_score": 0,
      "req": "453019",
+     "status": "filtered"
+    },
+    "453039-1": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "req": "453039",
      "status": "filtered"
     },
     "453271-1": {
@@ -74383,6 +74411,12 @@
      "req": "R-115772",
      "status": "filtered"
     },
+    "R-115775": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "jd_score": 3,
+     "req": "R-115775",
+     "status": "filtered"
+    },
     "R-115941-1": {
      "first_seen": "2026-12-14T11:52:37+00:00",
      "jd_score": 0,
@@ -74439,6 +74473,12 @@
     "R-116581": {
      "first_seen": "2026-12-17T08:57:37+00:00",
      "req": "R-116581",
+     "status": "filtered"
+    },
+    "R-116667": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "jd_score": 0,
+     "req": "R-116667",
      "status": "filtered"
     }
    }
@@ -104859,6 +104899,11 @@
      "req": "JR371761",
      "status": "filtered"
     },
+    "JR371839": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "req": "JR371839",
+     "status": "filtered"
+    },
     "JR371843": {
      "first_seen": "2026-12-16T11:42:37+00:00",
      "req": "JR371843",
@@ -111753,6 +111798,11 @@
      "first_seen": "2026-12-17T08:52:37+00:00",
      "jd_score": 0,
      "req": "R-802479",
+     "status": "filtered"
+    },
+    "R-802483": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "req": "R-802483",
      "status": "filtered"
     }
    }
@@ -122817,6 +122867,11 @@
      "req": "REF087950W",
      "status": "baseline"
     },
+    "REF087958W": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "req": "REF087958W",
+     "status": "screened"
+    },
     "REF087979W": {
      "first_seen": "2026-11-21T16:10:33+00:00",
      "req": "REF087979W",
@@ -125515,6 +125570,11 @@
      "first_seen": "2026-12-14T05:02:37+00:00",
      "jd_score": 2,
      "req": "R-2732514",
+     "status": "filtered"
+    },
+    "R-2732520-1": {
+     "first_seen": "2026-12-17T10:12:37+00:00",
+     "req": "R-2732520",
      "status": "filtered"
     },
     "R-2738247": {
