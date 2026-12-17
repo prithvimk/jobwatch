@@ -4,8 +4,10 @@
   "ok": true
  },
  "Adobe": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T12:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AlphaGrep": {
   "fails": 0,
@@ -68,8 +70,10 @@
   "ok": true
  },
  "Cisco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T12:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Citi": {
   "fails": 0,
@@ -187,7 +191,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 127,
+  "fails": 128,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -239,8 +243,10 @@
   "ok": true
  },
  "Morgan Stanley": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T12:32:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Morningstar": {
   "fails": 0,
