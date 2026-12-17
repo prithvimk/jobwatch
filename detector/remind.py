@@ -16,6 +16,7 @@ left. Each is sent once; the ledger records when. Called by detector.sync after 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -126,21 +127,32 @@ def weekly_text(rows: list[tuple[str, dict]]) -> str:
     return "\n".join(lines) + more
 
 
-def skills_text(verdicts: dict, resume: str, now: datetime) -> tuple[int, str]:
-    """(number of JDs, text): skills asked for in JDs screened in the last 7 days."""
-    week = [v for v in verdicts.values() if v.get("skills") and (when(v.get("screened_at")) or now - timedelta(days=99))
-            >= now - timedelta(days=7)]
+def on_resume(skill: str, resume: str) -> bool:
+    """The skill appears in the resume as a whole word ("R" is not matched inside "Ray")."""
+    return re.search(rf"(?<![\w]){re.escape(skill.lower())}(?![\w])", resume.lower()) is not None
+
+
+def skill_counts(verdicts: dict, resume: str, now: datetime, keep: tuple[str, ...] | None = None,
+                 top: int = 15) -> tuple[int, list[tuple[str, int, bool]]]:
+    """(number of JDs, [(skill, JDs asking, on resume)]) for JDs screened in the last 7 days, most asked first.
+    keep limits the verdicts counted (the status page counts IN and STRETCH only)."""
+    week = [v for v in verdicts.values() if v.get("skills") and (keep is None or v.get("verdict") in keep)
+            and (when(v.get("screened_at")) or now - timedelta(days=99)) >= now - timedelta(days=7)]
     counts: Counter = Counter()
     spelling: dict[str, Counter] = {}
     for v in week:
-        for s in {s.strip() for s in v["skills"]}:
+        for s in {s.strip() for s in v["skills"] if s.strip()}:
             low = s.lower()
             counts[low] += 1
             spelling.setdefault(low, Counter())[s] += 1
-    res = resume.lower()
-    lines = [f"{spelling[low].most_common(1)[0][0]}: {n}" + ("" if low in res else " (not on resume)")
-             for low, n in counts.most_common(15)]
-    return len(week), "\n".join(lines)
+    return len(week), [(spelling[low].most_common(1)[0][0], n, on_resume(low, resume))
+                       for low, n in counts.most_common(top)]
+
+
+def skills_text(verdicts: dict, resume: str, now: datetime) -> tuple[int, str]:
+    """(number of JDs, text): skills asked for in JDs screened in the last 7 days."""
+    n, rows = skill_counts(verdicts, resume, now)
+    return n, "\n".join(f"{s}: {k}" + ("" if on else " (not on resume)") for s, k, on in rows)
 
 
 def run(now: datetime | None = None, c: httpx.Client | None = None, dry_run: bool = False) -> list[str]:

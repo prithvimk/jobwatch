@@ -138,3 +138,14 @@ def test_screener_reply_skills_parsed_and_capped():
     v = screen.parse(json.dumps({"verdict": "IN", "fit": 3, "skills": [" PyTorch ", ""] + [f"s{i}" for i in range(20)]}))
     assert v["skills"][0] == "PyTorch" and len(v["skills"]) == 12
     assert screen.parse('{"verdict": "OUT"}')["skills"] == []
+
+
+def test_skill_counts_whole_words_and_verdict_filter():
+    from detector import remind
+    now = datetime(2026, 11, 29, 15, 0, tzinfo=timezone.utc)
+    at = (now - timedelta(days=1)).isoformat()
+    v = {"a": {"verdict": "IN", "screened_at": at, "skills": ["R", "Python", "Java"]},
+         "b": {"verdict": "OUT", "screened_at": at, "skills": ["Java"]}}
+    n, rows = remind.skill_counts(v, "Python, Ray, JavaScript", now, keep=("IN", "STRETCH"))
+    assert n == 1 and sorted(rows) == [("Java", 1, False), ("Python", 1, True), ("R", 1, False)]
+    assert remind.skill_counts(v, "", now)[1][0] == ("Java", 2, False)

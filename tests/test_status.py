@@ -66,7 +66,7 @@ def test_roles_best_fit_first_escaped_with_verdict_kit_and_closing(env):
     assert "Strong RAG match" in todo and "Spark" in todo and "Mumbai" in todo
     assert "2026-11-22-JPMC-2.md" in todo  # kit link
     row1 = todo.split('data-key="JPMC:1"')[1].split("</tr>")[0]
-    assert 'class="nowrap urgent"' in row1 and "REQ1" in row1  # closes within 2 days
+    assert "class='closes urgent'" in row1 and "REQ1" in row1  # closes within 2 days
     resolved = html.split("<h2>Resolved, last 30 days <span class='count'>(1: 1 applied)</span></h2>")[1].split("<h2>")[0]
     assert "Data Scientist" in resolved and "Old Role" not in resolved
 
@@ -100,7 +100,8 @@ def test_boards_failing_first_unknown_visible_and_counts(env):
     cells = [c.split(">", 1)[1] for c in jpmc.split("</td>")[:-1]]
     assert cells[3:6] == ["4", "2", "1"]  # IDs, new in 7 days (alerted + pending), pending
     activity = status.build(NOW).split("<h2>Last 7 days <span class='count'>(2 new)</span></h2>")[1].split("<h2>")[0]
-    assert "<b>1</b> alerted" in activity and "<b>1</b> pending" in activity and "filtered" not in activity
+    assert "<b>1</b><span>alerted</span>" in activity and "<b>1</b><span>pending</span>" in activity
+    assert "filtered" not in activity
 
 
 def test_problems_only_from_the_last_pass_and_digest(env):
@@ -111,7 +112,7 @@ def test_problems_only_from_the_last_pass_and_digest(env):
     screen.DIGEST.write_text(json.dumps({"pending": [{"board": "Amazon", "title": "Risk Lead", "url": "https://a/1",
                                                       "reason": "7+ years"}], "last_sent": ""}), encoding="utf-8")
     html = status.build(NOW)
-    assert "Sarvam UNKNOWN" in html and "fetch failed: old" not in html and "ok line" not in html
+    assert "Sarvam UNKNOWN (fetch failed: x)" in html and "fetch failed: old" not in html and "ok line" not in html
     assert "Risk Lead" in html and "7+ years" in html
     assert "Runner <span class='count'>(1 problem this pass)</span>" in html
     assert "Screened out, queued for tonight's digest <span class='count'>(1)</span>" in html
@@ -121,3 +122,68 @@ def test_write_with_no_private_data(env):
     p = status.write(NOW)
     html = p.read_text(encoding="utf-8")
     assert "Nothing waiting on you." in html and "no state yet" in html
+
+
+def test_no_code_font_and_no_dialogs(env):
+    seed(env)
+    html = status.build(NOW)
+    assert "Archivo" in html and "monospace" not in html and "Consolas" not in html
+    assert "prompt(" not in html and "Run instead" in html  # a failed send shows the command in the row
+
+
+def test_headline_figures(env):
+    seed(env)
+    d = ledger.load()
+    d["roles"]["JPMC:3"].update(posted_at=iso(NOW - timedelta(days=1, minutes=20)),
+                                closed_at=iso(NOW - timedelta(days=1)),
+                                events=[{"at": "2026-11-22", "stage": "recruiter_screen"}])
+    d["roles"]["JPMC:2"]["posted_at"] = (NOW - timedelta(days=1)).date().isoformat()  # a date only: no latency
+    ledger.save(d)
+    tiles = status.build(NOW).split("class='tiles'")[1].split("<section")[0]
+    assert "1 IN, 1 STRETCH; 1 closing within 2 days" in tiles
+    assert ">20<small>min</small>" in tiles and "median of 1 role with a stated posting time" in tiles
+    assert "100% of the 1 roles you marked" in tiles  # the skip 40 days ago is outside 30 days
+    assert "median 1 day after applying" in tiles
+    assert "Replies recorded</div><div class='val'>1<" in tiles
+
+
+def test_metric_helpers():
+    roles = {
+        "a": {"status": "APPLIED", "fit": 5, "board": "X", "shown_at": iso(NOW - timedelta(hours=3)),
+              "marked_at": iso(NOW - timedelta(hours=2, minutes=50)), "posted_at": iso(NOW - timedelta(hours=3, minutes=10))},
+        "b": {"status": "SKIPPED", "fit": 5, "board": "X", "shown_at": iso(NOW - timedelta(days=5)),
+              "marked_at": iso(NOW - timedelta(days=1))},
+        "c": {"status": "SKIPPED", "fit": 1, "board": "Y", "shown_at": iso(NOW - timedelta(days=40)),
+              "marked_at": iso(NOW - timedelta(days=39))},
+        "d": {"status": "SHOWN", "board": "Y", "shown_at": iso(NOW - timedelta(hours=1)), "posted_at": "2026-11-23"},
+    }
+    assert [round(x) for x in status.latencies(roles)] == [10]
+    assert [round(x) for x in status.act_times(roles)] == [10, 5760, 1440]
+    assert status.bins([10, 20, 5000], status.ACT_BINS) == [("under 30 min", 2), ("30 min–2 h", 0), ("2–8 h", 0),
+                                                              ("8–24 h", 0), ("1–3 days", 0), ("over 3 days", 1)]
+    assert status.fit_rates(roles) == [(5, 1, 2), (1, 0, 1)]
+    assert status.by_company(roles, NOW) == (3, [("X", 2, 1), ("Y", 1, 0)])
+    days = status.marks_by_day(roles, NOW)
+    assert len(days) == 30 and days[-1][1:] == (1, 0) and days[-2][1:] == (0, 1)
+
+
+def test_trends_section(env):
+    seed(env)
+    html = status.build(NOW)
+    trends = html.split("<h2>Trends")[1].split("<h2>")[0]
+    for title in ("What you marked each day", "How often you apply, by fit", "Where the alerts come from",
+                  "Posting to alert", "Alert to your mark", "When relevant roles appear"):
+        assert title in trends
+    assert "1 postings that passed the prefilter" in trends and "Busiest hour" in trends  # the one alerted job
+    assert "No alerted role has a stated posting time yet." in trends
+    assert "<a href='#trends'>Trends<span class='count'></span></a>" in html
+
+
+def test_hour_grid_counts_only_prefilter_passes():
+    seen = {"boards": {"B": {"jobs": {
+        "1": {"first_seen": "2026-11-23T05:00:00+00:00", "status": "alerted"},   # Mon 10:30 IST
+        "2": {"first_seen": "2026-11-23T05:10:00+00:00", "status": "screened"},
+        "3": {"first_seen": "2026-11-23T05:20:00+00:00", "status": "filtered"},
+        "4": {"first_seen": "2026-10-01T05:20:00+00:00", "status": "alerted"}}}}}  # older than 4 weeks
+    grid = status.hour_grid(seen, NOW)
+    assert grid[0][10] == 2 and sum(map(sum, grid)) == 2
