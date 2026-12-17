@@ -50468,6 +50468,11 @@
      "req": "FEQ427R506",
      "status": "baseline"
     },
+    "8857994002": {
+     "first_seen": "2026-12-17T19:27:37+00:00",
+     "req": "FEQ427R551",
+     "status": "filtered"
+    },
     "8859538002": {
      "first_seen": "2026-11-21T11:59:32+00:00",
      "req": "FEQ427R648",
@@ -117549,6 +117554,11 @@
     },
     "8485426": {
      "first_seen": "2026-12-16T15:52:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8485545": {
+     "first_seen": "2026-12-17T19:27:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
