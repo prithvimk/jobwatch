@@ -87777,6 +87777,17 @@
      "req": "JR2031435",
      "status": "filtered"
     },
+    "JR2031436": {
+     "first_seen": "2026-12-17T17:37:38+00:00",
+     "jd_score": 0,
+     "req": "JR2031436",
+     "status": "filtered"
+    },
+    "JR2031474": {
+     "first_seen": "2026-12-17T17:37:38+00:00",
+     "req": "JR2031474",
+     "status": "filtered"
+    },
     "JR2031536": {
      "first_seen": "2026-12-16T05:52:38+00:00",
      "jd_score": 0,
