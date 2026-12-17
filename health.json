@@ -187,7 +187,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 60,
+  "fails": 61,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -259,10 +259,8 @@
   "ok": true
  },
  "Nomura": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-12-17T03:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Northern Trust": {
   "fails": 0,
