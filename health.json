@@ -52,10 +52,8 @@
   "ok": true
  },
  "Blackstone": {
-  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-17T17:17:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -157,7 +155,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 7,
+  "fails": 8,
   "ok": false
  },
  "HSBC": {
@@ -185,23 +183,19 @@
   "ok": true
  },
  "Invesco": {
-  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-17T17:17:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "JPMC": {
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 158,
+  "fails": 159,
   "ok": false
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-17T17:17:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
   "fails": 0,
@@ -215,7 +209,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 7,
+  "fails": 8,
   "ok": false
  },
  "MSD": {
@@ -259,18 +253,18 @@
   "ok": true
  },
  "NVIDIA": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T17:27:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Netomi": {
   "fails": 0,
   "ok": true
  },
  "Nike": {
-  "error": "WorkdayError: HTTP 429 from https://nike.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-17T17:17:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nomura": {
   "fails": 0,
@@ -293,12 +287,16 @@
   "ok": true
  },
  "PayPal": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-17T17:27:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Pfizer": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-17T17:27:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Point72": {
   "fails": 0,
@@ -308,7 +306,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 7,
+  "fails": 8,
   "ok": false
  },
  "Qualcomm": {
@@ -332,8 +330,10 @@
   "ok": true
  },
  "S&P Global": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T17:27:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Salesforce": {
   "fails": 0,
