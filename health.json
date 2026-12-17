@@ -68,8 +68,10 @@
   "ok": true
  },
  "Cisco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T21:47:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Citi": {
   "fails": 0,
@@ -155,7 +157,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 33,
+  "fails": 34,
   "ok": false
  },
  "HSBC": {
@@ -190,7 +192,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 184,
+  "fails": 185,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -209,7 +211,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 33,
+  "fails": 34,
   "ok": false
  },
  "MSD": {
@@ -253,16 +255,20 @@
   "ok": true
  },
  "NVIDIA": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T21:47:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Netomi": {
   "fails": 0,
   "ok": true
  },
  "Nike": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nike.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-17T21:47:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Nomura": {
   "fails": 0,
@@ -300,7 +306,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 33,
+  "fails": 34,
   "ok": false
  },
  "Qualcomm": {
