@@ -56184,6 +56184,11 @@
      "req": "Gurgaon Office",
      "status": "filtered"
     },
+    "J73501": {
+     "first_seen": "2026-12-17T13:27:36+00:00",
+     "req": "FIL Bengaluru Office",
+     "status": "screened"
+    },
     "J73570-1": {
      "first_seen": "2026-12-08T05:02:38+00:00",
      "jd_score": 0,
@@ -74212,6 +74217,11 @@
      "first_seen": "2026-12-01T10:02:36+00:00",
      "jd_score": 0,
      "req": "R-108013",
+     "status": "filtered"
+    },
+    "R-108194": {
+     "first_seen": "2026-12-17T13:27:36+00:00",
+     "req": "R-108194",
      "status": "filtered"
     },
     "R-108252": {
@@ -110582,6 +110592,12 @@
      "req": "R-798453",
      "status": "baseline"
     },
+    "R-798532": {
+     "first_seen": "2026-12-17T13:27:36+00:00",
+     "jd_score": 0,
+     "req": "R-798532",
+     "status": "filtered"
+    },
     "R-798535": {
      "first_seen": "2026-11-21T20:12:36+00:00",
      "req": "R-798535",
@@ -127202,6 +127218,11 @@
     "R-585706": {
      "first_seen": "2026-11-23T15:02:37+00:00",
      "req": "R-585706",
+     "status": "filtered"
+    },
+    "R-585719-1": {
+     "first_seen": "2026-12-17T13:27:36+00:00",
+     "req": "R-585719",
      "status": "filtered"
     },
     "R-585747": {
