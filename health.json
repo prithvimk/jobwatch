@@ -155,7 +155,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "HSBC": {
@@ -175,8 +175,10 @@
   "ok": true
  },
  "Intel": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-17T17:07:38+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Intuit": {
   "fails": 0,
@@ -190,7 +192,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 156,
+  "fails": 157,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -209,7 +211,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "MSD": {
@@ -225,10 +227,8 @@
   "ok": true
  },
  "Meesho": {
-  "error": "ReadTimeout: The read operation timed out",
-  "failing_since": "2026-12-17T16:57:37+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
   "fails": 0,
@@ -302,7 +302,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Qualcomm": {
@@ -398,8 +398,10 @@
   "ok": true
  },
  "Visa": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T17:07:38+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Walmart Global Tech": {
   "fails": 0,

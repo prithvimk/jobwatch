@@ -22610,6 +22610,12 @@
      "req": "R-264152",
      "status": "filtered"
     },
+    "R-264153": {
+     "first_seen": "2026-12-17T17:07:38+00:00",
+     "jd_score": 0,
+     "req": "R-264153",
+     "status": "filtered"
+    },
     "R-264299": {
      "first_seen": "2026-12-17T08:42:37+00:00",
      "req": "R-264299",
@@ -22642,6 +22648,12 @@
      "first_seen": "2026-12-17T16:57:37+00:00",
      "jd_score": 0,
      "req": "R-265085",
+     "status": "filtered"
+    },
+    "R-265087": {
+     "first_seen": "2026-12-17T17:07:38+00:00",
+     "jd_score": 1,
+     "req": "R-265087",
      "status": "filtered"
     }
    }
