@@ -68,12 +68,16 @@
   "ok": true
  },
  "Cisco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T13:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Citi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T13:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Cloudflare": {
   "fails": 0,
@@ -187,7 +191,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 131,
+  "fails": 132,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -387,8 +391,10 @@
   "ok": true
  },
  "Visa": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-17T13:07:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Walmart Global Tech": {
   "fails": 0,
