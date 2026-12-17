@@ -67236,6 +67236,10 @@
      "req": "65",
      "status": "baseline"
     },
+    "5042007101": {
+     "first_seen": "2026-12-17T02:32:36+00:00",
+     "status": "filtered"
+    },
     "5042009101": {
      "first_seen": "2026-11-26T05:02:36+00:00",
      "req": "REQ-04981",
@@ -94961,6 +94965,12 @@
      "req": "Database Support Engineer_6302",
      "status": "filtered"
     },
+    "8985354002": {
+     "first_seen": "2026-12-17T02:32:36+00:00",
+     "jd_score": 3,
+     "req": "User Access Certification Analyst_6298",
+     "status": "filtered"
+    },
     "8989629002": {
      "first_seen": "2026-12-16T21:22:37+00:00",
      "req": "2360",
@@ -106454,6 +106464,10 @@
     "598e3053-884a-44b7-88fb-1505838e4097": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "status": "baseline"
+    },
+    "598fc9c7-9d2d-4b94-8557-80b3cdfd76d3": {
+     "first_seen": "2026-12-17T02:32:36+00:00",
+     "status": "filtered"
     },
     "5a4332ce-2131-4d7b-b251-956d382fd3da": {
      "first_seen": "2026-11-26T12:27:36+00:00",
