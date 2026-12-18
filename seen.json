@@ -46709,8 +46709,16 @@
      "first_seen": "2026-11-26T05:02:36+00:00",
      "status": "baseline"
     },
+    "3b53bba3-0f24-400a-b095-89800c559976": {
+     "first_seen": "2026-12-18T07:32:40+00:00",
+     "status": "filtered"
+    },
     "3c7358ea-ec67-4493-9f92-78c8d57ed9cc": {
      "first_seen": "2026-12-10T04:42:37+00:00",
+     "status": "filtered"
+    },
+    "3f56e9d4-22fc-4279-81ec-5e8512597fbe": {
+     "first_seen": "2026-12-18T07:32:40+00:00",
      "status": "filtered"
     },
     "4218e05e-ade9-4918-a0bb-2ad5a077ebff": {
@@ -46769,6 +46777,10 @@
      "first_seen": "2026-12-10T04:42:37+00:00",
      "status": "filtered"
     },
+    "8ac5ca78-da0f-422f-a5e6-41a321fefde3": {
+     "first_seen": "2026-12-18T07:32:40+00:00",
+     "status": "filtered"
+    },
     "8fafb593-ff12-4ffb-bcb5-96b949d37fab": {
      "first_seen": "2026-12-08T21:57:59+00:00",
      "status": "filtered"
@@ -46808,6 +46820,14 @@
     "ae0ef27a-d029-46fa-a0df-35a021d66ae7": {
      "first_seen": "2026-11-26T05:02:36+00:00",
      "status": "baseline"
+    },
+    "bfb59e2d-a92c-46e9-8d67-3a09208a7e5e": {
+     "first_seen": "2026-12-18T07:32:40+00:00",
+     "status": "filtered"
+    },
+    "c4795283-1766-4b5f-9079-eefe47ddb318": {
+     "first_seen": "2026-12-18T07:32:40+00:00",
+     "status": "filtered"
     },
     "cceb9883-7967-45a9-8e37-ed72cec3deff": {
      "first_seen": "2026-11-26T05:02:36+00:00",
@@ -129615,6 +129635,12 @@
      "first_seen": "2026-12-16T16:02:36+00:00",
      "jd_score": 0,
      "req": "R-593095",
+     "status": "filtered"
+    },
+    "R-593376": {
+     "first_seen": "2026-12-18T07:32:40+00:00",
+     "jd_score": 0,
+     "req": "R-593376",
      "status": "filtered"
     }
    }
