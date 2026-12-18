@@ -52887,6 +52887,11 @@
      "first_seen": "2026-12-17T12:22:36+00:00",
      "req": "FEQ228R5",
      "status": "filtered"
+    },
+    "8992199002": {
+     "first_seen": "2026-12-18T16:42:37+00:00",
+     "req": "FEQ128R475",
+     "status": "filtered"
     }
    }
   },
@@ -119303,6 +119308,11 @@
     },
     "8486956": {
      "first_seen": "2026-12-16T16:52:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8487886": {
+     "first_seen": "2026-12-18T16:42:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
