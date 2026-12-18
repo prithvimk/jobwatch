@@ -93627,6 +93627,11 @@
      "req": "REQ-10094802",
      "status": "filtered"
     },
+    "REQ-10094872": {
+     "first_seen": "2026-12-18T17:32:37+00:00",
+     "req": "REQ-10094872",
+     "status": "filtered"
+    },
     "REQ-10094926-1": {
      "first_seen": "2026-12-10T11:52:37+00:00",
      "jd_score": 0,
