@@ -17034,6 +17034,12 @@
      "req": "10631691",
      "status": "filtered"
     },
+    "10631718": {
+     "first_seen": "2026-12-18T08:42:37+00:00",
+     "jd_score": 0,
+     "req": "10631718",
+     "status": "filtered"
+    },
     "10631739": {
      "first_seen": "2026-12-17T09:32:37+00:00",
      "req": "10631739",
@@ -56836,6 +56842,11 @@
     "J73570-1": {
      "first_seen": "2026-12-08T05:02:38+00:00",
      "jd_score": 0,
+     "req": "FIL Bengaluru Office",
+     "status": "filtered"
+    },
+    "J73574": {
+     "first_seen": "2026-12-18T08:42:37+00:00",
      "req": "FIL Bengaluru Office",
      "status": "filtered"
     },
@@ -104853,6 +104864,11 @@
      "req": "11990",
      "status": "filtered"
     },
+    "8487229": {
+     "first_seen": "2026-12-18T08:42:37+00:00",
+     "req": "11991",
+     "status": "filtered"
+    },
     "8487236": {
      "first_seen": "2026-12-16T16:12:36+00:00",
      "req": "11992",
@@ -120152,6 +120168,12 @@
     "R0190051": {
      "first_seen": "2026-12-07T08:12:37+00:00",
      "req": "R0190051",
+     "status": "filtered"
+    },
+    "R0190057": {
+     "first_seen": "2026-12-18T08:42:37+00:00",
+     "jd_score": 0,
+     "req": "R0190057",
      "status": "filtered"
     },
     "R0190130": {
