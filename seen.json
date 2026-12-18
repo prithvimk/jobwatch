@@ -45200,6 +45200,10 @@
      "first_seen": "2026-12-18T15:12:37+00:00",
      "status": "filtered"
     },
+    "8495455": {
+     "first_seen": "2026-12-18T15:32:37+00:00",
+     "status": "filtered"
+    },
     "8495498": {
      "first_seen": "2026-12-16T22:42:37+00:00",
      "req": "1072",
@@ -68531,6 +68535,11 @@
      "req": "71440",
      "status": "filtered"
     },
+    "563774612834223": {
+     "first_seen": "2026-12-18T15:32:37+00:00",
+     "req": "71448",
+     "status": "filtered"
+    },
     "563774612834303": {
      "first_seen": "2026-12-17T07:57:37+00:00",
      "req": "71458",
@@ -70846,9 +70855,9 @@
     },
     "JR0290287-1": {
      "first_seen": "2026-12-18T15:22:39+00:00",
+     "jd_score": 0,
      "req": "JR0290287",
-     "status": "jdcheck",
-     "tries": 1
+     "status": "filtered"
     }
    }
   },
@@ -119249,6 +119258,11 @@
     },
     "8496305": {
      "first_seen": "2026-12-17T17:57:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8498667": {
+     "first_seen": "2026-12-18T15:32:37+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
