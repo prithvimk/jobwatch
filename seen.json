@@ -60907,6 +60907,12 @@
      "req": "R5061881",
      "status": "filtered"
     },
+    "R5061893-1": {
+     "alerted_at": "2026-12-18T14:49:57+00:00",
+     "first_seen": "2026-12-18T14:42:37+00:00",
+     "req": "R5061893",
+     "status": "alerted"
+    },
     "R5061897-2": {
      "alerted_at": "2026-12-18T14:39:57+00:00",
      "first_seen": "2026-12-18T14:32:37+00:00",
@@ -98239,6 +98245,11 @@
      "req": "User Access Certification Analyst_6298",
      "status": "filtered"
     },
+    "8987317002": {
+     "first_seen": "2026-12-18T14:42:37+00:00",
+     "req": "Engineer II_6226",
+     "status": "filtered"
+    },
     "8989629002": {
      "first_seen": "2026-12-16T21:22:37+00:00",
      "req": "2360",
@@ -115269,6 +115280,11 @@
      "req": "See Opening ID",
      "status": "baseline"
     },
+    "8102597": {
+     "first_seen": "2026-12-18T14:42:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
     "8103750": {
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
@@ -130632,6 +130648,12 @@
     "R-593317": {
      "first_seen": "2026-12-18T10:32:36+00:00",
      "req": "R-593317",
+     "status": "filtered"
+    },
+    "R-593331": {
+     "first_seen": "2026-12-18T14:42:37+00:00",
+     "jd_score": 3,
+     "req": "R-593331",
      "status": "filtered"
     },
     "R-593376": {
