@@ -123974,6 +123974,12 @@
      "jd_score": 0,
      "req": "184535",
      "status": "filtered"
+    },
+    "184726": {
+     "first_seen": "2026-12-18T03:47:37+00:00",
+     "jd_score": 0,
+     "req": "184726",
+     "status": "filtered"
     }
    }
   },
@@ -124810,6 +124816,11 @@
      "first_seen": "2026-12-14T07:52:37+00:00",
      "jd_score": 0,
      "req": "REF091568W",
+     "status": "filtered"
+    },
+    "REF091694W": {
+     "first_seen": "2026-12-18T03:47:37+00:00",
+     "req": "REF091694W",
      "status": "filtered"
     },
     "REF091819W-1": {
@@ -126896,6 +126907,14 @@
      "first_seen": "2026-12-18T01:07:36+00:00",
      "req": "R-2731656",
      "status": "filtered"
+    },
+    "R-2731665": {
+     "alerted_at": "2026-12-18T03:54:21+00:00",
+     "first_seen": "2026-12-18T03:47:37+00:00",
+     "jd_score": 12,
+     "req": "R-2731665",
+     "status": "alerted",
+     "via": "jd"
     },
     "R-2732482": {
      "first_seen": "2026-12-08T06:22:38+00:00",
