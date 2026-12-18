@@ -81034,6 +81034,12 @@
      "req": "R205012",
      "status": "filtered"
     },
+    "R205019": {
+     "first_seen": "2026-12-18T08:32:36+00:00",
+     "jd_score": 0,
+     "req": "R205019",
+     "status": "filtered"
+    },
     "R205026": {
      "first_seen": "2026-12-01T16:32:37+00:00",
      "jd_score": 0,
@@ -87078,6 +87084,11 @@
     "REQ-059554": {
      "first_seen": "2026-12-16T11:02:37+00:00",
      "req": "REQ-059554",
+     "status": "filtered"
+    },
+    "REQ-059555": {
+     "first_seen": "2026-12-18T08:32:36+00:00",
+     "req": "REQ-059555",
      "status": "filtered"
     }
    }
