@@ -95464,6 +95464,12 @@
      "req": "R0139495",
      "status": "filtered"
     },
+    "R0139513": {
+     "first_seen": "2026-12-18T02:57:37+00:00",
+     "jd_score": 0,
+     "req": "R0139513",
+     "status": "filtered"
+    },
     "R0139529": {
      "first_seen": "2026-12-11T06:22:36+00:00",
      "jd_score": 3,
