@@ -7,7 +7,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://adobe.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "AlphaGrep": {
@@ -26,14 +26,14 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://amgen.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Apollo": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://athene.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "AstraZeneca": {
@@ -52,34 +52,35 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://ghr.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Barclays": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://barclays.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "BlackRock": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://blackrock.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Blackstone": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://blackstone.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Bristol Myers Squibb": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Capital One": {
@@ -94,14 +95,14 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://cisco.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Citi": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://citi.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Cloudflare": {
@@ -125,9 +126,10 @@
   "ok": true
  },
  "Deutsche Bank": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://db.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Eightfold AI": {
@@ -150,7 +152,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://fil.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Franklin Templeton": {
@@ -159,23 +161,23 @@
  },
  "GE HealthCare": {
   "alerted": true,
-  "error": "WorkdayError: HTTP 503 from https://gehc.wd5.myworkdayjobs.com",
+  "error": "WorkdayError: HTTP 403 from https://gehc.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "GE Vernova": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://gevernova.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "GSK": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://gsk.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Glance": {
@@ -198,7 +200,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 236,
+  "fails": 237,
   "ok": false
  },
  "HSBC": {
@@ -221,7 +223,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://intel.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Intuit": {
@@ -232,7 +234,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://invesco.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "JPMC": {
@@ -243,47 +245,49 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://jj.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "LSEG": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://lseg.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Lowe's": {
   "alerted": true,
-  "error": "WorkdayError: HTTP 500 from https://lowes.wd5.myworkdayjobs.com",
+  "error": "WorkdayError: HTTP 403 from https://lowes.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "MSCI": {
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 236,
+  "fails": 237,
   "ok": false
  },
  "MSD": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://msd.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Maersk": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://maersk.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Mastercard": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://mastercard.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Meesho": {
@@ -310,21 +314,21 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://ms.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Morningstar": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://morningstar.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "NVIDIA": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://nvidia.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Netomi": {
@@ -335,7 +339,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://nike.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Nomura": {
@@ -346,14 +350,14 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://ntrs.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Novartis": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://novartis.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Okta": {
@@ -364,21 +368,21 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://pg.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "PayPal": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://paypal.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Pfizer": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://pfizer.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Point72": {
@@ -389,7 +393,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 236,
+  "fails": 237,
   "ok": false
  },
  "Qualcomm": {
@@ -404,14 +408,14 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 188,
+  "fails": 189,
   "ok": false
  },
  "Roche": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://roche.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Rubrik": {
@@ -419,9 +423,10 @@
   "ok": true
  },
  "S&P Global": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://spgi.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Salesforce": {
@@ -432,7 +437,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://sanofi.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Sarvam": {
@@ -447,7 +452,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://shell.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Sigmoid": {
@@ -466,7 +471,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://statestreet.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Stripe": {
@@ -485,7 +490,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://target.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Teradata": {
@@ -504,14 +509,14 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://vanguard.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Visa": {
   "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://visa.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Walmart Global Tech": {
@@ -519,9 +524,10 @@
   "ok": true
  },
  "Wells Fargo": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 403 from https://wd1.myworkdaysite.com",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "WorldQuant": {
