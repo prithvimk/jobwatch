@@ -7,7 +7,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "AlphaGrep": {
@@ -23,18 +23,12 @@
   "ok": true
  },
  "Amgen": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 429 from https://athene.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "AstraZeneca": {
   "fails": 0,
@@ -52,35 +46,35 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://ghr.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Barclays": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://barclays.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "BlackRock": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://blackrock.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Blackstone": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Bristol Myers Squibb": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Capital One": {
@@ -95,13 +89,13 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Citi": {
   "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:55:21+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Cloudflare": {
@@ -128,7 +122,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://db.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Eightfold AI": {
@@ -150,7 +144,7 @@
  "Fidelity International": {
   "error": "WorkdayError: HTTP 429 from https://fil.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:55:21+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Franklin Templeton": {
@@ -158,17 +152,21 @@
   "ok": true
  },
  "GE HealthCare": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gehc.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T21:00:21+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GE Vernova": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T21:00:21+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GSK": {
   "error": "WorkdayError: HTTP 429 from https://gsk.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:55:21+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Glance": {
@@ -191,7 +189,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 313,
+  "fails": 314,
   "ok": false
  },
  "HSBC": {
@@ -214,7 +212,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Intuit": {
@@ -225,7 +223,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "JPMC": {
@@ -233,47 +231,48 @@
   "ok": true
  },
  "Johnson & Johnson": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:50:21+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "LSEG": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://lseg.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Lowe's": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://lowes.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T21:00:21+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSCI": {
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 313,
+  "fails": 314,
   "ok": false
  },
  "MSD": {
-  "error": "WorkdayError: HTTP 429 from https://msd.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T20:55:21+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Maersk": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://maersk.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Mastercard": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Meesho": {
@@ -300,22 +299,19 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Morningstar": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://morningstar.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "NVIDIA": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Netomi": {
   "fails": 0,
@@ -325,7 +321,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://nike.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Nomura": {
@@ -333,13 +329,16 @@
   "ok": true
  },
  "Northern Trust": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ntrs.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T21:00:21+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Novartis": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://novartis.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:50:21+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Okta": {
@@ -347,20 +346,23 @@
   "ok": true
  },
  "P&G": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://pg.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T21:00:21+00:00",
+  "fails": 1,
+  "ok": false
  },
  "PayPal": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Pfizer": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:50:21+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Point72": {
@@ -371,7 +373,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 313,
+  "fails": 314,
   "ok": false
  },
  "Qualcomm": {
@@ -386,14 +388,14 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 265,
+  "fails": 266,
   "ok": false
  },
  "Roche": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://roche.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Rubrik": {
@@ -404,7 +406,7 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Salesforce": {
@@ -412,11 +414,8 @@
   "ok": true
  },
  "Sanofi": {
-  "alerted": true,
-  "error": "WorkdayError: HTTP 429 from https://sanofi.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sarvam": {
   "fails": 0,
@@ -429,7 +428,7 @@
  "Shell": {
   "error": "WorkdayError: HTTP 429 from https://shell.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:55:21+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Sigmoid": {
@@ -445,9 +444,10 @@
   "ok": true
  },
  "State Street": {
+  "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:50:21+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Stripe": {
@@ -459,8 +459,10 @@
   "ok": true
  },
  "Takeda": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://takeda.wd502.myworkdayjobs.com",
+  "failing_since": "2026-12-19T21:00:21+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Target": {
   "fails": 0,
@@ -482,14 +484,14 @@
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://vanguard.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:18:47+00:00",
-  "fails": 5,
+  "fails": 6,
   "ok": false
  },
  "Visa": {
   "alerted": true,
   "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-19T20:45:22+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Walmart Global Tech": {
