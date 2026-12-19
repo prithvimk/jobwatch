@@ -48,10 +48,8 @@
   "ok": true
  },
  "BlackRock": {
-  "error": "WorkdayError: HTTP 429 from https://blackrock.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-19T12:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Blackstone": {
   "fails": 0,
@@ -74,10 +72,8 @@
   "ok": true
  },
  "Citi": {
-  "error": "WorkdayError: HTTP 429 from https://citi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T12:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Cloudflare": {
   "fails": 0,
@@ -159,7 +155,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 270,
+  "fails": 271,
   "ok": false
  },
  "HSBC": {
@@ -210,7 +206,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 270,
+  "fails": 271,
   "ok": false
  },
  "MSD": {
@@ -222,10 +218,8 @@
   "ok": true
  },
  "Mastercard": {
-  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-19T12:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Meesho": {
   "fails": 0,
@@ -248,10 +242,8 @@
   "ok": true
  },
  "Morgan Stanley": {
-  "error": "WorkdayError: HTTP 429 from https://ms.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T12:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Morningstar": {
   "fails": 0,
@@ -305,7 +297,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 270,
+  "fails": 271,
   "ok": false
  },
  "Qualcomm": {
@@ -320,7 +312,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 222,
+  "fails": 223,
   "ok": false
  },
  "Roche": {
@@ -404,10 +396,8 @@
   "ok": true
  },
  "Visa": {
-  "error": "WorkdayError: HTTP 429 from https://visa.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T12:42:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Walmart Global Tech": {
   "fails": 0,
