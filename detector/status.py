@@ -1,13 +1,11 @@
 """Status page, laptop only: private/status.html, rewritten at the end of every detector.sync pass.
 
-A static page (no server) to open in a browser instead of running the ledger and log commands:
+Served by detector/web.py, so the roles can be checked and marked from a browser:
   - headline figures: roles to act on, applied in 30 days, posting-to-alert and alert-to-applied medians,
     applied roles that have closed, replies recorded
   - roles to act on: SHOWN ledger entries, best fit first, with the screener's verdict, gaps,
-    stated closing date, kit and links. Applied / Skip / Undo buttons POST the same message as the
-    phone buttons to the ntfy reply topic, so the next pass records them (as with a phone tap). A
-    click made after the last read of the reply topic stays shown as sent across page rewrites; a
-    click that cannot be sent shows the ledger command to run instead, in the row.
+    stated closing date, kit and links. Applied / Skip / Undo buttons post to the service, which records
+    the mark at once.
   - trends: marks per day, apply rate by fit, alerts by company, posting-to-alert and alert-to-mark
     times, the hours relevant postings are first seen, and the skills this week's IN/STRETCH JDs asked
     for. Captions are fixed templates filled in by code (no Claude), and state facts, never causes.
@@ -19,7 +17,7 @@ A static page (no server) to open in a browser instead of running the ledger and
 
 Type is Archivo (Google Fonts; the system font when offline); the background is a soft gradient, light
 grey by day and slate from 19:00 to 07:00 local time.
-The page carries the reply topic (and NTFY_TOKEN if set), so it stays in private/ like the ledger.
+The page holds private role data, so it stays in private/ like the ledger.
 
   uv run python -m detector.status    # write it now and print its path
 """
@@ -36,6 +34,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -85,7 +84,7 @@ def _ago(t: datetime | None, now: datetime) -> str:
 
 
 def _link(url: str | None, text: str) -> str:
-    if not url or not url.startswith(("http://", "https://", "file:")):
+    if not url or not url.startswith(("http://", "https://", "kits/")):
         return escape(text)
     return f'<a href="{escape(url)}" target="_blank" rel="noopener">{escape(text)}</a>'
 
@@ -442,7 +441,7 @@ def roles_section(led: dict, verdicts: dict, now: datetime) -> str:
         kit = _kit(e.get("board", ""), e.get("id", ""))
         links = "".join(x for x in (
             _link(e.get("apply_url"), "Apply"), _link(e.get("url"), "JD"),
-            _link(kit.as_uri(), "Kit") if kit else "") if x)
+            _link(f"kits/{quote(kit.name)}", "Kit") if kit else "") if x)
         meta = " · ".join(x for x in (escape(e.get("req") or e.get("id", "")), f"shown {_ist(e.get('shown_at'))}",
                                       f"posted {_ist(e['posted_at'])}" if e.get("posted_at") else "") if x)
         rows.append(f"""<tr data-key="{escape(k)}">
@@ -705,36 +704,22 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)} dt{color:var(-
 """
 
 JS = """
-const KEY = 'jobwatch-marks';
-const marks = JSON.parse(localStorage.getItem(KEY) || '{}');
-const label = s => ({applied: 'Applied', skipped: 'Skip', shown: 'Undo'})[s] || s;
-function show(tr, s, t) {
-  tr.classList.add('marked');
-  const p = tr.querySelector('.pending');
-  p.className = 'pending';
-  p.textContent = `${label(s)} sent ${new Date(t).toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}, recorded on the next pass`;
-  tr.querySelectorAll('button').forEach(b => b.disabled = true);
-}
-function failed(tr, s, k, why) {
-  const p = tr.querySelector('.pending');
-  p.className = 'pending fail';
-  p.textContent = `Not sent (${why}). Run instead:`;
-  const cmd = document.createElement('span');
-  cmd.textContent = `uv run python -m detector.ledger ${s} "${k}"`;
-  p.appendChild(cmd);
-}
+const label = s => ({applied: 'Applied', skipped: 'Skipped', shown: 'Undone'})[s] || s;
 document.querySelectorAll('tr[data-key]').forEach(tr => {
-  const m = marks[tr.dataset.key];
-  if (m && m.t > READ) show(tr, m.s, m.t);  // clicked after the reply topic was last read: not in the ledger yet
-  tr.querySelectorAll('button').forEach(b => b.onclick = async () => {
+  const buttons = tr.querySelectorAll('button'), p = tr.querySelector('.pending');
+  buttons.forEach(b => b.onclick = async () => {
     const s = b.dataset.s, k = tr.dataset.key;
-    if (!REPLY) { failed(tr, s, k, 'no reply topic set'); return; }
+    buttons.forEach(x => x.disabled = true);
     try {
-      const r = await fetch(REPLY, {method: 'POST', body: `${s} ${k}`, headers: AUTH ? {Authorization: AUTH} : {}});
+      const r = await fetch('mark', {method: 'POST', body: `${s} ${k}`, headers: {'X-Jobwatch': '1'}});
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      marks[k] = {s, t: Date.now()}; localStorage.setItem(KEY, JSON.stringify(marks)); show(tr, s, Date.now());
+      tr.classList.add('marked');
+      p.className = 'pending';
+      p.textContent = label(s);
     } catch (e) {
-      failed(tr, s, k, e.message === 'Failed to fetch' ? 'no connection to ntfy' : e.message);
+      buttons.forEach(x => x.disabled = false);
+      p.className = 'pending fail';
+      p.textContent = `Not saved (${e.message}).`;
     }
   });
 });
@@ -750,7 +735,7 @@ function age() {
   document.getElementById('age').textContent = `· ${m} min ago`;
   const st = document.getElementById('stale');
   st.style.display = m > STALE ? 'block' : 'none';
-  st.textContent = `No laptop pass for ${m} min. Check the Task Scheduler job and private/logs/sync.log.`;
+  st.textContent = `No pass for ${m} min. Check private/logs/sync.log on the server.`;
 }
 age(); setInterval(age, 30000);
 const navLinks = [...document.querySelectorAll('#side a[href^="#"]:not(.top)')];
@@ -785,14 +770,8 @@ def build(now: datetime | None = None) -> str:
     led = ledger.load()
     verdicts = screen.load_verdicts()
     seen, health = state.load_seen(), state.load_health()
-    topic = ledger.reply_topic()
-    reply = f"{ledger._server()}/{topic}" if topic else ""
-    auth = f"Bearer {os.environ['NTFY_TOKEN']}" if os.environ.get("NTFY_TOKEN") else ""
     n_shown = sum(e.get("status") == ledger.SHOWN for e in led["roles"].values())
-    read = _t(led.get("reply_read_at"))  # last read of the reply topic; clicks after it are still pending
-    consts = (f"const GENERATED={int(now.timestamp() * 1000)}, READ={int(read.timestamp() * 1000) if read else 0}, "
-              f"STALE={STALE_MIN}, "
-              f"REPLY={json.dumps(reply)}, AUTH={json.dumps(auth)};")
+    consts = f"const GENERATED={int(now.timestamp() * 1000)}, STALE={STALE_MIN};"
     runner = runner_section(now)
     sections = [
         ("act", "To act on", "To act on", (roles_section(led, verdicts, now), str(n_shown)), n_shown > 0),
@@ -823,11 +802,17 @@ def build(now: datetime | None = None) -> str:
 
 
 def write(now: datetime | None = None) -> Path:
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    tmp = OUT.with_name(".status.html.tmp")
-    tmp.write_text(build(now), encoding="utf-8")
-    tmp.replace(OUT)
+    with ledger.locked(OUT.with_name(".status.lock")):  # build inside it, so a stale page never lands last
+        tmp = OUT.with_name(".status.html.tmp")
+        tmp.write_text(build(now), encoding="utf-8")
+        tmp.replace(OUT)
     return OUT
+
+
+def rewrite() -> Path:
+    """Rebuild after a click, keeping the last pass's time so the no-pass warning still works."""
+    m = re.search(r"const GENERATED=(\d+)", OUT.read_text(encoding="utf-8")) if OUT.exists() else None
+    return write(datetime.fromtimestamp(int(m.group(1)) / 1000, timezone.utc) if m else None)
 
 
 def main() -> int:

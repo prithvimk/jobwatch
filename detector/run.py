@@ -415,7 +415,8 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
                 print(f"  kit: {screen.save_kit(job, v)}")
             sent = notify.push(title, body, click=job.url, tags=["briefcase"], dry_run=dry_run,
                                priority=4 if v and v["verdict"] == "IN" else 3,
-                               actions=ledger.actions(job))
+                               actions=ledger.actions(job),
+                               sequence_id=ledger.sequence_id(f"{job.board}:{job.id}"))
             if sent:
                 pushed_for[job.board] = pushed_for.get(job.board, 0) + 1
                 entry["status"] = "alerted"

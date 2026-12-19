@@ -27,9 +27,11 @@ Actions has no private/ directory, so it neither reads nor writes the ledger.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -60,7 +62,50 @@ def load() -> dict:
     return {"version": 1, "roles": {}, "reply_since": ""}
 
 
+@contextmanager
+def locked(path: Path):
+    """An exclusive lock between processes (the pass and the dashboard service share private/)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a+b") as f:
+        f.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX)  # released when the file closes
+            yield
+
+
+def _changed(e: dict) -> datetime:
+    """When the role's status last changed; entries from before `updated_at` only have `marked_at`."""
+    return _when(e.get("updated_at") or e.get("marked_at")) or datetime.min.replace(tzinfo=timezone.utc)
+
+
+def _keep_newer(d: dict, disk: dict) -> None:
+    """Take into `d` any role or newer mark that another process saved since `d` was loaded."""
+    for k, other in disk["roles"].items():
+        e = d["roles"].setdefault(k, other)
+        if _changed(other) > _changed(e):
+            for f in ("status", "marked_at", "updated_at"):
+                if f in other:
+                    e[f] = other[f]
+                else:
+                    e.pop(f, None)
+
+
 def save(d: dict) -> None:
+    with locked(LEDGER_FILE.with_name(".ledger.lock")):
+        _keep_newer(d, load())
+        _write(d)
+
+
+def _write(d: dict) -> None:
     PRIVATE.mkdir(exist_ok=True)
     tmp = LEDGER_FILE.with_name(".ledger.json.tmp")
     tmp.write_text(json.dumps(d, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -133,8 +178,11 @@ def mark(d: dict, k: str, status: str, at: str | None = None) -> dict:
         raise ValueError(f"status must be one of {STATUSES}")
     board, _, jid = k.rpartition(":")
     e = d["roles"].setdefault(k, {"board": board, "id": jid, "status": SHOWN})
+    at = at or state.now_iso()
+    if (t := _when(at)) and t < _changed(e):
+        return e  # the latest change wins: a phone tap read late does not undo a later click
     e["status"] = status
-    e["marked_at"] = at or state.now_iso()
+    e["marked_at"] = e["updated_at"] = at
     if status == SHOWN:
         e.pop("marked_at")
     return e
@@ -157,6 +205,36 @@ def find(d: dict, ref: str, seen: dict | None = None) -> list[str]:
             if key(board, jid).lower() == low or jid.lower() == low or str(e.get("req", "")).lower() == low:
                 out.append(key(board, jid))
     return out
+
+
+# ---------------------------------------------------------------- phone notifications
+
+def sequence_id(k: str) -> str:
+    """One ntfy sequence per role, so a later push replaces the notification and a mark can delete it."""
+    return "jw-" + hashlib.sha1(k.encode()).hexdigest()[:20]
+
+
+def dismiss(k: str, c: httpx.Client | None = None) -> None:
+    """Delete a marked role's notification from the phone. Errors are printed, never raised."""
+    topic = os.environ.get("NTFY_TOPIC")
+    if not topic:
+        return
+    headers = {"Authorization": f"Bearer {os.environ['NTFY_TOKEN']}"} if os.environ.get("NTFY_TOKEN") else {}
+    url = f"{_server()}/{topic}/{sequence_id(k)}"
+    try:
+        r = c.delete(url, headers=headers) if c else httpx.delete(url, headers=headers, timeout=10)
+        r.raise_for_status()
+    except httpx.HTTPError as e:
+        print(f"ledger: removing the notification for {k} failed: {type(e).__name__}")
+
+
+def set_status(k: str, status: str) -> dict:
+    """Record a dashboard click now, under the lock."""
+    with locked(LEDGER_FILE.with_name(".ledger.lock")):
+        d = load()
+        e = mark(d, k, status)
+        _write(d)
+    return e
 
 
 # ---------------------------------------------------------------- phone replies via ntfy
@@ -243,6 +321,9 @@ def pull(c: httpx.Client | None = None) -> list[tuple[str, str]]:
     save(d)
     for k, status in done:
         print(f"ledger: {k} -> {status} (phone)")
+    for k in {k for k, _ in done}:
+        if d["roles"][k]["status"] in RESOLVED:
+            dismiss(k, c)
     return done
 
 
@@ -300,6 +381,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         e = mark(d, hits[0], args.cmd.upper())
         print(_line(hits[0], e))
+        if e["status"] in RESOLVED:
+            dismiss(hits[0])
     save(d)
     return rc
 

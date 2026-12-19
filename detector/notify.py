@@ -18,7 +18,7 @@ def ist(ts: str) -> str:
 
 
 def push(title: str, message: str, click: str | None = None, actions: list[dict] | None = None,
-         tags: list[str] | None = None, priority: int = 3, dry_run: bool = False) -> bool:
+         tags: list[str] | None = None, priority: int = 3, dry_run: bool = False, sequence_id: str | None = None) -> bool:
     topic = os.environ.get("NTFY_TOPIC")
     if dry_run or not topic:
         print(f"[push{' dry-run' if dry_run else ' skipped: NTFY_TOPIC unset'}] {title}\n    " + message.replace("\n", "\n    ")
@@ -32,6 +32,8 @@ def push(title: str, message: str, click: str | None = None, actions: list[dict]
         body["actions"] = actions
     if tags:
         body["tags"] = tags
+    if sequence_id:
+        body["sequence_id"] = sequence_id
     headers = {"Authorization": f"Bearer {os.environ['NTFY_TOKEN']}"} if os.environ.get("NTFY_TOKEN") else {}
     try:
         r = httpx.post(server, json=body, headers=headers, timeout=15)

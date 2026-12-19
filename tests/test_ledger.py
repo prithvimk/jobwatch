@@ -89,20 +89,25 @@ def test_without_topic_buttons_fall_back_to_apply_and_jd():
 def test_pull_applies_phone_taps_and_remembers_position(tmp_path, monkeypatch):
     (tmp_path / "private").mkdir()
     monkeypatch.setenv("NTFY_TOPIC", "secret")
-    asked = []
+    asked, removed = [], []
     lines = [{"event": "open", "id": "o"},
              {"event": "message", "id": "m1", "time": 1795000000, "message": "applied Bank of America:R-1"},
              {"event": "message", "id": "m2", "time": 1795000100, "message": "hello"},
              {"event": "message", "id": "m3", "time": 1795000200, "message": "skipped Acme Bank:9"}]
 
     def handler(req):
+        if req.method == "DELETE":
+            removed.append(str(req.url))
+            return httpx.Response(200)
         asked.append(str(req.url))
         return httpx.Response(200, text="\n".join(json.dumps(x) for x in lines))
     c = httpx.Client(transport=httpx.MockTransport(handler))
     assert ledger.pull(c) == [("Bank of America:R-1", "APPLIED"), ("Acme Bank:9", "SKIPPED")]
     d = ledger.load()
     assert d["roles"]["Bank of America:R-1"] == {"board": "Bank of America", "id": "R-1", "status": "APPLIED",
-                                                 "marked_at": "2026-11-18T11:06:40+00:00"}
+                                                 "marked_at": "2026-11-18T11:06:40+00:00",
+                                                 "updated_at": "2026-11-18T11:06:40+00:00"}
+    assert len(removed) == 2 and all("/secret/jw-" in u for u in removed)  # notifications deleted
     assert d["reply_since"] == "m3" and "secret-reply/json" in asked[0] and "since=12h" in asked[0]
     assert d["reply_read_at"]  # the status page keeps later clicks shown as sent
     lines[:] = []

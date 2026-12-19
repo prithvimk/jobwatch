@@ -71,23 +71,10 @@ def test_roles_best_fit_first_escaped_with_verdict_kit_and_closing(env):
     assert "Data Scientist" in resolved and "Old Role" not in resolved
 
 
-def test_buttons_use_reply_topic(env, monkeypatch):
-    seed(env)
-    assert 'REPLY=""' in status.build(NOW)  # no topic: the buttons show the CLI command instead
+def test_buttons_post_to_the_service_and_leak_no_topic(env, monkeypatch):
     monkeypatch.setenv("NTFY_TOPIC", "secret-topic")
-    assert 'REPLY="https://ntfy.sh/secret-topic-reply"' in status.build(NOW)
-
-
-def test_clicks_stay_sent_until_the_reply_topic_is_read(env):
-    # the page is rewritten at the end of a pass, but taps are read at its start and end: a click
-    # made after the last read must still show as sent, so the page compares against READ, not GENERATED
-    seed(env)
-    assert "READ=0," in status.build(NOW)
-    d = ledger.load()
-    d["reply_read_at"] = iso(NOW - timedelta(minutes=7))
-    ledger.save(d)
     html = status.build(NOW)
-    assert f"READ={int((NOW - timedelta(minutes=7)).timestamp() * 1000)}," in html and "m.t > READ" in html
+    assert "fetch('mark'" in html and "secret-topic" not in html and "file:" not in html
 
 
 def test_boards_failing_first_unknown_visible_and_counts(env):
@@ -128,7 +115,7 @@ def test_no_code_font_and_no_dialogs(env):
     seed(env)
     html = status.build(NOW)
     assert "Archivo" in html and "monospace" not in html and "Consolas" not in html
-    assert "prompt(" not in html and "Run instead" in html  # a failed send shows the command in the row
+    assert "prompt(" not in html and "Not saved" in html  # a failed click says so in the row
 
 
 def test_headline_figures(env):

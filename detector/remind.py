@@ -182,6 +182,7 @@ def run(now: datetime | None = None, c: httpx.Client | None = None, dry_run: boo
                     + ("" if ok else f"\nCould not confirm it is still open: {why}."))
             title = f"Closing soon: {e.get('board')}: {e.get('title', k)}"
             if notify.push(title, body, click=e.get("url"), tags=["hourglass"], priority=4, dry_run=dry_run,
+                           sequence_id=ledger.sequence_id(k),
                            actions=ledger.buttons(e.get("board", ""), e.get("id", ""), e.get("apply_url", ""), e.get("url", ""))):
                 sent.append(title)
                 if not dry_run:
