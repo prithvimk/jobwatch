@@ -20,10 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-19T09:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -46,25 +44,22 @@
   "ok": true
  },
  "Barclays": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 15,
-  "ok": false
- },
- "BlackRock": {
   "fails": 0,
   "ok": true
+ },
+ "BlackRock": {
+  "error": "WorkdayError: HTTP 429 from https://blackrock.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Blackstone": {
   "fails": 0,
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T09:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Capital One": {
   "fails": 0,
@@ -75,8 +70,10 @@
   "ok": true
  },
  "Cisco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://cisco.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Citi": {
   "fails": 0,
@@ -106,7 +103,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 15,
+  "fails": 16,
   "ok": false
  },
  "Eightfold AI": {
@@ -138,10 +135,8 @@
   "ok": true
  },
  "GE Vernova": {
-  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T09:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GSK": {
   "fails": 0,
@@ -167,7 +162,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 249,
+  "fails": 250,
   "ok": false
  },
  "HSBC": {
@@ -203,10 +198,8 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T09:12:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "LSEG": {
   "fails": 0,
@@ -220,7 +213,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 249,
+  "fails": 250,
   "ok": false
  },
  "MSD": {
@@ -228,15 +221,14 @@
   "ok": true
  },
  "Maersk": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 16,
-  "ok": false
- },
- "Mastercard": {
   "fails": 0,
   "ok": true
+ },
+ "Mastercard": {
+  "error": "WorkdayError: HTTP 429 from https://mastercard.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Meesho": {
   "fails": 0,
@@ -287,11 +279,8 @@
   "ok": true
  },
  "Novartis": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 16,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Okta": {
   "fails": 0,
@@ -317,7 +306,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 249,
+  "fails": 250,
   "ok": false
  },
  "Qualcomm": {
@@ -332,23 +321,22 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 201,
+  "fails": 202,
   "ok": false
  },
  "Roche": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 16,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Rubrik": {
   "fails": 0,
   "ok": true
  },
  "S&P Global": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://spgi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:22:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Salesforce": {
   "fails": 0,
@@ -370,7 +358,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 16,
+  "fails": 17,
   "ok": false
  },
  "Sigmoid": {
