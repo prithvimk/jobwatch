@@ -4,8 +4,10 @@
   "ok": true
  },
  "Adobe": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://adobe.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AlphaGrep": {
   "fails": 0,
@@ -56,8 +58,10 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -128,12 +132,16 @@
   "ok": true
  },
  "GE Vernova": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GSK": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gsk.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Glance": {
   "fails": 0,
@@ -155,7 +163,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 219,
+  "fails": 220,
   "ok": false
  },
  "HSBC": {
@@ -175,41 +183,49 @@
   "ok": true
  },
  "Intel": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://intel.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Intuit": {
   "fails": 0,
   "ok": true
  },
  "Invesco": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://invesco.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "JPMC": {
   "alerted": true,
   "error": "HTTPStatusError: Server error '503 Service Temporarily Unavailable' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?on",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 370,
+  "fails": 371,
   "ok": false
  },
  "Johnson & Johnson": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "LSEG": {
   "fails": 0,
   "ok": true
  },
  "Lowe's": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://lowes.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSCI": {
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 219,
+  "fails": 220,
   "ok": false
  },
  "MSD": {
@@ -249,28 +265,36 @@
   "ok": true
  },
  "Morningstar": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://morningstar.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "NVIDIA": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nvidia.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Netomi": {
   "fails": 0,
   "ok": true
  },
  "Nike": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://nike.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Nomura": {
   "fails": 0,
   "ok": true
  },
  "Northern Trust": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://ntrs.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Novartis": {
   "fails": 0,
@@ -285,12 +309,16 @@
   "ok": true
  },
  "PayPal": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://paypal.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Pfizer": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Point72": {
   "fails": 0,
@@ -300,7 +328,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 219,
+  "fails": 220,
   "ok": false
  },
  "Qualcomm": {
@@ -315,7 +343,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 171,
+  "fails": 172,
   "ok": false
  },
  "Roche": {
@@ -363,8 +391,10 @@
   "ok": true
  },
  "State Street": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://statestreet.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T04:47:37+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Stripe": {
   "fails": 0,
