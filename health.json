@@ -155,7 +155,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 274,
+  "fails": 275,
   "ok": false
  },
  "HSBC": {
@@ -206,7 +206,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 274,
+  "fails": 275,
   "ok": false
  },
  "MSD": {
@@ -297,7 +297,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 274,
+  "fails": 275,
   "ok": false
  },
  "Qualcomm": {
@@ -312,7 +312,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 226,
+  "fails": 227,
   "ok": false
  },
  "Roche": {
