@@ -20,10 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-19T00:27:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -54,16 +52,12 @@
   "ok": true
  },
  "Blackstone": {
-  "error": "WorkdayError: HTTP 429 from https://blackstone.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-19T00:27:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
-  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T00:27:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Capital One": {
   "fails": 0,
@@ -134,16 +128,12 @@
   "ok": true
  },
  "GE Vernova": {
-  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T00:27:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GSK": {
-  "error": "WorkdayError: HTTP 429 from https://gsk.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T00:27:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Glance": {
   "fails": 0,
@@ -165,7 +155,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 194,
+  "fails": 195,
   "ok": false
  },
  "HSBC": {
@@ -200,7 +190,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Redirect response '302 Moved Temporarily' for url 'https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=tr",
   "failing_since": "2026-12-16T19:52:37+00:00",
-  "fails": 345,
+  "fails": 346,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -219,14 +209,12 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 194,
+  "fails": 195,
   "ok": false
  },
  "MSD": {
-  "error": "WorkdayError: HTTP 429 from https://msd.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-19T00:27:36+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Maersk": {
   "fails": 0,
@@ -312,7 +300,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 194,
+  "fails": 195,
   "ok": false
  },
  "Qualcomm": {
@@ -327,7 +315,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 146,
+  "fails": 147,
   "ok": false
  },
  "Roche": {
