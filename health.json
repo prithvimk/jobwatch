@@ -56,8 +56,10 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:52:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -128,8 +130,10 @@
   "ok": true
  },
  "GE Vernova": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:52:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GSK": {
   "fails": 0,
@@ -155,7 +159,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 252,
+  "fails": 253,
   "ok": false
  },
  "HSBC": {
@@ -206,7 +210,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 252,
+  "fails": 253,
   "ok": false
  },
  "MSD": {
@@ -286,8 +290,10 @@
   "ok": true
  },
  "Pfizer": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://pfizer.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:52:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Point72": {
   "fails": 0,
@@ -297,7 +303,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 252,
+  "fails": 253,
   "ok": false
  },
  "Qualcomm": {
@@ -312,7 +318,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 204,
+  "fails": 205,
   "ok": false
  },
  "Roche": {
