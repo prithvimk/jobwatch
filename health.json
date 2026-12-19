@@ -16,8 +16,10 @@
   "ok": true
  },
  "American Express": {
-  "fails": 0,
-  "ok": true
+  "error": "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=t",
+  "failing_since": "2026-12-19T11:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Amgen": {
   "fails": 0,
@@ -144,8 +146,10 @@
   "ok": true
  },
  "Goldman Sachs": {
-  "fails": 0,
-  "ok": true
+  "error": "HTTPStatusError: Server error '503 Service Unavailable' for url 'https://hdpc.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=t",
+  "failing_since": "2026-12-19T11:02:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Groww": {
   "fails": 0,
@@ -155,7 +159,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 259,
+  "fails": 260,
   "ok": false
  },
  "HSBC": {
@@ -206,7 +210,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 259,
+  "fails": 260,
   "ok": false
  },
  "MSD": {
@@ -297,7 +301,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 259,
+  "fails": 260,
   "ok": false
  },
  "Qualcomm": {
@@ -312,7 +316,7 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 211,
+  "fails": 212,
   "ok": false
  },
  "Roche": {
