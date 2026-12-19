@@ -20,8 +20,10 @@
   "ok": true
  },
  "Amgen": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://amgen.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:12:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Apollo": {
   "fails": 0,
@@ -47,7 +49,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 14,
+  "fails": 15,
   "ok": false
  },
  "BlackRock": {
@@ -59,8 +61,10 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:12:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -102,7 +106,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 14,
+  "fails": 15,
   "ok": false
  },
  "Eightfold AI": {
@@ -122,11 +126,8 @@
   "ok": true
  },
  "Fidelity International": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 15,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Franklin Templeton": {
   "fails": 0,
@@ -137,8 +138,10 @@
   "ok": true
  },
  "GE Vernova": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://gevernova.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:12:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GSK": {
   "fails": 0,
@@ -164,7 +167,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 248,
+  "fails": 249,
   "ok": false
  },
  "HSBC": {
@@ -200,15 +203,14 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 from https://jj.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-19T09:12:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "LSEG": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-19T07:17:38+00:00",
-  "fails": 14,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Lowe's": {
   "fails": 0,
@@ -218,7 +220,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 248,
+  "fails": 249,
   "ok": false
  },
  "MSD": {
@@ -229,7 +231,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 15,
+  "fails": 16,
   "ok": false
  },
  "Mastercard": {
@@ -288,7 +290,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 15,
+  "fails": 16,
   "ok": false
  },
  "Okta": {
@@ -315,7 +317,7 @@
   "alerted": true,
   "error": "ConnectTimeout: timed out",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 248,
+  "fails": 249,
   "ok": false
  },
  "Qualcomm": {
@@ -330,14 +332,14 @@
   "alerted": true,
   "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://ats.rippling.com/api/v2/board/rippling/jobs?page=0&pageSize=1000'\nFor more information check: https://de",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 200,
+  "fails": 201,
   "ok": false
  },
  "Roche": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 15,
+  "fails": 16,
   "ok": false
  },
  "Rubrik": {
@@ -353,11 +355,8 @@
   "ok": true
  },
  "Sanofi": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 15,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sarvam": {
   "fails": 0,
@@ -371,7 +370,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-19T07:02:37+00:00",
-  "fails": 15,
+  "fails": 16,
   "ok": false
  },
  "Sigmoid": {
