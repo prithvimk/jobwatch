@@ -65,3 +65,11 @@ def test_older_phone_tap_does_not_override_a_later_click(site):
         ledger.apply_replies(d, [{"id": "m", "time": 1_600_000_000, "message": f"skipped {K}"}])
         ledger.save(d)
         assert ledger.load()["roles"][K]["status"] == click
+
+
+def test_icons_are_served_and_nothing_else_from_that_folder(site):
+    url, _ = site
+    r = httpx.get(url + "/icon-192.png")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png" and r.content[:4] == b"\x89PNG"
+    assert httpx.get(url + "/icon-999.png").status_code == 404
+    assert "icon-192.png" in status.ICONS and "apple-touch-icon" in status.ICONS

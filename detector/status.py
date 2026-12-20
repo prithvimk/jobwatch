@@ -747,6 +747,12 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)} dt{color:var(-
  tr.flash{animation:flash 2.6s ease-out} tr.flash td{animation:none}}
 """
 
+# Home-screen and tab icons (detector/icons, served by detector/web.py). No manifest: a Chrome
+# "Add to home screen" shortcut is enough, and a manifest would turn it into an install.
+ICONS = ('<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">'
+         '<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">'
+         '<link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#23272e">')
+
 JS = """
 const label = s => ({applied: 'Applied', skipped: 'Skipped', shown: 'Undone'})[s] || s;
 document.querySelectorAll('tr[data-key]').forEach(tr => {
@@ -855,7 +861,7 @@ def build(now: datetime | None = None) -> str:
     body = "\n".join(_h2(title, sec, sid) for sid, title, _, sec, _ in sections)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>jobwatch ({n_shown} to act on)</title>{FONT}{THEME}<style>{CSS}</style></head><body>
+<title>jobwatch ({n_shown} to act on)</title>{ICONS}{FONT}{THEME}<style>{CSS}</style></head><body>
 {nav}
 <main>
 <h1>jobwatch</h1>

@@ -13,9 +13,12 @@ from __future__ import annotations
 import os
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from detector import ledger, screen, status
+
+ICONS = Path(__file__).with_name("icons")
 
 
 def _refresh() -> None:
@@ -45,6 +48,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/" and status.OUT.exists():
             _refresh()
             return self._send(HTTPStatus.OK, status.OUT.read_bytes(), "text/html; charset=utf-8")
+        if path in ("/icon-180.png", "/icon-192.png", "/icon-512.png"):
+            return self._send(HTTPStatus.OK, (ICONS / path[1:]).read_bytes(), "image/png")
         if path.startswith("/kits/") and screen.KITS.is_dir():
             # matched against the folder listing, so no path can reach outside it
             for kit in screen.KITS.glob("*.md"):
