@@ -657,6 +657,7 @@ section{scroll-margin-top:12px}
 #side a.on{background:var(--on-bg);color:var(--on-fg)} #side a.on .count{color:inherit;opacity:.75}
 #side a.top{font-stretch:115%;font-weight:800;font-size:19px;margin-bottom:14px}
 #side .count{color:var(--mute);font-weight:600} #side .count.red{color:var(--red)}
+#menu,#scrim{display:none} @media (max-width:900px){#scrim{display:block}}
 #stale{display:none;margin:14px 0 0;padding:10px 14px;border-left:5px solid var(--red);background:var(--head);color:var(--red);font-weight:700}
 #rolenote{display:none;margin:14px 0 0;padding:10px 14px;border-left:5px solid var(--acc);background:var(--head);font-weight:600}
 tr[id]{scroll-margin:64px 0 0}
@@ -737,13 +738,20 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)} dt{color:var(-
 .scale i{width:22px;height:10px;display:inline-block}
 #tip{position:fixed;pointer-events:none;background:var(--tip);color:var(--tipfg);font-size:12.5px;padding:6px 9px;display:none;z-index:9;max-width:280px;line-height:1.35}
 @media (max-width:1200px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile:nth-child(3){border-right:0}}
-@media (max-width:900px){main{padding:14px 14px 60px} section{scroll-margin-top:52px}
- #side{position:sticky;bottom:auto;width:auto;flex-direction:row;overflow-x:auto;padding:6px;border-right:0;border-bottom:1px solid var(--line);z-index:2;background:var(--bg1)}
- #side a{white-space:nowrap;flex:none} #side a.top{margin:0}
+@media (max-width:900px){main{padding:14px 14px 84px}
+ section{scroll-margin-top:14px}
+ #side{width:min(78vw,280px);padding:20px 12px;background:var(--bg1);z-index:8;transform:translateX(-100%);transition:transform .22s ease;
+  box-shadow:none;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+ body.nav #side{transform:none;box-shadow:4px 0 24px rgba(0,0,0,.25)}
+ #side a{padding:13px 12px;font-size:16px}
+ #menu{display:flex;position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:7;width:52px;height:52px;align-items:center;
+  justify-content:center;border:0;border-radius:50%;background:var(--on-bg);color:var(--on-fg);font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
+ #menu .dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+ #scrim{position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .22s}
+ body.nav #scrim{opacity:1;pointer-events:auto} body.nav #menu{display:none}
  table{display:block;overflow-x:auto} td{min-width:110px}
  .charts{grid-template-columns:minmax(0,1fr)} .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){
- #side a{padding:12px}
  #act table,#resolved table{display:block;overflow:visible}
  #act thead,#resolved thead{display:none}
  #act tbody,#resolved tbody{display:block}
@@ -839,6 +847,31 @@ function onSection() {
   navLinks.forEach(a => a.classList.toggle('on', a === cur));
 }
 addEventListener('scroll', onSection, {passive: true}); onSection();
+// Narrow screens: the sidebar is a drawer, opened by the menu button or a swipe right, closed by a swipe left,
+// the scrim, Escape or picking a section.
+const narrow = matchMedia('(max-width:900px)');
+function nav(open) { document.body.classList.toggle('nav', open); document.getElementById('menu').setAttribute('aria-expanded', open); }
+document.getElementById('menu').addEventListener('click', () => nav(true));
+document.getElementById('scrim').addEventListener('click', () => nav(false));
+document.querySelectorAll('#side a').forEach(a => a.addEventListener('click', () => nav(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') nav(false); });
+let t0 = null;
+function scrollsSideways(el) {
+  for (; el && el !== document.body; el = el.parentElement) if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX !== 'visible') return true;
+  return false;
+}
+addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  t0 = e.touches.length === 1 && narrow.matches && !scrollsSideways(e.target) ? {x: t.clientX, y: t.clientY} : null;
+}, {passive: true});
+addEventListener('touchend', e => {
+  if (!t0) return;
+  const t = e.changedTouches[0], dx = t.clientX - t0.x, dy = Math.abs(t.clientY - t0.y);
+  t0 = null;
+  if (Math.abs(dx) < 70 || dy > Math.abs(dx) / 2) return;
+  const open = document.body.classList.contains('nav');
+  if (dx > 0 && !open) nav(true); else if (dx < 0 && open) nav(false);
+}, {passive: true});
 setTimeout(() => location.reload(), 120000);
 """
 
@@ -851,11 +884,13 @@ def _h2(title: str, section: tuple[str, str], sid: str) -> str:
 
 
 def _sidebar(items: list[tuple[str, str, str, bool]]) -> str:
-    """Section links (id, label, count, alarm), fixed at the left; a bar across the top on narrow screens."""
+    """Section links (id, label, count, alarm), fixed at the left; on narrow screens a drawer behind a menu button."""
     links = "".join(f"<a href='#{sid}'>{escape(label, quote=False)}"
                     f"<span class='count{' red' if red else ''}'>{escape(count, quote=False)}</span></a>"
                     for sid, label, count, red in items)
-    return f"<nav id='side'><a class='top' href='#'>jobwatch</a>{links}</nav>"
+    dot = "<span class='dot'></span>" if any(red for *_, red in items) else ""
+    return (f"<nav id='side'><a class='top' href='#'>jobwatch</a>{links}</nav><div id='scrim'></div>"
+            f"<button id='menu' type='button' aria-label='Sections' aria-controls='side' aria-expanded='false'>&#9776;{dot}</button>")
 
 
 def build(now: datetime | None = None) -> str:
