@@ -403,12 +403,31 @@ def trends_section(led: dict, verdicts: dict, seen: dict, now: datetime) -> tupl
 
 # ---------------------------------------------------------------- sections
 
+# Gap markers, inline SVG in currentColor (coloured by CSS per theme): a cross for a requirement the
+# resume lacks, a half-filled circle for one it partly meets. data-tip feeds the page's hover tip.
+GAP_ICONS = {
+    "miss": ("Missing from your resume",
+             "<path d='M3.5 3.5l7 7M10.5 3.5l-7 7' fill='none' stroke='currentColor' stroke-width='2' "
+             "stroke-linecap='round'/>"),
+    "part": ("Partly on your resume",
+             "<circle cx='7' cy='7' r='5.25' fill='none' stroke='currentColor' stroke-width='1.5'/>"
+             "<path d='M7 1.75a5.25 5.25 0 0 0 0 10.5z' fill='currentColor'/>"),
+}
+
+
+def _gap_icon(kind: str) -> str:
+    label, shape = GAP_ICONS[kind]
+    return (f"<svg class='gi' viewBox='0 0 14 14' width='14' height='14' role='img' aria-label='{label}' "
+            f"data-tip='{label}'>{shape}</svg>")
+
+
 def _gaps(gaps: list[str]) -> str:
     items = []
     for g in gaps:
         part = g.lower().startswith("partial:")
         text = g.split(":", 1)[1].strip() if part else g
-        items.append(f"<li class='{'part' if part else 'miss'}'>{escape(text)}</li>")
+        kind = "part" if part else "miss"
+        items.append(f"<li class='{kind}'>{_gap_icon(kind)}{escape(text)}</li>")
     return f"<ul class='gaps'>{''.join(items)}</ul>" if items else ""
 
 
@@ -660,9 +679,9 @@ tr.dim td{color:var(--mute)}
 .cov{font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.35}
 .why{margin:0 0 6px}
 .gaps{margin:0;padding:0;list-style:none;font-size:13.5px}
-.gaps li{padding-left:14px;position:relative}
-.gaps li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--mute)}
-.gaps li.part::before{background:none;border:1.5px solid var(--mute)}
+.gaps li{padding-left:20px;position:relative}
+.gaps .gi{position:absolute;left:0;top:calc(.75em - 7px);width:14px;height:14px;display:block}
+.gaps li.miss .gi{color:var(--red)} .gaps li.part .gi{color:var(--str)}
 .facts{font-size:13px;color:var(--mute);margin-top:6px} .facts b{color:var(--ink);font-weight:600}
 .links a{font-weight:700;margin-right:12px}
 button{font:700 13px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--btn);border:1.5px solid var(--ink);padding:6px 12px;cursor:pointer;border-radius:0}

@@ -71,6 +71,19 @@ def test_roles_best_fit_first_escaped_with_verdict_kit_and_closing(env):
     assert "Data Scientist" in resolved and "Old Role" not in resolved
 
 
+def test_gaps_get_a_cross_or_half_circle_with_a_label(env):
+    html = status._gaps(["Spark <3>", "partial: PyTorch & JAX", "Hard bar: PhD (partly shown)"])
+    miss, part, hard = html.split("<li ")[1:]
+    assert miss.startswith("class='miss'>") and "aria-label='Missing from your resume'" in miss
+    assert "data-tip='Missing from your resume'" in miss and "M3.5 3.5l7 7" in miss and "Spark &lt;3&gt;</li>" in miss
+    assert part.startswith("class='part'>") and "aria-label='Partly on your resume'" in part
+    assert "<circle" in part and "PyTorch &amp; JAX</li>" in part and "partial:" not in part
+    assert hard.startswith("class='miss'>")  # only the "partial:" prefix makes a part
+    assert status._gaps([]) == ""
+    assert "--red:" in status.CSS and ".gaps li.part .gi{color:var(--str)}" in status.CSS
+    assert ".gaps li::before" not in status.CSS  # the old squares are gone
+
+
 def test_buttons_post_to_the_service_and_leak_no_topic(env, monkeypatch):
     monkeypatch.setenv("NTFY_TOPIC", "secret-topic")
     html = status.build(NOW)

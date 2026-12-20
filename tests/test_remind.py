@@ -165,3 +165,21 @@ def test_skill_counts_whole_words_and_verdict_filter():
     n, rows = remind.skill_counts(v, "Python, Ray, JavaScript", now, keep=("IN", "STRETCH"))
     assert n == 1 and sorted(rows) == [("Java", 1, False), ("Python", 1, True), ("R", 1, False)]
     assert remind.skill_counts(v, "", now)[1][0] == ("Java", 2, False)
+
+
+@pytest.mark.parametrize("skill, resume, expected", [
+    ("Machine Learning", "Production ML, ML / Data", True),
+    ("ML", "Built machine-learning pipelines", True),
+    ("R", "Python, Ray", False),
+    ("LLMs", "Fine-tuned an LLM", True),
+    ("Large Language Models", "LLM evals", True),
+    ("Gen AI", "GenAI products", True),
+    ("Kubernetes", "Deployed on k8s", True),
+    ("CI/CD", "Set up CI-CD", True),
+    ("Computer Vision", "CV available on request", False),
+    ("CV", "computer vision models", True),
+    ("Java", "JavaScript", False),
+    ("Deep Learning", "Production ML", False),
+])
+def test_on_resume_aliases(skill, resume, expected):
+    assert remind.on_resume(skill, resume) is expected

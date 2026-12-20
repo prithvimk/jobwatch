@@ -128,9 +128,54 @@ def weekly_text(rows: list[tuple[str, dict]]) -> str:
     return "\n".join(lines) + more
 
 
+# Names for the same skill: a JD asking for any of them is met by a resume saying any of them.
+# Written lowercase with words split by spaces; matching also takes a hyphen, a slash or no gap
+# between words ("gen ai" finds "GenAI", "Gen-AI"), and a plural "s" on the last word.
+ALIASES = [
+    ("ml", "machine learning"),
+    ("dl", "deep learning"),
+    ("ai", "artificial intelligence"),
+    ("nlp", "natural language processing"),
+    ("llm", "large language model"),
+    ("genai", "gen ai", "generative ai"),
+    ("rag", "retrieval augmented generation"),
+    ("mlops", "ml ops", "machine learning operations"),
+    ("ci cd", "continuous integration"),
+    ("k8s", "kubernetes"),
+    ("js", "javascript"),
+    ("ts", "typescript"),
+    ("postgres", "postgresql"),
+    ("gcp", "google cloud", "google cloud platform"),
+    ("aws", "amazon web services"),
+]
+# A JD's "CV" means computer vision, but on a resume "CV" is as likely the document itself,
+# so these count one way only: the JD's short form is met by the resume's long form.
+JD_ONLY = {"cv": "computer vision"}
+
+
+def _words(s: str) -> str:
+    return " ".join(re.split(r"[\s\-/]+", s.lower().strip()))
+
+
+_GROUP = {_words(t): g for g in ALIASES for t in g}
+
+
+def _pattern(term: str) -> str:
+    parts = term.split(" ")
+    plural = "s?" if len(parts[-1]) >= 3 and not parts[-1].endswith("s") else ""
+    return r"(?<!\w)" + r"[\s\-/]*".join(map(re.escape, parts)) + plural + r"(?!\w)"
+
+
 def on_resume(skill: str, resume: str) -> bool:
-    """The skill appears in the resume as a whole word ("R" is not matched inside "Ray")."""
-    return re.search(rf"(?<![\w]){re.escape(skill.lower())}(?![\w])", resume.lower()) is not None
+    """The skill, or another name for it (ALIASES), appears in the resume as a whole word:
+    "Machine Learning" is met by "ML" and back, but "R" is not matched inside "Ray"."""
+    s = _words(skill)
+    if not s:
+        return False
+    group = _GROUP.get(s) or (_GROUP.get(s[:-1]) if len(s) > 3 and s.endswith("s") else None)
+    terms = {s, *(group or ()), *([JD_ONLY[s]] if s in JD_ONLY else [])}
+    text = resume.lower()
+    return any(re.search(_pattern(t), text) for t in terms)
 
 
 def skill_counts(verdicts: dict, resume: str, now: datetime, keep: tuple[str, ...] | None = None,
