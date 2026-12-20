@@ -42,7 +42,8 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector import state
 from detector.sources import Job
@@ -235,7 +236,7 @@ def click_url(k: str, fallback: str | None) -> str | None:
     return f"{base}#{anchor(k)}" if base else fallback
 
 
-def dismiss(k: str, c: httpx.Client | None = None) -> None:
+def dismiss(k: str, c: requests.Session | None = None) -> None:
     """Delete a marked role's notification from the phone. Errors are printed, never raised."""
     topic = os.environ.get("NTFY_TOPIC")
     if not topic:
@@ -243,9 +244,9 @@ def dismiss(k: str, c: httpx.Client | None = None) -> None:
     headers = {"Authorization": f"Bearer {os.environ['NTFY_TOKEN']}"} if os.environ.get("NTFY_TOKEN") else {}
     url = f"{_server()}/{topic}/{sequence_id(k)}"
     try:
-        r = c.delete(url, headers=headers) if c else httpx.delete(url, headers=headers, timeout=10)
+        r = c.delete(url, headers=headers) if c else requests.delete(url, headers=headers, timeout=10)
         r.raise_for_status()
-    except httpx.HTTPError as e:
+    except RequestException as e:
         print(f"ledger: removing the notification for {k} failed: {type(e).__name__}")
 
 
@@ -288,7 +289,7 @@ def parse_reply(text: str) -> tuple[str, str] | None:
     return (status, k.strip()) if status and ":" in k else None
 
 
-def fetch_replies(c: httpx.Client, since: str) -> list[dict]:
+def fetch_replies(c: requests.Session, since: str) -> list[dict]:
     topic = reply_topic()
     if not topic:
         return []
@@ -313,7 +314,7 @@ def apply_replies(d: dict, msgs: list[dict]) -> list[tuple[str, str]]:
     return done
 
 
-def pull(c: httpx.Client | None = None) -> list[tuple[str, str]]:
+def pull(c: requests.Session | None = None) -> list[tuple[str, str]]:
     """Read phone taps since the last one read and record them. Errors are printed, never raised."""
     if not enabled() or not reply_topic():
         return []
@@ -321,11 +322,11 @@ def pull(c: httpx.Client | None = None) -> list[tuple[str, str]]:
     read_at = state.now_iso()  # taken before the request: a tap after this is not in the reply
     try:
         if c is None:
-            with httpx.Client(timeout=15) as cc:
+            with requests.Session(timeout=15) as cc:
                 msgs = fetch_replies(cc, d.get("reply_since", ""))
         else:
             msgs = fetch_replies(c, d.get("reply_since", ""))
-    except httpx.HTTPError as e:
+    except RequestException as e:
         print(f"ledger: reading phone replies failed: {type(e).__name__}: {str(e)[:150]}")
         return []
     done = apply_replies(d, msgs)

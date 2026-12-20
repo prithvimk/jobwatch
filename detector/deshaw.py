@@ -21,7 +21,7 @@ from __future__ import annotations
 import json
 import re
 
-import httpx
+from curl_cffi import requests
 
 from detector.sources import Job
 
@@ -51,7 +51,7 @@ def jd_text(data: dict) -> str | None:
     return "\n\n".join(p for p in parts if p) or None
 
 
-def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
     root = board["endpoint"].rstrip("/")
     r = c.get(root)
     r.raise_for_status()
@@ -80,7 +80,7 @@ def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
     return out
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """The job page must still carry the posting; raises once it is gone."""
     r = c.get(job.url)
     if r.status_code != 200:
@@ -95,7 +95,7 @@ def enrich(c: httpx.Client, job: Job) -> None:
     job.jd = jd_text(data) or job.jd
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     if not job.open:
         return False, "job page says activeOnJobsListing=false"
     from detector.run import live as page_live

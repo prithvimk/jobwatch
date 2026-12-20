@@ -5,6 +5,7 @@ import pytest
 from detector import oracle
 from detector.prefilter import Prefilter
 from detector.run import format_alert
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "JPMC", "locator": ["jpmc.fa.oraclecloud.com", "CX_1001"]}
 
@@ -29,7 +30,7 @@ def client(rows, detail=None):
         assert "locationId=300000000289360" in finder and "sortBy=POSTING_DATES_DESC" in finder
         off = int(finder.split("offset=")[1].split(",")[0])
         return httpx.Response(200, json={"items": [{"TotalJobsCount": len(rows), "requisitionList": rows[off:off + oracle.PAGE]}]})
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_pages_india_and_reads_secondary_locations():
@@ -46,7 +47,7 @@ def test_fetch_pages_india_and_reads_secondary_locations():
 
 def test_missing_india_facet_is_an_error():
     c, _ = client([])
-    c._transport = httpx.MockTransport(lambda r: httpx.Response(200, json={"items": [{"locationsFacet": []}]}))
+    c.handler = (lambda r: httpx.Response(200, json={"items": [{"locationsFacet": []}]}))
     with pytest.raises(oracle.OracleError):
         oracle.fetch(c, BOARD)
 

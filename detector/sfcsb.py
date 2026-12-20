@@ -19,7 +19,7 @@ import re
 from datetime import datetime
 from urllib.parse import urlsplit
 
-import httpx
+from curl_cffi import requests
 
 from detector.sources import Job
 
@@ -36,7 +36,7 @@ class CsbError(RuntimeError):
     pass
 
 
-def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
     u = urlsplit(board["endpoint"])
     host = f"{u.scheme}://{u.netloc}"
     out, seen, start = [], set(), 0
@@ -75,7 +75,7 @@ def _description(page: str) -> str:
     return ""
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """Stated posting date and JD from the job page. Raises when it redirects to the error page."""
     r = c.get(job.url)
     if r.status_code != 200 or "errorpage" in str(r.url) or 'class="jobdescription"' not in r.text:
@@ -88,5 +88,5 @@ def enrich(c: httpx.Client, job: Job) -> None:
     job.jd = _description(r.text) or job.jd
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     return True, "job page holds the posting (apply starts there; the apply link redirects bots for any id)"

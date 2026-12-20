@@ -17,7 +17,8 @@ from __future__ import annotations
 import json
 import re
 
-import httpx
+from urllib.parse import urlsplit
+from curl_cffi import requests
 
 from detector.sources import Job
 
@@ -40,10 +41,10 @@ def slug(title: str) -> str:
 
 
 def host_of(board: dict) -> str:
-    return httpx.URL(board["endpoint"]).host
+    return urlsplit(board["endpoint"]).hostname
 
 
-def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
     host = host_of(board)
     c.get(f"https://{host}/jobs").raise_for_status()  # sets the session token the API requires
     out, start = [], 0
@@ -70,7 +71,7 @@ def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
             return out
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """JD and places from the job page's embedded posting. Raises when the posting is gone or not open."""
     r = c.get(job.url)
     if r.status_code != 200:
@@ -90,7 +91,7 @@ def enrich(c: httpx.Client, job: Job) -> None:
     job.jd = html_to_text(p.get("descriptionHTML")) or job.jd
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     from detector.run import live as page_live  # late import: run imports sources, which loads this module
     ok, why = page_live(c, job.apply_url)
     if not ok:

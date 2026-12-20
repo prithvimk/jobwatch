@@ -6,6 +6,7 @@ import pytest
 
 from detector import deshaw
 from detector.prefilter import Prefilter
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "D. E. Shaw India", "endpoint": "https://www.deshawindia.com/careers"}
 
@@ -41,7 +42,7 @@ def client(rows=ROWS, job_open=True, active=True):
         if req.url.host == "www.apply.deshawindia.com":
             return httpx.Response(200, html="<html><form>apply</form></html>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler))
+    return FakeSession((handler))
 
 
 def test_fetch_skips_exploratory_and_reads_jd():
@@ -58,14 +59,14 @@ def test_fetch_skips_exploratory_and_reads_jd():
 
 
 def test_fetch_error_flag_raises():
-    c = httpx.Client(transport=httpx.MockTransport(
+    c = FakeSession((
         lambda r: httpx.Response(200, html=page({"regularJobs": [], "jobsFetchingError": True}))))
     with pytest.raises(deshaw.DEShawError, match="jobsFetchingError"):
         deshaw.fetch(c, BOARD)
 
 
 def test_page_without_next_data_raises():
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, html="<html>blocked</html>")))
+    c = FakeSession((lambda r: httpx.Response(200, html="<html>blocked</html>")))
     with pytest.raises(deshaw.DEShawError):
         deshaw.fetch(c, BOARD)
 

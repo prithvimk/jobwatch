@@ -8,7 +8,8 @@ import html
 import re
 from html.parser import HTMLParser
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector.sources import Job
 
@@ -64,21 +65,25 @@ def sections(*parts: tuple[str, str | None]) -> str:
     return "\n\n".join(out)
 
 
-def get(c: httpx.Client, job: Job) -> tuple[str, str]:
+def get(c: requests.Session, job: Job) -> tuple[str, str]:
     """(text, source). Source says where it came from, so a page-text fallback is visible."""
     if job.jd:
         return job.jd[:MAX_CHARS], "ATS API"
     api = (job.check_urls or [""])[0]
     try:
         if "boards-api.greenhouse.io" in api:
-            d = c.get(api).raise_for_status().json()
+            r = c.get(api)
+            r.raise_for_status()
+            d = r.json()
             return html_to_text(d.get("content"))[:MAX_CHARS], "Greenhouse API"
         if "api.smartrecruiters.com" in api:
-            s = (c.get(api).raise_for_status().json().get("jobAd") or {}).get("sections") or {}
+            r = c.get(api)
+            r.raise_for_status()
+            s = (r.json().get("jobAd") or {}).get("sections") or {}
             text = sections(*[(v.get("title") or "", v.get("text")) for v in s.values() if isinstance(v, dict)])
             return text[:MAX_CHARS], "SmartRecruiters API"
         r = c.get(job.url)
         r.raise_for_status()
         return html_to_text(r.text)[:MAX_CHARS], "JD page text"
-    except httpx.HTTPError as e:
+    except RequestException as e:
         return "", f"unknown (JD fetch failed: {type(e).__name__})"

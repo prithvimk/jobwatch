@@ -6,6 +6,7 @@ import pytest
 
 from detector import rippling
 from detector.prefilter import Prefilter
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "Rippling", "endpoint": "https://ats.rippling.com/api/v2/board/rippling/jobs"}
 OPEN = "336db642-a679-41de-b195-b3a1ebb60441"
@@ -52,7 +53,7 @@ def client(items=ITEMS, total=None, open_ids=(OPEN,)):
         if req.url.host == "www.rippling.com":
             return httpx.Response(200, html="<html>Open roles</html>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_keeps_india_postings_in_one_call():

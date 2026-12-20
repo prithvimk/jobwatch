@@ -8,6 +8,7 @@ import pytest
 from detector import ledger, state
 from detector import run as runmod
 from detector.sources import Job
+from tests.fakenet import FakeSession
 
 
 def J(jid, req=None, title="ML Engineer", closes=None):
@@ -122,7 +123,7 @@ def test_pull_applies_legacy_phone_taps_and_remembers_position(tmp_path, monkeyp
             return httpx.Response(200)
         asked.append(str(req.url))
         return httpx.Response(200, text="\n".join(json.dumps(x) for x in lines))
-    c = httpx.Client(transport=httpx.MockTransport(handler))
+    c = FakeSession((handler))
     assert ledger.pull(c) == [("Bank of America:R-1", "APPLIED"), ("Acme Bank:9", "SKIPPED")]
     d = ledger.load()
     assert d["roles"]["Bank of America:R-1"] == {"board": "Bank of America", "id": "R-1", "status": "APPLIED",
@@ -141,7 +142,7 @@ def test_pull_applies_legacy_phone_taps_and_remembers_position(tmp_path, monkeyp
 def test_pull_failure_is_printed_not_raised(tmp_path, monkeypatch, capsys):
     (tmp_path / "private").mkdir()
     monkeypatch.setenv("NTFY_TOPIC", "secret")
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
+    c = FakeSession((lambda r: httpx.Response(500)))
     assert ledger.pull(c) == [] and "reading phone replies failed" in capsys.readouterr().out
     assert "reply_read_at" not in ledger.load()  # not read: clicks stay shown as sent
 

@@ -3,6 +3,7 @@ import httpx
 import pytest
 
 from detector import sfcsb
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "Nomura", "endpoint": "https://careers.nomura.com/Nomura/search/"}
 
@@ -51,7 +52,7 @@ def client(open_ids=("1419476700",)):
         if req.url.path == "/errorpage/":
             return httpx.Response(200, html="<title>Careers I NOMURA</title>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_reads_every_page_once():

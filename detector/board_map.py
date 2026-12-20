@@ -20,11 +20,13 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-import httpx
+from urllib.parse import urlsplit
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import HTTPError
 import yaml
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-TIMEOUT = httpx.Timeout(20.0, connect=10.0)
+TIMEOUT = (10.0, 20.0)  # (connect, read)
 
 # ATS types with public JSON and no per-company code.
 EASY = {"greenhouse", "lever", "ashby", "smartrecruiters"}
@@ -62,14 +64,14 @@ PLATFORMS: list[tuple[str, re.Pattern]] = [
 INDIA = re.compile(r"\bindia\b|bengaluru|bangalore|mumbai|pune|hyderabad|chennai|gurugram|gurgaon|noida|delhi|kolkata|ahmedabad", re.I)
 
 
-def client() -> httpx.Client:
-    return httpx.Client(headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}, timeout=TIMEOUT, follow_redirects=True)
+def client() -> requests.Session:
+    return requests.Session(headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}, timeout=TIMEOUT)
 
 
 # --------------------------------------------------------------------------- probes
 # Each probe returns a dict with `endpoint`, `total`, `india` (int or "unknown"), or raises.
 
-def probe_greenhouse(c: httpx.Client, slug: str) -> dict:
+def probe_greenhouse(c: requests.Session, slug: str) -> dict:
     url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs"
     r = c.get(url); r.raise_for_status()
     jobs = r.json()["jobs"]
@@ -78,14 +80,14 @@ def probe_greenhouse(c: httpx.Client, slug: str) -> dict:
     return {"endpoint": url, "total": len(jobs), "india": sum(bool(INDIA.search(locs(j))) for j in jobs)}
 
 
-def probe_lever(c: httpx.Client, slug: str) -> dict:
+def probe_lever(c: requests.Session, slug: str) -> dict:
     url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
     r = c.get(url); r.raise_for_status()
     jobs = r.json()
     return {"endpoint": url, "total": len(jobs), "india": sum(bool(INDIA.search(str(j.get("categories", {}).get("location", "")) + " " + str(j.get("country", "")))) for j in jobs)}
 
 
-def probe_ashby(c: httpx.Client, slug: str) -> dict:
+def probe_ashby(c: requests.Session, slug: str) -> dict:
     url = f"https://api.ashbyhq.com/posting-api/job-board/{slug}"
     r = c.get(url); r.raise_for_status()
     jobs = r.json()["jobs"]
@@ -97,7 +99,7 @@ def probe_ashby(c: httpx.Client, slug: str) -> dict:
     return {"endpoint": url, "total": len(jobs), "india": sum(bool(INDIA.search(loc(j))) for j in jobs)}
 
 
-def probe_smartrecruiters(c: httpx.Client, slug: str) -> dict:
+def probe_smartrecruiters(c: requests.Session, slug: str) -> dict:
     base = f"https://api.smartrecruiters.com/v1/companies/{slug}/postings"
     r = c.get(base, params={"limit": 1}); r.raise_for_status()
     total = r.json()["totalFound"]
@@ -110,7 +112,7 @@ def probe_smartrecruiters(c: httpx.Client, slug: str) -> dict:
 WORKDAY_LOCK = threading.Lock()  # Workday throttles per source IP across ALL tenants: serialize + pace.
 
 
-def probe_workday(c: httpx.Client, host: str, tenant: str, site: str) -> dict:
+def probe_workday(c: requests.Session, host: str, tenant: str, site: str) -> dict:
     with WORKDAY_LOCK:
         try:
             return _probe_workday(c, host, tenant, site)
@@ -118,37 +120,17 @@ def probe_workday(c: httpx.Client, host: str, tenant: str, site: str) -> dict:
             time.sleep(3)
 
 
-def _probe_workday(c: httpx.Client, host: str, tenant: str, site: str) -> dict:
+def _probe_workday(c: requests.Session, host: str, tenant: str, site: str) -> dict:
     url = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     body = {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""}
     r = c.post(url, json=body, headers={"Accept": "application/json"})
-    if r.status_code == 429:
-        # Workday's edge throttles Python's TLS fingerprint per IP (httpx and urllib both get 429)
-        # while system curl passes. Fall back to curl; M1 must pick a durable fix (e.g. curl_cffi).
-        data = curl_json(url, body)
-        if data is None:
-            r.raise_for_status()
-    else:
-        r.raise_for_status()
-        data = r.json()
+    r.raise_for_status()
+    data = r.json()
     india, facet = workday_india(data.get("facets") or [])
     out = {"endpoint": url, "total": data.get("total"), "india": india}
     if facet:
         out["india_facet"] = facet  # appliedFacets key + id the detector should filter on
     return out
-
-
-def curl_json(url: str, body: dict) -> dict | None:
-    import json as _json
-    import shutil
-    import subprocess
-    if not shutil.which("curl"):
-        return None
-    p = subprocess.run(["curl", "-s", "-w", "\n%{http_code}", "-X", "POST", "-H", "Content-Type: application/json",
-                        "-H", "Accept: application/json", "--data-binary", "@-", url],
-                       input=_json.dumps(body), capture_output=True, text=True, encoding="utf-8", timeout=30)
-    payload, _, code = p.stdout.rpartition("\n")
-    return _json.loads(payload) if code == "200" else None
 
 
 def workday_india(facets: list, parent: str = "") -> tuple[int | str, dict | None]:
@@ -167,7 +149,7 @@ def workday_india(facets: list, parent: str = "") -> tuple[int | str, dict | Non
     return "unknown", None
 
 
-def probe_oracle(c: httpx.Client, host: str, site: str) -> dict:
+def probe_oracle(c: requests.Session, host: str, site: str) -> dict:
     url = f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
     def q(extra: str = "") -> dict:
         r = c.get(url, params={"onlyData": "true", "expand": "requisitionList", "finder": f"findReqs;siteNumber={site},limit=1{extra}"})
@@ -180,10 +162,12 @@ def probe_oracle(c: httpx.Client, host: str, site: str) -> dict:
 
 # ---- custom platforms with stable (undocumented) JSON. Hint value is the base URL / domain.
 
-def probe_jibe(c: httpx.Client, base: str) -> dict:
+def probe_jibe(c: requests.Session, base: str) -> dict:
     """Jibe (iCIMS front end) career sites: <base>/api/jobs."""
     url = f"{base.rstrip('/')}/api/jobs"
-    total = c.get(url, params={"limit": 1}).raise_for_status().json()["totalCount"]
+    r = c.get(url, params={"limit": 1})
+    r.raise_for_status()
+    total = r.json()["totalCount"]
     # The location search is fuzzy (Principal: 56 hits, 28 in the US), so count rows whose country is India,
     # as sources.jibe keeps them.
     from detector import sources
@@ -191,7 +175,7 @@ def probe_jibe(c: httpx.Client, base: str) -> dict:
     return {"endpoint": url, "total": total, "india": india}
 
 
-def probe_eightfold(c: httpx.Client, spec: str) -> dict:
+def probe_eightfold(c: requests.Session, spec: str) -> dict:
     """Eightfold PCSX search. spec = '<host>|<domain>'."""
     host, domain = spec.split("|")
     url = f"https://{host}/api/pcsx/search"
@@ -200,43 +184,55 @@ def probe_eightfold(c: httpx.Client, spec: str) -> dict:
         return {"endpoint": f"{url}?domain={domain}", "total": "unknown", "india": r.json()["data"]["count"]}
     # older tenants (HSBC): "PCSX is not enabled", the v2 API answers instead
     url = f"https://{host}/api/apply/v2/jobs"
-    india = c.get(url, params={"domain": domain, "location": "India", "start": 0}).raise_for_status().json()["count"]
+    r = c.get(url, params={"domain": domain, "location": "India", "start": 0})
+    r.raise_for_status()
+    india = r.json()["count"]
     return {"endpoint": f"{url}?domain={domain}", "total": "unknown", "india": india}
 
 
-def probe_amazon(c: httpx.Client, _: str) -> dict:
+def probe_amazon(c: requests.Session, _: str) -> dict:
     url = "https://www.amazon.jobs/en/search.json"
-    total = c.get(url, params={"result_limit": 1}).raise_for_status().json()["hits"]
+    r = c.get(url, params={"result_limit": 1})
+    r.raise_for_status()
+    total = r.json()["hits"]
     total = f"{total}+" if total >= 10000 else total  # search.json caps hits at 10000
-    india = c.get(url, params={"result_limit": 1, "country": "IND"}).raise_for_status().json()["hits"]
+    r = c.get(url, params={"result_limit": 1, "country": "IND"})
+    r.raise_for_status()
+    india = r.json()["hits"]
     return {"endpoint": url, "total": total, "india": india}
 
 
-def probe_atlassian(c: httpx.Client, _: str) -> dict:
+def probe_atlassian(c: requests.Session, _: str) -> dict:
     url = "https://www.atlassian.com/endpoint/careers/listings"
-    jobs = c.get(url).raise_for_status().json()
+    r = c.get(url)
+    r.raise_for_status()
+    jobs = r.json()
     return {"endpoint": url, "total": len(jobs), "india": sum(bool(INDIA.search(" ".join(j.get("locations") or []))) for j in jobs)}
 
 
-def probe_beesite(c: httpx.Client, tenant: str) -> dict:
+def probe_beesite(c: requests.Session, tenant: str) -> dict:
     """milch & zucker BeeSite (Deutsche Bank). One call returns everything; India counted locally."""
     import json as _json
     url = f"https://api-{tenant}.beesite.de/search/"
     q = {"LanguageCode": "en", "SearchParameters": {"FirstItem": 1, "CountItem": 5000}, "SearchCriteria": []}
-    res = c.get(url, params={"data": _json.dumps(q)}).raise_for_status().json()["SearchResult"]
+    r = c.get(url, params={"data": _json.dumps(q)})
+    r.raise_for_status()
+    res = r.json()["SearchResult"]
     india = sum(any(l.get("CountryCode") == "IN" for l in i["MatchedObjectDescriptor"].get("PositionLocation", []))
                 for i in res["SearchResultItems"])
     return {"endpoint": url, "total": res["SearchResultCountAll"], "india": india}
 
 
-def probe_boa(c: httpx.Client, _: str) -> dict:
+def probe_boa(c: requests.Session, _: str) -> dict:
     """Bank of America: one servlet call returns every posting with city/country/postedDate/years. India filtered locally."""
     url = "https://careers.bankofamerica.com/services/jobssearchservlet"
-    d = c.get(url, params={"start": 0, "rows": 5000, "search": "getAllJobs"}).raise_for_status().json()
+    r = c.get(url, params={"start": 0, "rows": 5000, "search": "getAllJobs"})
+    r.raise_for_status()
+    d = r.json()
     return {"endpoint": url, "total": d["totalMatches"], "india": sum(j.get("country") == "India" for j in d["jobsList"])}
 
 
-def probe_gr8people(c: httpx.Client, base: str) -> dict:
+def probe_gr8people(c: requests.Session, base: str) -> dict:
     """gr8 People career sites: GraphQL at <base>/graphql (see detector/gr8people.py). There is no country
     filter, and the site's location aggregation counts a multi-location posting once per place, so India
     is counted from the postings themselves."""
@@ -244,16 +240,19 @@ def probe_gr8people(c: httpx.Client, base: str) -> dict:
     url = f"{base.rstrip('/')}/graphql"
     india = gr8people.fetch(c, {"name": "probe", "endpoint": url})
     q = "query q { s: searchJobPostings(first: 1) { results { totalCount } } }"
-    d = c.post(url, json={"query": q}).raise_for_status().json()
+    r = c.post(url, json={"query": q})
+    r.raise_for_status()
+    d = r.json()
     return {"endpoint": url, "total": d["data"]["s"]["results"]["totalCount"], "india": len(india)}
 
 
-def probe_radancy(c: httpx.Client, base: str) -> dict:
+def probe_radancy(c: requests.Session, base: str) -> dict:
     """Radancy (TalentBrew) sites: <base>/search-jobs/results with the India country facet (see detector/radancy.py)."""
     from detector import radancy
     base, _, module = base.partition("|")  # hint "<base>|<results module name>" when not Moody's
     url = f"{base.rstrip('/')}/search-jobs/results"
-    r = c.get(url, params=radancy.params(1, module or radancy.MODULE), headers={"X-Requested-With": "XMLHttpRequest"}).raise_for_status()
+    r = c.get(url, params=radancy.params(1, module or radancy.MODULE), headers={"X-Requested-With": "XMLHttpRequest"})
+    r.raise_for_status()
     india = radancy.TOTAL.search(r.json()["results"])
     out = {"endpoint": url, "total": "unknown", "india": int(india.group(1)) if india else "unknown"}
     if module:
@@ -261,15 +260,17 @@ def probe_radancy(c: httpx.Client, base: str) -> dict:
     return out
 
 
-def probe_rippling(c: httpx.Client, slug: str) -> dict:
+def probe_rippling(c: requests.Session, slug: str) -> dict:
     """Rippling's own ATS: one call lists every posting worldwide (see detector/rippling.py)."""
     from detector import rippling
     url = f"https://ats.rippling.com/api/v2/board/{slug}/jobs"
-    total = c.get(url, params={"page": 0, "pageSize": 1}).raise_for_status().json()["totalItems"]
+    r = c.get(url, params={"page": 0, "pageSize": 1})
+    r.raise_for_status()
+    total = r.json()["totalItems"]
     return {"endpoint": url, "total": total, "india": len(rippling.fetch(c, {"name": "probe", "endpoint": url}))}
 
 
-def probe_brassring(c: httpx.Client, spec: str) -> dict:
+def probe_brassring(c: requests.Session, spec: str) -> dict:
     """IBM Kenexa BrassRing. spec = '<base>|<partnerid>|<siteid>' (see detector/brassring.py)."""
     from detector import brassring
     base, partner, site = spec.split("|")
@@ -278,24 +279,25 @@ def probe_brassring(c: httpx.Client, spec: str) -> dict:
     return {"endpoint": url, "total": "unknown", "india": len(jobs)}
 
 
-def probe_sfcsb(c: httpx.Client, base: str) -> dict:
+def probe_sfcsb(c: requests.Session, base: str) -> dict:
     """SuccessFactors Career Site Builder. Hint value: https://<host>/<site> (see detector/sfcsb.py)."""
     from detector import sfcsb
     url = f"{base.rstrip('/')}/search/"
     return {"endpoint": url, "total": "unknown", "india": len(sfcsb.fetch(c, {"name": "probe", "endpoint": url}))}
 
 
-def probe_phenom(c: httpx.Client, root: str) -> dict:
+def probe_phenom(c: requests.Session, root: str) -> dict:
     """Phenom sites. Hint value: the locale root https://<host>/<country>/<lang> (see detector/phenom.py)."""
     from detector import phenom
     root = root.rstrip("/")
-    u = httpx.URL(root)
-    total = c.post(f"{u.scheme}://{u.host}/widgets", json={**phenom.body(0, 1), "selected_fields": {}}).raise_for_status()
+    u = urlsplit(root)
+    total = c.post(f"{u.scheme}://{u.netloc}/widgets", json={**phenom.body(0, 1), "selected_fields": {}})
+    total.raise_for_status()
     return {"endpoint": root, "total": total.json()["refineSearch"]["totalHits"],
             "india": len(phenom.fetch(c, {"name": "probe", "endpoint": root}))}
 
 
-def probe_deshaw(c: httpx.Client, url: str) -> dict:
+def probe_deshaw(c: requests.Session, url: str) -> dict:
     """D. E. Shaw India's own Next.js careers site (see detector/deshaw.py)."""
     from detector import deshaw
     url = url.rstrip("/")
@@ -312,7 +314,7 @@ class RateLimited(Exception):
     pass
 
 
-def confirm(c: httpx.Client, ats: str, groups: tuple) -> dict:
+def confirm(c: requests.Session, ats: str, groups: tuple) -> dict:
     if ats == "greenhouse":
         return probe_greenhouse(c, groups[0])
     if ats == "lever":
@@ -387,7 +389,7 @@ def classify(entry: dict) -> dict:
                 res.update({"ats": ats, "effort": "easy" if ats in EASY else "adapter", "locator": list(groups), **info})
                 res["evidence"] = evidence + [f"confirmed {ats} {groups}"]
                 return res
-            except httpx.HTTPStatusError as e:
+            except HTTPError as e:
                 if e.response.status_code == 429 and rate_limited is None:
                     rate_limited = (ats, groups)
                 errors.append(f"{ats} {groups}: HTTP {e.response.status_code}")

@@ -21,7 +21,8 @@ from __future__ import annotations
 
 import re
 
-import httpx
+from urllib.parse import urlsplit
+from curl_cffi import requests
 
 from detector.sources import Job
 
@@ -46,14 +47,14 @@ def workday_detail(apply_url: str) -> str | None:
     if not m:
         return None
     host, site, path = m.groups()
-    tenant = httpx.URL(host).host.split(".")[0]
+    tenant = urlsplit(host).hostname.split(".")[0]
     return f"{host}/wday/cxs/{tenant}/{site}{path}"
 
 
-def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
     root = board["endpoint"].rstrip("/")
-    u = httpx.URL(root)
-    widgets = f"{u.scheme}://{u.host}/widgets"
+    u = urlsplit(root)
+    widgets = f"{u.scheme}://{u.netloc}/widgets"
     out, seen, frm = [], set(), 0
     while True:
         r = c.post(widgets, json=body(frm))
@@ -89,7 +90,7 @@ def _workday(job: Job) -> bool:
     return bool(job.check_urls) and "/wday/cxs/" in job.check_urls[0]
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """Workday-backed: the Workday detail API (raises once closed). Otherwise the Phenom job page must load."""
     if _workday(job):
         from detector import workday
@@ -100,7 +101,7 @@ def enrich(c: httpx.Client, job: Job) -> None:
         raise PhenomError(f"job page HTTP {r.status_code}")
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     if _workday(job):
         from detector import workday
         return workday.live(c, job)

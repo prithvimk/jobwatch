@@ -1,11 +1,11 @@
-"""Phenom adapter against recorded response shapes (Franklin Templeton, 2026-11-26). Workday calls go
-through a fake curl, as in test_workday.py."""
+"""Phenom adapter against recorded response shapes (Franklin Templeton, 2026-11-26)."""
 import json
 
 import httpx
 import pytest
 
 from detector import phenom, workday
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "Franklin Templeton", "endpoint": "https://careers.franklintempleton.com/us/en"}
 WD = "https://franklintempleton.wd5.myworkdayjobs.com/Primary-External-1"
@@ -20,8 +20,11 @@ def row(i, country="India", apply=None):
             "applyUrl": apply or f"{WD}/job/Hyderabad-Telangana-India/Applied-Scientist_{jid}/apply"}
 
 
-def client(rows, total=None, job_status=200):
+def client(rows, total=None, job_status=200, wd_open=None):
     calls = []
+    detail = {"jobPostingInfo": {"startDate": "2026-11-18", "location": "Hyderabad, Telangana, India",
+                                 "externalUrl": f"{WD}/job/Hyderabad-Telangana-India/Applied-Scientist_869747",
+                                 "canApply": True, "jobDescription": "<p>3+ years of PyTorch</p>"}}
 
     def handler(req: httpx.Request):
         calls.append(req)
@@ -35,8 +38,14 @@ def client(rows, total=None, job_status=200):
             return httpx.Response(job_status, html="<html>job</html>")
         if req.url.host == "apply.example.com":
             return httpx.Response(200, html="<html><form>apply</form></html>")
+        if req.url.host.endswith("myworkdayjobs.com"):
+            if wd_open is not None and not wd_open["open"]:
+                return httpx.Response(404, json={"httpStatus": 404})
+            if "/wday/cxs/" in req.url.path:
+                return httpx.Response(200, json=detail)
+            return httpx.Response(200, html="<html></html>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_pages_and_builds_workday_detail_url():
@@ -63,30 +72,19 @@ def test_workday_detail_url_variants():
 
 
 def test_not_json_is_an_error():
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, html="<html>blocked</html>")))
+    c = FakeSession((lambda r: httpx.Response(200, html="<html>blocked</html>")))
     with pytest.raises(phenom.PhenomError):
         phenom.fetch(c, BOARD)
 
 
 @pytest.fixture
 def fake_workday(monkeypatch):
-    state = {"open": True}
-    detail = {"jobPostingInfo": {"startDate": "2026-11-18", "location": "Hyderabad, Telangana, India",
-                                 "externalUrl": f"{WD}/job/Hyderabad-Telangana-India/Applied-Scientist_869747",
-                                 "canApply": True, "jobDescription": "<p>3+ years of PyTorch</p>"}}
-
-    def f(url, body=None):
-        if not state["open"]:
-            return 404, url, '{"httpStatus":404}'
-        if "/wday/cxs/" in url:
-            return 200, url, json.dumps(detail)
-        return 200, url, "<html></html>"
-    monkeypatch.setattr(workday, "curl", f)
-    return state
+    monkeypatch.setattr(workday, "PACE_S", 0.0)
+    return {"open": True}
 
 
 def test_workday_backed_enrich_and_live(fake_workday):
-    c, _ = client([row(0)])
+    c, _ = client([row(0)], wd_open=fake_workday)
     [j] = phenom.fetch(c, BOARD)
     phenom.enrich(c, j)
     assert j.posted_at == "2026-11-18" and j.jd == "3+ years of PyTorch"
@@ -96,7 +94,7 @@ def test_workday_backed_enrich_and_live(fake_workday):
 
 
 def test_workday_backed_closed_raises(fake_workday):
-    c, _ = client([row(0)])
+    c, _ = client([row(0)], wd_open=fake_workday)
     [j] = phenom.fetch(c, BOARD)
     fake_workday["open"] = False
     with pytest.raises(workday.WorkdayError, match="404"):

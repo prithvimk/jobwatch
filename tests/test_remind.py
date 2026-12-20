@@ -6,6 +6,7 @@ import httpx
 import pytest
 
 from detector import ledger, remind, screen
+from tests.fakenet import FakeSession
 
 IST = remind.IST
 NOW = datetime(2026, 11, 23, 11, 0, tzinfo=IST)  # a Monday, 11:00 IST
@@ -40,7 +41,7 @@ def save(**roles):
 
 
 def client(status=200, body=None):
-    return httpx.Client(transport=httpx.MockTransport(
+    return FakeSession((
         lambda r: httpx.Response(status, json=body if body is not None else {"items": [{"Id": 1}]})))
 
 

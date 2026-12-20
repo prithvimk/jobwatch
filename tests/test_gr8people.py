@@ -6,6 +6,7 @@ import pytest
 
 from detector import gr8people
 from detector.prefilter import Prefilter
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "Teradata", "endpoint": "https://careers.teradata.com/graphql"}
 
@@ -40,7 +41,7 @@ def client(nodes, job_page=None, need_cookie=True):
         if req.url.path.startswith("/jobs/"):
             return job_page or httpx.Response(404, html="<html>Not found</html>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_pages_all_and_keeps_india():
@@ -59,7 +60,7 @@ def test_fetch_pages_all_and_keeps_india():
 
 
 def test_graphql_error_is_raised():
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={
+    c = FakeSession((lambda r: httpx.Response(200, json={
         "errors": [{"extensions": {"code": "UNAUTHENTICATED"}}], "data": {"searchJobs": None}})))
     with pytest.raises(gr8people.Gr8Error, match="UNAUTHENTICATED"):
         gr8people.fetch(c, BOARD)

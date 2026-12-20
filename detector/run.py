@@ -17,7 +17,9 @@ import sys
 import time
 from pathlib import Path
 
-import httpx
+from urllib.parse import urlsplit
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 import yaml
 
 from detector import jd, ledger, notify, outcomes, screen, state
@@ -42,6 +44,11 @@ OFFLINE_SHARE = 0.9
 PROBE_URLS = ("https://ntfy.sh", "https://github.com")
 
 
+def brief(e: Exception) -> str:
+    """The error without curl's boilerplate, so truncated messages keep the part that says what happened."""
+    return re.sub(r"^Failed to perform, |\s*See https://curl\.se/\S+ first for more details\.", "", str(e))
+
+
 def online() -> tuple[bool, str]:
     """Whether this machine reaches the internet: any probe URL answering at all (any HTTP status)."""
     import os
@@ -49,10 +56,10 @@ def online() -> tuple[bool, str]:
     errors = []
     for url in urls:
         try:
-            httpx.head(url, timeout=8)
+            requests.head(url, timeout=8, allow_redirects=False)
             return True, url
-        except httpx.HTTPError as e:
-            errors.append(f"{httpx.URL(url).host}: {type(e).__name__}: {str(e)[:60]}")
+        except RequestException as e:
+            errors.append(f"{urlsplit(url).hostname}: {type(e).__name__}: {brief(e)[:60]}")
     return False, "; ".join(errors)
 
 
@@ -65,7 +72,10 @@ def health_pushes(down: list[tuple[str, str, int, str]], back: list[tuple[str, s
     out: list[tuple[str, str, list[str], list[str]]] = []
     groups: dict[tuple[str, str], list[tuple[str, int, str]]] = {}
     for name, platform, fails, err in down:
-        groups.setdefault((platform, re.sub(r"\s*(\bfrom\s+)?\bhttps?://\S+", "", err)), []).append((name, fails, err))
+        # URLs, curl's host names and its elapsed times differ per board in one outage
+        key = re.sub(r"\s*(\bfrom\s+)?\bhttps?://\S+", "", err)
+        key = re.sub(r"(resolve host:|connect to) \S+|\d+ (ms|milliseconds)\b", r"\1", key)
+        groups.setdefault((platform, key), []).append((name, fails, err))
     for (platform, err), xs in groups.items():
         if len(xs) == 1:
             name, fails, full = xs[0]
@@ -97,22 +107,22 @@ def load_boards(names: list[str] | None) -> list[dict]:
     return [b for b in boards if b["name"] in names] if names else boards
 
 
-def live(c: httpx.Client, url: str) -> tuple[bool, str]:
+def live(c: requests.Session, url: str) -> tuple[bool, str]:
     """The page loads (2xx after redirects) and doesn't land on a closed/404 page."""
-    host = httpx.URL(url).host if url else ""
+    host = urlsplit(url).hostname if url else ""
     if host in SIGNIN_APPLY_HOSTS:
         # The apply link sends every job, open or not, through a long SSO redirect chain that drops
         # non-browser clients. Only the first hop says anything: it answers (2xx/3xx) at the entry page.
         try:
-            r = c.get(url, follow_redirects=False)
-        except httpx.HTTPError as e:
+            r = c.get(url, allow_redirects=False)
+        except RequestException as e:
             return False, f"{type(e).__name__}"
         if r.status_code < 400:
             return True, f"apply link answers ({r.status_code}) and leads to the {host} sign-in"
         return False, f"HTTP {r.status_code}"
     try:
         r = c.get(url)
-    except httpx.HTTPError as e:
+    except RequestException as e:
         return False, f"{type(e).__name__}"
     final = str(r.url).lower()
     if r.status_code in (401, 403) and any(p in final for p in APPLY_ENTRY):
@@ -134,7 +144,7 @@ def blocked(why: str) -> bool:
     return "Cloudflare bot challenge" in why
 
 
-def liveness(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def liveness(c: requests.Session, job: Job) -> tuple[bool, str]:
     if job.check_urls and "smartrecruiters" in job.check_urls[0]:
         enrich_smartrecruiters_urls(c, job)
     for label, url in [("api", u) for u in job.check_urls] + [("JD", job.url), ("apply", job.apply_url)]:
@@ -168,7 +178,7 @@ def retry_why(pf: Prefilter, job: Job, entry: dict) -> str:
     return pf.check(job)[1]
 
 
-def jd_pass(c: httpx.Client, pf: Prefilter, cfg: dict, seen: dict, queue: list[Job], ats_of: dict[str, str],
+def jd_pass(c: requests.Session, pf: Prefilter, cfg: dict, seen: dict, queue: list[Job], ats_of: dict[str, str],
             enriched: set[str]) -> list[tuple[Job, str, str]]:
     """Read the JD of each title miss (status jdcheck) and send it on when its keyword score reaches the
     threshold. At most jd_max_per_pass per pass; the rest stay jdcheck. A JD that cannot be read is retried
@@ -253,7 +263,7 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
             try:
                 jobs = FETCHERS[kind(b)](c, b, skip=skip, location_ok=pf.location_ok, full=full)
             except Exception as e:
-                h.update(ok=False, error=f"{type(e).__name__}: {str(e)[:150]}", fails=h.get("fails", 0) + 1)
+                h.update(ok=False, error=f"{type(e).__name__}: {brief(e)[:150]}", fails=h.get("fails", 0) + 1)
                 h.setdefault("failing_since", ts)
                 failed += 1
                 print(f"{name:<14} UNKNOWN (fetch failed: {h['error']})")

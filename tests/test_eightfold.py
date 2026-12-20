@@ -4,6 +4,7 @@ import pytest
 
 from detector import eightfold
 from detector.prefilter import Prefilter
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "Microsoft", "endpoint": "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com"}
 
@@ -34,7 +35,7 @@ def client(total, first_429=True, detail=None):
         if req.url.path == "/api/pcsx/position_details":
             return httpx.Response(200, json={"data": detail}) if detail else httpx.Response(404, json={"error": "not found"})
         return httpx.Response(200, text="<html></html>")
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_retries_cookie_challenge_and_pages():
@@ -63,7 +64,7 @@ def test_incremental_stops_on_page_with_nothing_new():
 
 
 def test_persistent_429_is_an_error():
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(429, text="Please try again later")))
+    c = FakeSession((lambda r: httpx.Response(429, text="Please try again later")))
     with pytest.raises(eightfold.EightfoldError):
         eightfold.fetch(c, BOARD)
 
@@ -115,7 +116,7 @@ def v2_client(total, detail=None, sf_title="Career Opportunities: Data Scientist
                 return httpx.Response(200, text=sf_listing or f"<html><title>{sf_title}</title></html>")
             return httpx.Response(200, text=f"<html><title>{sf_title}</title></html>")
         return httpx.Response(200, text="<html></html>")
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_v2_fetch_parses_rows_without_a_stated_date():
@@ -175,8 +176,8 @@ def test_v2_successfactors_application_page_saying_gone_is_not_live():
     # a closed requisition's application page can still name it in the title (req 63114)
     page = "<html><title>Career Opportunities: Data Scientist (64903)</title>" + SF_CLOSED_LISTING
     c, _ = v2_client(1, detail={"apply_redirect_url": SF})
-    real = c._transport.handler
-    c._transport.handler = lambda req: (httpx.Response(200, text=page)
+    real = c.handler
+    c.handler = lambda req: (httpx.Response(200, text=page)
                                         if req.url.params.get("career_ns") == "job_application" else real(req))
     [j] = eightfold.fetch(c, V2)
     eightfold.enrich(c, j)
@@ -217,7 +218,7 @@ def mlp_client(job_page=200):
         if req.url.path == "/careers/apply":  # a JS shell: 200 for any pid
             return httpx.Response(200, text="<html></html>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler))
+    return FakeSession((handler))
 
 
 def test_v2_eightfold_apply_uses_detail_api_and_job_page():

@@ -11,7 +11,8 @@ from __future__ import annotations
 import os
 from datetime import datetime, timedelta, timezone
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -41,9 +42,11 @@ def push(title: str, message: str, click: str | None = None, actions: list[dict]
         body["sequence_id"] = sequence_id
     headers = {"Authorization": f"Bearer {os.environ['NTFY_TOKEN']}"} if os.environ.get("NTFY_TOKEN") else {}
     try:
-        r = httpx.post(server, json=body, headers=headers, timeout=15)
+        r = requests.post(server, json=body, headers=headers, timeout=15, allow_redirects=False)
         r.raise_for_status()
+        if r.status_code >= 300:  # a redirect is not a delivery
+            raise RequestException(f"HTTP {r.status_code}")
         return True
-    except httpx.HTTPError as e:
+    except RequestException as e:
         print(f"[push failed] {title}: {e}")
         return False

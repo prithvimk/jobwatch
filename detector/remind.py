@@ -21,7 +21,8 @@ import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector import ledger, notify, screen
 
@@ -50,12 +51,12 @@ def when(s: str | None) -> datetime | None:
         return None
 
 
-def still_open(c: httpx.Client, e: dict) -> tuple[bool | None, str]:
+def still_open(c: requests.Session, e: dict) -> tuple[bool | None, str]:
     """True open, False closed, None unconfirmed (never guessed)."""
     if e.get("check_url"):
         try:
             r = c.get(e["check_url"])
-        except httpx.HTTPError as err:
+        except RequestException as err:
             return None, f"detail API {type(err).__name__}"
         if r.status_code in (404, 410):
             return False, f"detail API HTTP {r.status_code}"
@@ -155,7 +156,7 @@ def skills_text(verdicts: dict, resume: str, now: datetime) -> tuple[int, str]:
     return n, "\n".join(f"{s}: {k}" + ("" if on else " (not on resume)") for s, k, on in rows)
 
 
-def run(now: datetime | None = None, c: httpx.Client | None = None, dry_run: bool = False) -> list[str]:
+def run(now: datetime | None = None, c: requests.Session | None = None, dry_run: bool = False) -> list[str]:
     """Send whatever is due. Returns the titles pushed (for logs and tests)."""
     if not ledger.enabled() or not ledger.LEDGER_FILE.exists():
         return []
@@ -165,7 +166,7 @@ def run(now: datetime | None = None, c: httpx.Client | None = None, dry_run: boo
     sent: list[str] = []
     changed = False
     own = c is None
-    c = c or httpx.Client(timeout=15, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 jobwatch"})
+    c = c or requests.Session(timeout=15, headers={"User-Agent": "Mozilla/5.0 jobwatch"})
     try:
         for k, e, close in closing_due(d, now):
             ok, why = still_open(c, e)

@@ -35,7 +35,8 @@ import time
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector.sources import Job
 
@@ -47,8 +48,8 @@ class EightfoldError(RuntimeError):
     pass
 
 
-def get(c: httpx.Client, url: str, **params) -> httpx.Response:
-    host = httpx.URL(url).host
+def get(c: requests.Session, url: str, **params) -> requests.Response:
+    host = urlsplit(url).hostname
     for attempt in range(2):
         wait = PACE_S - (time.monotonic() - _last.get(host, 0.0))
         if wait > 0:
@@ -78,7 +79,7 @@ def is_v2(board: dict) -> bool:
     return "/api/apply/v2/jobs" in board["endpoint"]
 
 
-def fetch(c: httpx.Client, board: dict, skip: set[str] = frozenset(), full: bool = True, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, skip: set[str] = frozenset(), full: bool = True, **_) -> list[Job]:
     if is_v2(board):
         return fetch_v2(c, board, skip=skip, full=full)
     host, domain = config(board)
@@ -107,7 +108,7 @@ def fetch(c: httpx.Client, board: dict, skip: set[str] = frozenset(), full: bool
             return out
 
 
-def fetch_v2(c: httpx.Client, board: dict, skip: set[str] = frozenset(), full: bool = True) -> list[Job]:
+def fetch_v2(c: requests.Session, board: dict, skip: set[str] = frozenset(), full: bool = True) -> list[Job]:
     host, domain = config(board)
     out, start = [], 0
     while True:
@@ -135,7 +136,7 @@ def fetch_v2(c: httpx.Client, board: dict, skip: set[str] = frozenset(), full: b
             return out  # the first page also holds pinned "hot" rows, so read at least two
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """Full location list from the details API. Raises when the position is closed or unknown."""
     if "/api/apply/v2/jobs/" in job.check_urls[0]:
         return enrich_v2(c, job)
@@ -151,7 +152,7 @@ def enrich(c: httpx.Client, job: Job) -> None:
         job.apply_url = apply
 
 
-def enrich_v2(c: httpx.Client, job: Job) -> None:
+def enrich_v2(c: requests.Session, job: Job) -> None:
     r = get(c, job.check_urls[0])
     if r.status_code != 200 or "json" not in r.headers.get("content-type", ""):
         raise EightfoldError(f"v2 job HTTP {r.status_code}")
@@ -174,12 +175,12 @@ def sf_listing_url(apply_url: str) -> str:
     return urlunsplit(u._replace(query=urlencode(q)))
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     if "successfactors" in job.apply_url and job.req_id:
         try:
             jd = get(c, job.url).status_code
             r = get(c, job.apply_url)
-        except httpx.HTTPError as e:
+        except RequestException as e:
             return False, f"{type(e).__name__}"
         if jd != 200:
             return False, f"JD HTTP {jd}"
@@ -190,7 +191,7 @@ def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
             return False, f"SuccessFactors page does not name requisition {job.req_id}"
         try:
             listing = get(c, sf_listing_url(job.apply_url))
-        except httpx.HTTPError as e:
+        except RequestException as e:
             return False, f"SuccessFactors listing {type(e).__name__}"
         title = re.search(r"<title>([^<]*)", listing.text)
         if SF_GONE in listing.text:
@@ -201,7 +202,7 @@ def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
     for label, url in (("JD", job.url), ("apply", job.apply_url)):
         try:
             code = get(c, url).status_code
-        except httpx.HTTPError as e:
+        except RequestException as e:
             return False, f"{label} {type(e).__name__}"
         if code != 200:
             return False, f"{label} HTTP {code}"

@@ -1,9 +1,8 @@
 """Workday CXS adapter: one generic fetcher, per-company config from boards.yaml (endpoint, india_facet).
 
 Facts this relies on (checked live 2026-11-21):
-- Workday's edge answers Python TLS clients with 429 from some IPs while curl gets 200, so every
-  Workday call goes through the system `curl`, serialized and paced (throttling is per source IP
-  across all tenants).
+- Every Workday call is serialized and paced (throttling is per source IP across all tenants).
+  Uses the shared plain `curl_cffi` Session (no impersonation).
 - (2026-12-20) That 429 is not a rate limit: *.myworkdayjobs.com sits behind Cloudflare, and the 429
   is a Cloudflare managed-challenge page (`cf-mitigated: challenge`, "Enable JavaScript and cookies
   to continue", no Retry-After). From one home IP, Windows curl (Schannel TLS) got 200 while Python
@@ -24,18 +23,18 @@ Facts this relies on (checked live 2026-11-21):
 
 from __future__ import annotations
 
-import json
 import re
-import shutil
-import subprocess
 import time
 from urllib.parse import urlsplit
+
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector.sources import Job
 
 PAGE = 20
 PACE_S = 1.0               # seconds between Workday requests (all tenants share one IP budget)
-NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+HEADERS = {"Accept": "application/json", "Accept-Language": "en-US"}
 _last_call = 0.0
 
 
@@ -43,25 +42,18 @@ class WorkdayError(RuntimeError):
     pass
 
 
-def curl(url: str, body: dict | None = None) -> tuple[int, str, str]:
-    """(status, final_url, text). POST JSON when body is given."""
+def _request(c: requests.Session, url: str, body: dict | None = None) -> requests.Response:
+    """Paced GET or JSON POST via the shared curl_cffi Session."""
     global _last_call
-    if not shutil.which("curl"):
-        raise WorkdayError("curl not found (Workday calls need it)")
     wait = PACE_S - (time.monotonic() - _last_call)
     if wait > 0:
         time.sleep(wait)
-    args = ["curl", "-s", "-L", "--max-time", "30", "-w", "\n%{http_code} %{url_effective}",
-            "-H", "Accept: application/json", "-H", "Accept-Language: en-US"]
-    if body is not None:
-        args += ["-X", "POST", "-H", "Content-Type: application/json", "--data-binary", "@-"]
-    p = subprocess.run(args + [url], input=json.dumps(body) if body is not None else None,
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=40,
-                       creationflags=NO_WINDOW)
-    _last_call = time.monotonic()
-    text, _, tail = p.stdout.rpartition("\n")
-    code, _, final = tail.partition(" ")
-    return (int(code) if code.isdigit() else 0), final, text
+    try:
+        if body is not None:
+            return c.post(url, json=body, headers=HEADERS, timeout=30, allow_redirects=True, impersonate="chrome")
+        return c.get(url, headers=HEADERS, timeout=30, allow_redirects=True, impersonate="chrome")
+    finally:
+        _last_call = time.monotonic()
 
 
 def challenged(code: int, text: str) -> bool:
@@ -74,11 +66,11 @@ def _status(code: int, text: str) -> str:
     return f"HTTP {code} Cloudflare bot challenge" if challenged(code, text) else f"HTTP {code}"
 
 
-def _json(url: str, body: dict | None = None) -> dict:
-    code, _, text = curl(url, body)
-    if code != 200:
-        raise WorkdayError(f"{_status(code, text)} from {url.split('/wday/')[0]}")
-    return json.loads(text)
+def _json(c: requests.Session, url: str, body: dict | None = None) -> dict:
+    r = _request(c, url, body)
+    if r.status_code != 200:
+        raise WorkdayError(f"{_status(r.status_code, r.text)} from {url.split('/wday/')[0]}")
+    return r.json()
 
 
 def urls(endpoint: str) -> tuple[str, str]:
@@ -114,20 +106,20 @@ def job_id(path: str) -> str:
     return tail.rsplit("_", 1)[-1] if "_" in tail else path
 
 
-def fetch(board: dict, skip: set[str], location_ok, full: bool) -> list[Job]:
+def fetch(c: requests.Session, board: dict, skip: set[str], location_ok, full: bool) -> list[Job]:
     """skip = IDs needing no further look (seen and not pending). full = enumerate every page."""
     name = board["name"]
     cxs, public = urls(board["endpoint"])
     if board.get("india_facet"):
         facets = {board["india_facet"]["param"]: [board["india_facet"]["id"]]}
     else:
-        first = _json(f"{cxs}/jobs", {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+        first = _json(c, f"{cxs}/jobs", {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
         facets = city_facets(first.get("facets") or [], location_ok)
         if not facets:
             raise WorkdayError("no India location facet found")
     out, offset, total = [], 0, None
     while True:
-        d = _json(f"{cxs}/jobs", {"appliedFacets": facets, "limit": PAGE, "offset": offset, "searchText": ""})
+        d = _json(c, f"{cxs}/jobs", {"appliedFacets": facets, "limit": PAGE, "offset": offset, "searchText": ""})
         if total is None:
             total = d.get("total") or 0
         page = d.get("jobPostings") or []
@@ -155,9 +147,9 @@ def fetch(board: dict, skip: set[str], location_ok, full: bool) -> list[Job]:
             return out
 
 
-def enrich(_c, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """Detail API: stated posting date, every location, canonical URLs. Raises if the posting is gone."""
-    info = _json(job.check_urls[0])["jobPostingInfo"]
+    info = _json(c, job.check_urls[0])["jobPostingInfo"]
     job.posted_at = info.get("startDate") or job.posted_at
     locs = [info.get("location")] + list(info.get("additionalLocations") or [])
     job.locations = [l for l in locs if l] or job.locations
@@ -168,11 +160,14 @@ def enrich(_c, job: Job) -> None:
     job.jd = html_to_text(info.get("jobDescription")) or job.jd
 
 
-def live(_c, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     if not getattr(job, "open", True):
         return False, "detail API says canApply=false"
     for label, url in (("JD", job.url), ("apply", job.apply_url)):
-        code, final, text = curl(url)
-        if code != 200:
-            return False, f"{label} {_status(code, text)}"
+        try:
+            r = _request(c, url)
+        except RequestException as e:
+            return False, f"{label} {type(e).__name__}"
+        if r.status_code != 200:
+            return False, f"{label} {_status(r.status_code, r.text)}"
     return True, "detail API open; JD and apply pages load"

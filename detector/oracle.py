@@ -12,7 +12,8 @@ Facts this relies on (checked live on JPMC, 2026-11-21):
 
 from __future__ import annotations
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector.sources import Job
 
@@ -24,13 +25,13 @@ class OracleError(RuntimeError):
     pass
 
 
-def _get(c: httpx.Client, url: str, finder: str, expand: str) -> dict:
+def _get(c: requests.Session, url: str, finder: str, expand: str) -> dict:
     r = c.get(url, params={"onlyData": "true", "expand": expand, "finder": finder})
     r.raise_for_status()
     return r.json()
 
 
-def country_id(c: httpx.Client, host: str, site: str, country: str = "India") -> int:
+def country_id(c: requests.Session, host: str, site: str, country: str = "India") -> int:
     d = _get(c, f"{API.format(host=host)}/recruitingCEJobRequisitions",
              f"findReqs;siteNumber={site},facetsList=LOCATIONS,limit=1", "requisitionList")
     for f in d["items"][0].get("locationsFacet") or []:
@@ -39,7 +40,7 @@ def country_id(c: httpx.Client, host: str, site: str, country: str = "India") ->
     raise OracleError(f"no {country} location facet")
 
 
-def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
     host, site = board["locator"][0], board["locator"][1]
     loc_id = country_id(c, host, site)
     base = f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job"
@@ -65,7 +66,7 @@ def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
             return out
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """Exact posting time and closing date. Raises if the posting is closed or unknown."""
     r = c.get(job.check_urls[0])
     r.raise_for_status()
@@ -80,11 +81,11 @@ def enrich(c: httpx.Client, job: Job) -> None:
                       ("Qualifications", d.get("ExternalQualificationsStr"))) or job.jd
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     for label, url in (("JD", job.url), ("apply", job.apply_url)):
         try:
             code = c.get(url).status_code
-        except httpx.HTTPError as e:
+        except RequestException as e:
             return False, f"{label} {type(e).__name__}"
         if code != 200:
             return False, f"{label} HTTP {code}"

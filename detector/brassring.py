@@ -23,7 +23,7 @@ import json
 import re
 from urllib.parse import parse_qs, urlsplit
 
-import httpx
+from curl_cffi import requests
 
 from detector.sources import Job
 
@@ -49,7 +49,7 @@ def _q(row: dict, name: str) -> str:
     return next(((x.get("Value") or "").strip() for x in row.get("Questions") or [] if x.get("QuestionName") == name), "")
 
 
-def _session(c: httpx.Client, base: str, partner: str, site: str) -> str:
+def _session(c: requests.Session, base: str, partner: str, site: str) -> str:
     r = c.get(f"{base}/TGnewUI/Search/Home/Home", params={"partnerid": partner, "siteid": site})
     r.raise_for_status()
     m = TOKEN.search(r.text)
@@ -78,7 +78,7 @@ def city_filter(facets: list, location_ok) -> list[dict]:
     return out
 
 
-def fetch(c: httpx.Client, board: dict, location_ok=None, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, location_ok=None, **_) -> list[Job]:
     from detector.prefilter import Prefilter
     location_ok = location_ok or Prefilter.load().location_ok
     base, partner, site = config(board)
@@ -111,7 +111,7 @@ def fetch(c: httpx.Client, board: dict, location_ok=None, **_) -> list[Job]:
     return out
 
 
-def details(c: httpx.Client, job: Job) -> dict:
+def details(c: requests.Session, job: Job) -> dict:
     r = c.get(job.url)
     r.raise_for_status()
     m = PRELOAD.search(r.text)
@@ -121,7 +121,7 @@ def details(c: httpx.Client, job: Job) -> dict:
     return jd
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """Employer reference, place and JD from the job page. Raises when the posting is gone."""
     d = details(c, job)
     job.open = str(d.get("isActive", "True")).lower() == "true"
@@ -137,7 +137,7 @@ def enrich(c: httpx.Client, job: Job) -> None:
     job.jd = "\n\n".join(parts) or job.jd
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     if not job.open:
         return False, "job page says the posting is not active"
     return True, "job page holds the open posting (apply starts there)"

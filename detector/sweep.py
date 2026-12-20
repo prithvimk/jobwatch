@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-import httpx
+from curl_cffi import requests
 import yaml
 
 from detector import jd, ledger, notify, screen, state
@@ -130,7 +130,7 @@ def years_quote(text: str) -> str:
     return " ".join(q.split()).strip(" ,;:-")
 
 
-def sweep_board(c: httpx.Client, b: dict, pf: Prefilter) -> tuple[Report, list[Candidate]]:
+def sweep_board(c: requests.Session, b: dict, pf: Prefilter) -> tuple[Report, list[Candidate]]:
     from detector.run import kind
     r = Report(b["name"], kind(b))
     if r.ats not in FETCHERS:

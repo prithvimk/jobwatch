@@ -6,6 +6,7 @@ import pytest
 
 from detector import radancy
 from detector.prefilter import Prefilter
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "Moody's", "endpoint": "https://careers.moodys.com/en/search-jobs/results"}
 SF = "https://career8.successfactors.com/sfcareer/jobreqcareer?jobId=15285&amp;company=MoodysProd"
@@ -62,7 +63,7 @@ def client(n, per_page=100, job=True, sf_open=True):
             t = "Career Opportunities: Sr Data Scientist (15285)" if sf_open else "Career Opportunities"
             return httpx.Response(200, html=f"<html><head><title>{t} </title></head></html>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_parses_rows_and_pages():
@@ -81,7 +82,7 @@ def test_multi_location_row():
 
 
 def test_not_json_is_an_error():
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, html="<html>blocked</html>")))
+    c = FakeSession((lambda r: httpx.Response(200, html="<html>blocked</html>")))
     with pytest.raises(radancy.RadancyError):
         radancy.fetch(c, BOARD)
 
@@ -151,7 +152,7 @@ def schwab_client(n, icims_status=200):
         if req.url.host == "career-ind-schwab.icims.com":
             return httpx.Response(icims_status, html="<html><body>iCIMS</body></html>")
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler))
+    return FakeSession((handler))
 
 
 def test_schwab_rows_with_h2_title_and_requisition():

@@ -7,6 +7,9 @@ from detector import run as runmod
 from detector import sources, state
 from detector.prefilter import Prefilter
 from detector.sources import Job
+from tests.fakenet import FakeSession
+from curl_cffi.requests.exceptions import ConnectionError
+from curl_cffi import requests
 
 PF = Prefilter.load()
 
@@ -65,13 +68,13 @@ def test_board_extra_include():
 
 # ---------------------------------------------------------------- source parsers (fixtures)
 
-def mock_client(routes: dict) -> httpx.Client:
+def mock_client(routes: dict) -> FakeSession:
     def handler(req: httpx.Request):
         for frag, body in routes.items():
             if frag in str(req.url):
                 return httpx.Response(200, json=body)
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler))
+    return FakeSession((handler))
 
 
 def test_greenhouse_parse():
@@ -103,7 +106,7 @@ def test_ashby_parse_skips_unlisted_and_adds_country():
 def test_smartrecruiters_paginates():
     pages = iter([{"totalFound": 2, "content": [{"id": 1, "name": "AI Eng", "location": {"fullLocation": "Mumbai, MH, India"}, "releasedDate": "d"}]},
                   {"totalFound": 2, "content": [{"id": 2, "name": "ML Eng", "location": {"city": "Pune", "country": "in"}}]}])
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=next(pages))))
+    c = FakeSession((lambda r: httpx.Response(200, json=next(pages))))
     jobs = sources.smartrecruiters(c, "Acme", "Acme")
     assert [j.id for j in jobs] == ["1", "2"] and jobs[1].locations == ["Pune, in"]
 
@@ -185,10 +188,10 @@ def test_dry_run_writes_nothing(env):
 
 def test_fetch_failure_is_visible(env, monkeypatch):
     tmp, *_ = env
-    monkeypatch.setitem(runmod.FETCHERS, "fake", lambda *a, **k: (_ for _ in ()).throw(httpx.ConnectError("down")))
+    monkeypatch.setitem(runmod.FETCHERS, "fake", lambda *a, **k: (_ for _ in ()).throw(ConnectionError("down")))
     runmod.run(None, dry_run=False)
     h = json.loads((tmp / "health.json").read_text())["Acme"]
-    assert h["ok"] is False and h["fails"] == 1 and "ConnectError" in h["error"]
+    assert h["ok"] is False and h["fails"] == 1 and "ConnectionError" in h["error"]
 
 
 def test_workday_rechecks_location_after_detail(env, monkeypatch):
@@ -220,7 +223,7 @@ def amazon_client(total):
         assert req.url.params["country"] == "IND" and req.url.params["sort"] == "recent"
         off = int(req.url.params["offset"])
         return httpx.Response(200, json={"hits": total, "jobs": [amazon_job(i) for i in range(off, min(off + 100, total))]})
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_amazon_parse(monkeypatch):
@@ -251,7 +254,7 @@ def test_signin_apply_link_checks_first_hop_only():
     def handler(req):
         assert req.url.host == "account.amazon.jobs"  # never follows into the SSO chain
         return httpx.Response(302, headers={"location": "https://idp.federate.amazon.com/sso"})
-    c = httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True)
+    c = FakeSession((handler))
     ok, why = runmod.live(c, "https://account.amazon.jobs/jobs/1/apply")
     assert ok and "sign-in" in why
 
@@ -266,7 +269,7 @@ def test_jibe_parse_and_pages():
                           "apply_url": f"https://careers-here.icims.com/jobs/{100 * page + i}/login"}}
                 for i in range(100 if page == 1 else 20)]
         return httpx.Response(200, json={"totalCount": 120, "jobs": rows})
-    c = httpx.Client(transport=httpx.MockTransport(handler))
+    c = FakeSession((handler))
     jobs = sources.jibe(c, "HERE", "https://careers.here.com/api/jobs")
     assert len(jobs) == 120
     j = jobs[0]
@@ -280,7 +283,7 @@ def test_atlassian_keeps_india_only():
              "portalJobPost": {"portalUrl": "https://careers-apac-atlassian.icims.com/jobs/1/ml/job"},
              "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/1/ml/job?mode=apply"},
             {"id": "2", "title": "ML Engineer", "locations": ["Sydney - Australia"], "portalJobPost": {}, "applyUrl": "x"}]
-    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=rows)))
+    c = FakeSession((lambda r: httpx.Response(200, json=rows)))
     [j] = sources.atlassian(c, "Atlassian")
     assert j.id == "1" and j.locations == ["Bengaluru - India - Bengaluru, 560071 India"] and j.posted_at is None
     assert j.apply_url.endswith("?mode=apply") and PF.check(j)[0]
@@ -404,7 +407,7 @@ def test_health_pushes_group_recovery_by_platform():
 
 
 def _down(*a, **k):
-    raise httpx.ConnectError("[Errno 11001] getaddrinfo failed")
+    raise ConnectionError("[Errno 11001] getaddrinfo failed")
 
 
 def test_offline_pass_changes_nothing(env, monkeypatch):
@@ -451,7 +454,7 @@ def test_no_internet_skips_the_pass_before_any_board(env, monkeypatch):
     before = (tmp / "seen.json").read_text()
     called = []
     monkeypatch.setitem(runmod.FETCHERS, "fake", lambda *a, **k: called.append(1) or [])
-    monkeypatch.setattr(runmod, "online", lambda: (False, "ntfy.sh: ConnectError: getaddrinfo failed"))
+    monkeypatch.setattr(runmod, "online", lambda: (False, "ntfy.sh: ConnectionError: getaddrinfo failed"))
     assert runmod.run(None, dry_run=False) == 1
     assert called == [] and pushed == [] and (tmp / "seen.json").read_text() == before
 
@@ -466,10 +469,41 @@ def test_online_probe(monkeypatch):
     def head(url, **k):
         asked.append(url)
         if "ntfy" in url:
-            raise httpx.ConnectError("[Errno 11001] getaddrinfo failed")
+            raise ConnectionError("[Errno 11001] getaddrinfo failed")
         return httpx.Response(403)  # any answer means the network is up
-    monkeypatch.setattr(httpx, "head", head)
+    monkeypatch.setattr(requests, "head", head)
     assert online() == (True, "https://github.com") and asked == ["https://ntfy.sh", "https://github.com"]
-    monkeypatch.setattr(httpx, "head", lambda url, **k: (_ for _ in ()).throw(httpx.ConnectError("getaddrinfo failed")))
+    monkeypatch.setattr(requests, "head", lambda url, **k: (_ for _ in ()).throw(ConnectionError("getaddrinfo failed")))
     ok, why = online()
-    assert not ok and "ntfy.sh: ConnectError" in why and "github.com: ConnectError" in why
+    assert not ok and "ntfy.sh: ConnectionError" in why and "github.com: ConnectionError" in why
+
+
+def test_curl_dns_outage_is_one_push_across_hosts():
+    err = ("Failed to perform, curl: (6) Could not resolve host: {} (Domain name not found). "
+           "See https://curl.se/libcurl/c/libcurl-errors.html first for more details.")
+    down = [(n, "workday", 3, "DNSError: " + runmod.brief(Exception(err.format(f"{n}.example"))))
+            for n in ("a", "b")]
+    assert len(runmod.health_pushes(down, [])) == 1
+
+
+def test_a_redirected_push_is_not_delivered(monkeypatch):
+    from curl_cffi import requests
+
+    from detector import notify
+    r = requests.Response()
+    r.status_code, r.ok = 301, True
+    monkeypatch.setenv("NTFY_TOPIC", "t")
+    monkeypatch.setattr(requests, "post", lambda *a, **k: r)
+    assert not notify.push("title", "body")
+
+
+def test_dropped_connection_never_marks_a_role_closed(monkeypatch):
+    from curl_cffi.requests.exceptions import ConnectionError
+
+    from detector import outcomes, sources
+
+    def dropped(c, job):
+        raise ConnectionError("Connection closed abruptly")
+    monkeypatch.setattr(sources, "detail_hooks", lambda kind: (dropped, dropped))
+    entry = {"board": "Acme", "id": "1", "title": "ML Engineer", "url": "u", "apply_url": "a"}
+    assert outcomes.role_open(None, entry, "workday")[0] is None

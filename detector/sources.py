@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-import httpx
+from curl_cffi import requests
 
 UA = "jobwatch/0.1 (personal job alerts)"
-TIMEOUT = httpx.Timeout(20.0, connect=10.0)
+TIMEOUT = (10.0, 20.0)  # (connect, read)
 
 
 @dataclass
@@ -31,8 +31,8 @@ def _sections(*parts):
     return sections(*parts) or None
 
 
-def client() -> httpx.Client:
-    return httpx.Client(headers={"User-Agent": UA}, timeout=TIMEOUT, follow_redirects=True)
+def client() -> requests.Session:
+    return requests.Session(headers={"User-Agent": UA}, timeout=TIMEOUT)
 
 
 def _gh_meta_locations(j: dict) -> list[str]:
@@ -46,7 +46,7 @@ def _gh_meta_locations(j: dict) -> list[str]:
     return out
 
 
-def greenhouse(c: httpx.Client, board: str, slug: str) -> list[Job]:
+def greenhouse(c: requests.Session, board: str, slug: str) -> list[Job]:
     r = c.get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs")
     r.raise_for_status()
     out = []
@@ -63,7 +63,7 @@ def greenhouse(c: httpx.Client, board: str, slug: str) -> list[Job]:
     return out
 
 
-def lever(c: httpx.Client, board: str, slug: str) -> list[Job]:
+def lever(c: requests.Session, board: str, slug: str) -> list[Job]:
     r = c.get(f"https://api.lever.co/v0/postings/{slug}", params={"mode": "json"})
     r.raise_for_status()
     out = []
@@ -78,7 +78,7 @@ def lever(c: httpx.Client, board: str, slug: str) -> list[Job]:
     return out
 
 
-def ashby(c: httpx.Client, board: str, slug: str) -> list[Job]:
+def ashby(c: requests.Session, board: str, slug: str) -> list[Job]:
     r = c.get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}")
     r.raise_for_status()
     out = []
@@ -97,7 +97,7 @@ def ashby(c: httpx.Client, board: str, slug: str) -> list[Job]:
     return out
 
 
-def smartrecruiters(c: httpx.Client, board: str, slug: str) -> list[Job]:
+def smartrecruiters(c: requests.Session, board: str, slug: str) -> list[Job]:
     base = f"https://api.smartrecruiters.com/v1/companies/{slug}/postings"
     out, offset = [], 0
     while True:  # paginate; country filter applied server-side
@@ -118,7 +118,7 @@ def smartrecruiters(c: httpx.Client, board: str, slug: str) -> list[Job]:
             return out
 
 
-def amazon(c: httpx.Client, board: str, skip: set[str] = frozenset(), full: bool = True) -> list[Job]:
+def amazon(c: requests.Session, board: str, skip: set[str] = frozenset(), full: bool = True) -> list[Job]:
     """amazon.jobs search.json, India only. Max 100 per page; `sort=recent` is newest first by posted date
     (only roughly within a day), so a normal pass stops at the first page with nothing unseen or pending."""
     import json as _json
@@ -164,7 +164,7 @@ def amazon(c: httpx.Client, board: str, skip: set[str] = frozenset(), full: bool
         time.sleep(0.5)
 
 
-def jibe(c: httpx.Client, board: str, endpoint: str) -> list[Job]:
+def jibe(c: requests.Session, board: str, endpoint: str) -> list[Job]:
     """Jibe career sites (iCIMS front end): <site>/api/jobs. India boards are small (tens of postings),
     so every pass reads them in full. `sortBy` is rejected (503), so no newest-first paging."""
     base = endpoint.rsplit("/api/", 1)[0]
@@ -194,7 +194,7 @@ def jibe(c: httpx.Client, board: str, endpoint: str) -> list[Job]:
         page += 1
 
 
-def atlassian(c: httpx.Client, board: str) -> list[Job]:
+def atlassian(c: requests.Session, board: str) -> list[Job]:
     """atlassian.com/endpoint/careers/listings: every posting worldwide in one call (~230); India kept here.
     No posting date is stated (only the iCIMS `updatedDate`), so alerts say "first seen"."""
     import re
@@ -216,52 +216,52 @@ def atlassian(c: httpx.Client, board: str) -> list[Job]:
     return out
 
 
-def _workday(c: httpx.Client, b: dict, **ctx) -> list[Job]:
-    from detector import workday  # Workday goes through curl, not httpx (see detector/workday.py)
-    return workday.fetch(b, **ctx)
+def _workday(c: requests.Session, b: dict, **ctx) -> list[Job]:
+    from detector import workday
+    return workday.fetch(c, b, **ctx)
 
 
-def _eightfold(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _eightfold(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import eightfold
     return eightfold.fetch(c, b, **ctx)
 
 
-def _oracle(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _oracle(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import oracle
     return oracle.fetch(c, b, **ctx)
 
 
-def _gr8people(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _gr8people(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import gr8people
     return gr8people.fetch(c, b, **ctx)
 
 
-def _radancy(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _radancy(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import radancy
     return radancy.fetch(c, b, **ctx)
 
 
-def _rippling(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _rippling(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import rippling
     return rippling.fetch(c, b, **ctx)
 
 
-def _brassring(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _brassring(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import brassring
     return brassring.fetch(c, b, **ctx)
 
 
-def _phenom(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _phenom(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import phenom
     return phenom.fetch(c, b, **ctx)
 
 
-def _deshaw(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _deshaw(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import deshaw
     return deshaw.fetch(c, b, **ctx)
 
 
-def _sfcsb(c: httpx.Client, b: dict, **ctx) -> list[Job]:
+def _sfcsb(c: requests.Session, b: dict, **ctx) -> list[Job]:
     from detector import sfcsb
     return sfcsb.fetch(c, b, **ctx)
 
@@ -326,12 +326,12 @@ def detail_hooks(ats: str):
     return None
 
 
-def enrich_smartrecruiters_urls(c: httpx.Client, job: Job) -> None:
+def enrich_smartrecruiters_urls(c: requests.Session, job: Job) -> None:
     """SmartRecruiters exposes the canonical posting and apply URLs only on the detail endpoint."""
     if not job.check_urls:
         return
     r = c.get(job.check_urls[0])
-    if r.is_success:
+    if 200 <= r.status_code < 300:
         d = r.json()
         job.url = d.get("postingUrl") or job.url
         job.apply_url = d.get("applyUrl") or job.apply_url

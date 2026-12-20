@@ -7,6 +7,7 @@ import pytest
 
 from detector import brassring
 from detector.prefilter import Prefilter
+from tests.fakenet import FakeSession
 
 BOARD = {"name": "UBS", "endpoint": "https://jobs.ubs.com/TgNewUI/Search/Ajax/MatchedJobs?partnerid=25008&siteid=5012"}
 PF = Prefilter.load()
@@ -63,7 +64,7 @@ def client(open_ids=("352000",)):
             rid = req.url.params["jobid"]
             return httpx.Response(200, html=page_html(DETAIL if rid in open_ids else {"Jobdetails": None}))
         return httpx.Response(404)
-    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+    return FakeSession((handler)), calls
 
 
 def test_fetch_filters_to_allowed_indian_cities_and_pages():

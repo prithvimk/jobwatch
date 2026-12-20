@@ -27,7 +27,9 @@ import html
 import json
 import re
 
-import httpx
+from urllib.parse import urlsplit
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector.sources import Job
 
@@ -80,9 +82,9 @@ def parse_results(fragment: str, base: str, board: str) -> list[Job]:
     return out
 
 
-def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
-    u = httpx.URL(board["endpoint"])
-    base = f"{u.scheme}://{u.host}"
+def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
+    u = urlsplit(board["endpoint"])
+    base = f"{u.scheme}://{u.netloc}"
     out, seen, page = [], set(), 1
     while True:
         r = c.get(board["endpoint"], params=params(page, board.get("results_module") or MODULE), headers={"X-Requested-With": "XMLHttpRequest"})
@@ -118,7 +120,7 @@ def place(p: dict) -> str:
     return ", ".join(x for x in (a.get("addressLocality"), a.get("addressRegion"), a.get("addressCountry")) if x)
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """Stated date, requisition id, every location, JD and apply link from the job page.
     Raises when the page is gone (404) or carries no posting."""
     r = c.get(job.url)
@@ -142,11 +144,11 @@ def enrich(c: httpx.Client, job: Job) -> None:
         job.apply_url = html.unescape(a.group(1))
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     """The job page answered in enrich(); this checks the backend apply page."""
     try:
         r = c.get(job.apply_url)
-    except httpx.HTTPError as e:
+    except RequestException as e:
         return False, f"apply {type(e).__name__}"
     if r.status_code >= 400:
         return False, f"apply HTTP {r.status_code}"

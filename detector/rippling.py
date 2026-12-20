@@ -17,7 +17,8 @@ from __future__ import annotations
 import json
 import re
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import RequestException
 
 from detector.sources import Job
 
@@ -28,7 +29,7 @@ class RipplingError(RuntimeError):
     pass
 
 
-def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
+def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
     r = c.get(board["endpoint"], params={"page": 0, "pageSize": 1000})
     r.raise_for_status()
     d = r.json()
@@ -49,11 +50,11 @@ def fetch(c: httpx.Client, board: dict, **_) -> list[Job]:
     return out
 
 
-def _own_page(job: Job, r: httpx.Response) -> bool:
+def _own_page(job: Job, r: requests.Response) -> bool:
     return r.status_code == 200 and job.id in str(r.url)
 
 
-def enrich(c: httpx.Client, job: Job) -> None:
+def enrich(c: requests.Session, job: Job) -> None:
     """JD and locations from the job page. Raises when it redirects away (closed or unknown)."""
     r = c.get(job.url)
     if not _own_page(job, r):
@@ -69,10 +70,10 @@ def enrich(c: httpx.Client, job: Job) -> None:
     job.jd = text or job.jd
 
 
-def live(c: httpx.Client, job: Job) -> tuple[bool, str]:
+def live(c: requests.Session, job: Job) -> tuple[bool, str]:
     try:
         r = c.get(job.apply_url)
-    except httpx.HTTPError as e:
+    except RequestException as e:
         return False, f"{type(e).__name__}"
     if not _own_page(job, r):
         return False, f"apply redirected to {r.url} (HTTP {r.status_code})"

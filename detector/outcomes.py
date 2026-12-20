@@ -35,7 +35,8 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
-import httpx
+from curl_cffi import requests
+from curl_cffi.requests.exceptions import HTTPError, RequestException
 
 from detector import ledger, state
 from detector.sources import Job
@@ -138,7 +139,7 @@ def board_kinds() -> dict[str, str]:
         return {}
 
 
-def fetch_jd(c: httpx.Client, e: dict, kind: str) -> tuple[str, str]:
+def fetch_jd(c: requests.Session, e: dict, kind: str) -> tuple[str, str]:
     from detector import jd, sources
     job = job_from_entry(e)
     hooks = sources.detail_hooks(kind)
@@ -150,7 +151,7 @@ def fetch_jd(c: httpx.Client, e: dict, kind: str) -> tuple[str, str]:
     return jd.get(c, job)
 
 
-def capture_jds(c: httpx.Client, d: dict, kinds: dict[str, str], limit: int = JD_PER_PASS) -> int:
+def capture_jds(c: requests.Session, d: dict, kinds: dict[str, str], limit: int = JD_PER_PASS) -> int:
     """Save missing JD copies for APPLIED, then SHOWN roles not known to be closed. Returns how many saved."""
     todo = [(k, e) for k, e in d["roles"].items()
             if e.get("status") in (ledger.APPLIED, ledger.SHOWN) and not e.get("jd_file")
@@ -172,7 +173,7 @@ def capture_jds(c: httpx.Client, d: dict, kinds: dict[str, str], limit: int = JD
 
 # ---------------------------------------------------------------- closures
 
-def role_open(c: httpx.Client, e: dict, kind: str) -> tuple[bool | None, str]:
+def role_open(c: requests.Session, e: dict, kind: str) -> tuple[bool | None, str]:
     """True open, False closed, None unconfirmed. Uses the board's detail hook where it has one."""
     from detector import sources
     hooks = sources.detail_hooks(kind)
@@ -184,6 +185,9 @@ def role_open(c: httpx.Client, e: dict, kind: str) -> tuple[bool | None, str]:
         hooks[0](c, job)
     except Exception as err:
         why = str(err)[:120]
+        # curl's transport messages can say "closed" ("Connection closed abruptly"): that is not the posting
+        if isinstance(err, RequestException) and not isinstance(err, HTTPError):
+            return None, f"detail: {why}"
         return (False if CLOSED_RE.search(why) else None), f"detail: {why}"
     ok, why = hooks[1](c, job)
     if ok:
@@ -191,7 +195,7 @@ def role_open(c: httpx.Client, e: dict, kind: str) -> tuple[bool | None, str]:
     return (False if CLOSED_RE.search(why) else None), why
 
 
-def check_closed(c: httpx.Client, d: dict, kinds: dict[str, str], now: datetime | None = None, force: bool = False) -> int:
+def check_closed(c: requests.Session, d: dict, kinds: dict[str, str], now: datetime | None = None, force: bool = False) -> int:
     """About once a day per APPLIED role until it closes. Returns how many were found closed."""
     now = now or datetime.now(timezone.utc)
     stamp = now.isoformat(timespec="seconds")
@@ -217,7 +221,7 @@ def check_closed(c: httpx.Client, d: dict, kinds: dict[str, str], now: datetime 
     return closed
 
 
-def run(c: httpx.Client | None = None, now: datetime | None = None) -> None:
+def run(c: requests.Session | None = None, now: datetime | None = None) -> None:
     """Called by sync.py after each pass: catch up JD copies, then the daily closure checks."""
     if not ledger.enabled() or not ledger.LEDGER_FILE.exists():
         return
