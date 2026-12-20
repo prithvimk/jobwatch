@@ -1,4 +1,6 @@
 """The dashboard service: serves private/status.html and the kits, and records Applied / Skip / Undo clicks.
+Phone notifications open it at a role's row (ledger.click_url), so the page is rebuilt before it is served
+whenever the ledger has changed since it was written.
 
 No login: run it only where access is already restricted (localhost behind Tailscale Serve). A click must
 carry the X-Jobwatch header, which a page on another site cannot send without a preflight this never answers.
@@ -16,6 +18,16 @@ from urllib.parse import unquote, urlsplit
 from detector import ledger, screen, status
 
 
+def _refresh() -> None:
+    """A pass saves the ledger right after its pushes but rewrites the page only when it ends, minutes later.
+    Rebuild first when the ledger is newer, so a role whose notification was just tapped is on the page."""
+    try:
+        if ledger.LEDGER_FILE.exists() and ledger.LEDGER_FILE.stat().st_mtime > status.OUT.stat().st_mtime:
+            status.rewrite()
+    except Exception as e:  # the last page is still served
+        print(f"web: page refresh failed: {type(e).__name__}: {e}", flush=True)
+
+
 class Handler(BaseHTTPRequestHandler):
     timeout = 30
 
@@ -31,6 +43,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = unquote(urlsplit(self.path).path)
         if path == "/" and status.OUT.exists():
+            _refresh()
             return self._send(HTTPStatus.OK, status.OUT.read_bytes(), "text/html; charset=utf-8")
         if path.startswith("/kits/") and screen.KITS.is_dir():
             # matched against the folder listing, so no path can reach outside it

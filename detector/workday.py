@@ -4,6 +4,12 @@ Facts this relies on (checked live 2026-11-21):
 - Workday's edge answers Python TLS clients with 429 from some IPs while curl gets 200, so every
   Workday call goes through the system `curl`, serialized and paced (throttling is per source IP
   across all tenants).
+- (2026-12-20) That 429 is not a rate limit: *.myworkdayjobs.com sits behind Cloudflare, and the 429
+  is a Cloudflare managed-challenge page (`cf-mitigated: challenge`, "Enable JavaScript and cookies
+  to continue", no Retry-After). From one home IP, Windows curl (Schannel TLS) got 200 while Python
+  (OpenSSL) on the same PC and Linux curl/httpx (OpenSSL) on the home server and on GitHub Actions
+  were challenged on most tenants, including after hours with no traffic. Waiting or backing off
+  does not clear it, so a challenge is reported as such rather than as "HTTP 429".
 - `POST .../jobs` returns postings newest first (`postedOn`: "Posted Today", "Posted Yesterday", ...),
   20 per page, and `total` only on the offset-0 page. So a normal pass reads pages only until one
   has nothing unseen or pending; each board also gets a full sweep about once an hour as a safety net (run.FULL_SWEEP_EVERY).
@@ -58,10 +64,20 @@ def curl(url: str, body: dict | None = None) -> tuple[int, str, str]:
     return (int(code) if code.isdigit() else 0), final, text
 
 
+def challenged(code: int, text: str) -> bool:
+    """A Cloudflare bot-challenge page (served as 403 or 429), not a real answer or a rate limit."""
+    return code in (403, 429) and ("/cdn-cgi/challenge-platform/" in text
+                                   or "Enable JavaScript and cookies to continue" in text)
+
+
+def _status(code: int, text: str) -> str:
+    return f"HTTP {code} Cloudflare bot challenge" if challenged(code, text) else f"HTTP {code}"
+
+
 def _json(url: str, body: dict | None = None) -> dict:
     code, _, text = curl(url, body)
     if code != 200:
-        raise WorkdayError(f"HTTP {code} from {url.split('/wday/')[0]}")
+        raise WorkdayError(f"{_status(code, text)} from {url.split('/wday/')[0]}")
     return json.loads(text)
 
 
@@ -156,7 +172,7 @@ def live(_c, job: Job) -> tuple[bool, str]:
     if not getattr(job, "open", True):
         return False, "detail API says canApply=false"
     for label, url in (("JD", job.url), ("apply", job.apply_url)):
-        code, final, _ = curl(url)
+        code, final, text = curl(url)
         if code != 200:
-            return False, f"{label} HTTP {code}"
+            return False, f"{label} {_status(code, text)}"
     return True, "detail API open; JD and apply pages load"

@@ -1,5 +1,10 @@
 """ntfy push. Topic comes from NTFY_TOPIC (a secret: anyone who knows it can read the alerts).
-Without NTFY_TOPIC, or with dry_run, messages are printed instead of sent."""
+Without NTFY_TOPIC, or with dry_run, messages are printed instead of sent.
+
+Notifications only notify. A role push (run.py alert, remind.py closing-soon reminder) clicks through to
+the role's row on the dashboard (ledger.click_url), carries view-only Apply / JD buttons (ledger.buttons)
+and a sequence id, so marking the role on the dashboard deletes it (ledger.dismiss). Other pushes
+(digest, weekly list, follow-up, board health) carry neither."""
 
 from __future__ import annotations
 

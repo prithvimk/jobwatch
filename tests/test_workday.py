@@ -111,6 +111,28 @@ def test_closed_posting_detail_404_raises(fake):
         workday.enrich(None, j)
 
 
+CHALLENGE = ('<!DOCTYPE html><html><head><title>Just a moment...</title></head><body><noscript>'
+             'Enable JavaScript and cookies to continue</noscript><script src="/cdn-cgi/challenge-platform/'
+             'h/g/orchestrate/chl_page/v1"></script></body></html>')  # shape of the 2026-12-20 429 page
+
+
+def test_cloudflare_challenge_is_named_not_a_bare_429(monkeypatch):
+    monkeypatch.setattr(workday, "curl", lambda url, body=None: (429, url, CHALLENGE))
+    with pytest.raises(workday.WorkdayError, match="HTTP 429 Cloudflare bot challenge from https://acme"):
+        workday.fetch({"name": "Acme", "endpoint": EP, "india_facet": {"param": "c", "id": "IN"}},
+                      skip=set(), location_ok=PF.location_ok, full=True)
+    ok, why = workday.live(None, workday.Job(board="Acme", id="R0", title="t", locations=[], url="u",
+                                             apply_url="a", posted_at=None))
+    assert not ok and why == "JD HTTP 429 Cloudflare bot challenge"
+
+
+def test_plain_error_status_stays_plain(monkeypatch):
+    monkeypatch.setattr(workday, "curl", lambda url, body=None: (429, url, '{"error":"too many"}'))
+    with pytest.raises(workday.WorkdayError, match=r"^HTTP 429 from https://acme"):
+        workday.fetch({"name": "Acme", "endpoint": EP, "india_facet": {"param": "c", "id": "IN"}},
+                      skip=set(), location_ok=PF.location_ok, full=True)
+
+
 def test_row_without_link_is_skipped_and_logged(fake, monkeypatch, capsys):
     f = fake(total=25)
     orig = f.__call__

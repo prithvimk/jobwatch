@@ -9,17 +9,23 @@ APPLIED and SKIPPED are never recommended again: a new posting on the same board
 requisition id (a repost under a new job id) is suppressed. A repost of a SHOWN role is alerted again
 with a note saying when it was first shown.
 
+Phone notifications only notify: tapping a role alert or a closing-soon reminder opens that role's row
+on the dashboard (JOBWATCH_DASHBOARD_URL + "#" + anchor(key)), or the JD where the dashboard URL is
+unset (GitHub Actions). Their buttons only open pages: Apply and JD.
+
 Marking a role:
-  - phone: the alert's "Applied" / "Skip" buttons POST "<status> <key>" to the reply topic
-    (NTFY_REPLY_TOPIC, default "<NTFY_TOPIC>-reply"). The laptop reads it each pass (ntfy.sh keeps
-    messages 12 h, so a laptop that is off longer loses those taps; mark them with the CLI).
+  - dashboard (detector/status.py, served by detector/web.py; PC or phone browser over Tailscale):
+    Applied / Skip / Undo write the ledger at once.
+  - phone, legacy: alerts sent before 2026-12-20 carry "Applied" / "Skip" buttons that POST
+    "<status> <key>" to the reply topic (NTFY_REPLY_TOPIC, default "<NTFY_TOPIC>-reply"); `pull` still
+    reads it each pass. ntfy.sh keeps messages 12 h, so it can go once those notifications have aged out.
   - laptop:
       uv run python -m detector.ledger list            # unresolved (SHOWN) roles, newest first
       uv run python -m detector.ledger list --all
       uv run python -m detector.ledger applied <ref>   # ref: board:id, job id, or requisition id
       uv run python -m detector.ledger skipped <ref>
       uv run python -m detector.ledger shown <ref>     # undo a mark
-      uv run python -m detector.ledger pull            # read phone taps now
+      uv run python -m detector.ledger pull            # read legacy phone taps now
       uv run python -m detector.ledger caps            # per-employer application limits (config.yaml company_caps)
 Actions has no private/ directory, so it neither reads nor writes the ledger.
 """
@@ -30,6 +36,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
@@ -214,6 +221,20 @@ def sequence_id(k: str) -> str:
     return "jw-" + hashlib.sha1(k.encode()).hexdigest()[:20]
 
 
+def anchor(k: str) -> str:
+    """The id of a role's row on the dashboard: readable, URL-safe, and unique ("Bank of America:R-1" and
+    "Bank of America-R:1" slug alike, so a short hash of the exact key follows the slug)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", k.lower()).strip("-")[:48].strip("-")
+    return f"r-{slug}-{hashlib.sha1(k.encode()).hexdigest()[:6]}"
+
+
+def click_url(k: str, fallback: str | None) -> str | None:
+    """Where tapping a role's notification goes: its row on the dashboard (JOBWATCH_DASHBOARD_URL, the
+    home server's tailnet address), else `fallback` (the JD) where no dashboard is set, as on Actions."""
+    base = os.environ.get("JOBWATCH_DASHBOARD_URL", "").strip()
+    return f"{base}#{anchor(k)}" if base else fallback
+
+
 def dismiss(k: str, c: httpx.Client | None = None) -> None:
     """Delete a marked role's notification from the phone. Errors are printed, never raised."""
     topic = os.environ.get("NTFY_TOPIC")
@@ -237,7 +258,19 @@ def set_status(k: str, status: str) -> dict:
     return e
 
 
-# ---------------------------------------------------------------- phone replies via ntfy
+def actions(job: Job) -> list[dict]:
+    return buttons(job.apply_url, job.url)
+
+
+def buttons(apply_url: str | None, url: str | None) -> list[dict]:
+    """A role notification's buttons only open pages: Apply (the form) and JD. Marking happens on the
+    dashboard, which tapping the notification opens (click_url)."""
+    return [{"action": "view", "label": label, "url": u} for label, u in (("Apply", apply_url), ("JD", url)) if u]
+
+
+# ---------------------------------------------------------------- legacy phone replies via ntfy
+# Alerts sent before 2026-12-20 carry Applied / Skip buttons that POST to the reply topic. `pull` keeps
+# reading it so those still work; ntfy.sh keeps messages 12 h, so this can go once they have aged out.
 
 def _server() -> str:
     return os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
@@ -247,27 +280,6 @@ def reply_topic() -> str | None:
     if os.environ.get("NTFY_REPLY_TOPIC"):
         return os.environ["NTFY_REPLY_TOPIC"]
     return f"{os.environ['NTFY_TOPIC']}-reply" if os.environ.get("NTFY_TOPIC") else None
-
-
-def actions(job: Job) -> list[dict]:
-    return buttons(job.board, job.id, job.apply_url, job.url)
-
-
-def buttons(board: str, job_id: str, apply_url: str, url: str) -> list[dict]:
-    """ntfy allows 3 buttons: Apply opens the form; Applied / Skip post to the reply topic.
-    (Tapping the notification itself opens the JD.)"""
-    acts = [{"action": "view", "label": "Apply", "url": apply_url}]
-    topic = reply_topic()
-    if not topic:
-        return acts + [{"action": "view", "label": "JD", "url": url}]
-    headers = {"Authorization": f"Bearer {os.environ['NTFY_TOKEN']}"} if os.environ.get("NTFY_TOKEN") else {}
-    for label, status in (("Applied", APPLIED), ("Skip", SKIPPED)):
-        a = {"action": "http", "label": label, "url": f"{_server()}/{topic}", "method": "POST",
-             "body": f"{status.lower()} {key(board, job_id)}", "clear": True}
-        if headers:
-            a["headers"] = headers
-        acts.append(a)
-    return acts
 
 
 def parse_reply(text: str) -> tuple[str, str] | None:

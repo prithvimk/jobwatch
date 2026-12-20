@@ -1,4 +1,5 @@
-"""Ledger: SHOWN on push, APPLIED/SKIPPED from phone taps or the CLI, reposts of resolved roles suppressed."""
+"""Ledger: SHOWN on push, APPLIED/SKIPPED from the dashboard, legacy phone taps or the CLI, reposts of resolved
+roles suppressed. Notifications only notify: they open the role's dashboard row and carry view-only buttons."""
 import json
 
 import httpx
@@ -20,7 +21,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(runmod, "load_boards", lambda names: [{"name": "Acme Bank", "ats": "fake", "locator": ["x"]}])
     monkeypatch.setattr(runmod, "liveness", lambda c, j: (True, "test"))
     pushed = []
-    monkeypatch.setattr(runmod.notify, "push", lambda title, body, **k: pushed.append((title, body, k.get("actions"))) or True)
+    monkeypatch.setattr(runmod.notify, "push", lambda title, body, **k: pushed.append((title, body, k.get("actions"), k.get("click"))) or True)
     postings = []
     monkeypatch.setitem(runmod.FETCHERS, "fake", lambda c, b, **k: list(postings))
     runmod.run(None, dry_run=False)  # baseline
@@ -71,22 +72,42 @@ def test_repost_of_shown_role_is_alerted_with_note(env):
     assert len(pushed) == 2 and "Repost: same requisition first shown" in pushed[1][1]
 
 
-def test_buttons_post_to_reply_topic(env, monkeypatch):
+def test_alert_opens_the_dashboard_row_and_buttons_only_view(env, monkeypatch):
     _, postings, pushed = env
     monkeypatch.setenv("NTFY_TOPIC", "secret")
+    monkeypatch.setenv("JOBWATCH_DASHBOARD_URL", "https://homebox.example.ts.net:10000")
     postings.append(J("1"))
     runmod.run(None, dry_run=False)
-    acts = pushed[0][2]
-    assert [a["label"] for a in acts] == ["Apply", "Applied", "Skip"]
-    assert acts[1]["url"] == "https://ntfy.sh/secret-reply" and acts[1]["body"] == "applied Acme Bank:1"
-    assert acts[2]["body"] == "skipped Acme Bank:1" and acts[2]["method"] == "POST"
+    _, _, acts, click = pushed[0]
+    assert click == "https://homebox.example.ts.net:10000#" + ledger.anchor("Acme Bank:1")
+    assert acts == [{"action": "view", "label": "Apply", "url": "a1"}, {"action": "view", "label": "JD", "url": "u1"}]
+    assert "secret" not in json.dumps(acts)  # no http actions to the reply topic any more
 
 
-def test_without_topic_buttons_fall_back_to_apply_and_jd():
-    assert [a["label"] for a in ledger.actions(J("1"))] == ["Apply", "JD"]
+def test_without_dashboard_url_the_alert_opens_the_jd(env, monkeypatch):
+    _, postings, pushed = env
+    monkeypatch.setenv("NTFY_TOPIC", "secret")  # Actions: a topic but no dashboard
+    postings.append(J("1"))
+    runmod.run(None, dry_run=False)
+    assert pushed[0][3] == "u1" and [a["label"] for a in pushed[0][2]] == ["Apply", "JD"]
 
 
-def test_pull_applies_phone_taps_and_remembers_position(tmp_path, monkeypatch):
+def test_click_url_and_buttons():
+    assert ledger.click_url("Acme Bank:1", "https://jd") == "https://jd"
+    assert ledger.buttons("https://apply", None) == [{"action": "view", "label": "Apply", "url": "https://apply"}]
+
+
+def test_anchor_is_url_safe_stable_and_unique():
+    import re
+    a = ledger.anchor("Bank of America:R-1")
+    assert a == ledger.anchor("Bank of America:R-1") and a.startswith("r-bank-of-america-r-1-")
+    assert re.fullmatch(r"r-[a-z0-9-]+", a)
+    assert ledger.anchor("Bank of America-R:1") != a  # same slug, different key
+    long = ledger.anchor("Walmart Global Tech:" + "x" * 200)
+    assert len(long) <= 2 + 48 + 7 and re.fullmatch(r"r-[a-z0-9-]+", long)
+
+
+def test_pull_applies_legacy_phone_taps_and_remembers_position(tmp_path, monkeypatch):
     (tmp_path / "private").mkdir()
     monkeypatch.setenv("NTFY_TOPIC", "secret")
     asked, removed = [], []

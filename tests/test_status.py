@@ -77,6 +77,28 @@ def test_buttons_post_to_the_service_and_leak_no_topic(env, monkeypatch):
     assert "fetch('mark'" in html and "secret-topic" not in html and "file:" not in html
 
 
+def test_every_role_row_has_the_anchor_a_notification_opens(env):
+    seed(env)
+    html = status.build(NOW)
+    for k in ("JPMC:1", "JPMC:2", "JPMC:3"):  # to act on, and resolved
+        assert html.count(f'id="{ledger.anchor(k)}"') == 1
+    resolved = html.split("<h2>Resolved")[1].split("<h2>")[0]
+    assert f'id="{ledger.anchor("JPMC:3")}" data-key="JPMC:3" data-mark="applied 21 Nov 11:30"' in resolved
+    # the skip 40 days ago is not listed, but a tap on its old notification still gets a note
+    marks = json.loads(html.split("OLDER_MARKS=")[1].split(";", 1)[0])
+    assert marks == {ledger.anchor("JPMC:4"): "skipped 14 Oct 11:30"}
+    assert "<div id=\"rolenote\" role=\"status\"></div>" in html and "focusRole" in html
+    assert "not on this page" in html and "Already marked" in html
+
+
+def test_phone_layout_only_under_600px(env):
+    css = status.CSS
+    phone = css.split("@media (max-width:600px){")[1]
+    assert "#act thead,#resolved thead{display:none}" in phone and "min-height:44px" in phone
+    assert "min-height:44px" not in css.split("@media")[0]  # desktop rules unchanged
+    assert "monospace" not in css and "border-radius:0" in css
+
+
 def test_boards_failing_first_unknown_visible_and_counts(env):
     seed(env)
     boards = status.build(NOW).split("<h2>Boards <span class='count'>(")[1]

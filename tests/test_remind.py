@@ -67,6 +67,21 @@ def test_closing_reminder_once_for_shown_role_only(env):
     assert len(pushed) == 1
 
 
+@pytest.mark.parametrize("dashboard", ["https://homebox.example.ts.net:10000", None])
+def test_closing_reminder_opens_the_dashboard_row_with_view_buttons(env, monkeypatch, dashboard):
+    seen = []
+    monkeypatch.setattr(remind.notify, "push", lambda title, body, **k: seen.append(k) or True)
+    if dashboard:
+        monkeypatch.setenv("JOBWATCH_DASHBOARD_URL", dashboard)
+    save(**{"1": role(closes_at=iso(NOW + timedelta(days=1)))})
+    remind.run(NOW, client())
+    k = seen[0]
+    assert k["click"] == (f"{dashboard}#{ledger.anchor('JPMC:1')}" if dashboard else "https://jd/1")
+    assert k["actions"] == [{"action": "view", "label": "Apply", "url": "https://apply/1"},
+                            {"action": "view", "label": "JD", "url": "https://jd/1"}]
+    assert k["sequence_id"] == ledger.sequence_id("JPMC:1")  # marking it on the dashboard deletes it
+
+
 def test_closed_early_gets_no_reminder_and_drops_from_weekly(env):
     pushed = env
     save(**{"1": role(closes_at=iso(NOW + timedelta(days=1)), check_url="https://api/1")})

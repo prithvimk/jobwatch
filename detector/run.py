@@ -129,6 +129,11 @@ def live(c: httpx.Client, url: str) -> tuple[bool, str]:
     return True, "ok"
 
 
+def blocked(why: str) -> bool:
+    """A bot challenge says nothing about the posting, so it never counts as a failed try."""
+    return "Cloudflare bot challenge" in why
+
+
 def liveness(c: httpx.Client, job: Job) -> tuple[bool, str]:
     if job.check_urls and "smartrecruiters" in job.check_urls[0]:
         enrich_smartrecruiters_urls(c, job)
@@ -188,6 +193,9 @@ def jd_pass(c: httpx.Client, pf: Prefilter, cfg: dict, seen: dict, queue: list[J
             text, src = jd.get(c, job)
         except Exception as e:
             src = f"unknown ({type(e).__name__}: {str(e)[:80]})"
+        if not text and blocked(src):
+            print(f"  jd-check: blocked for {job.board} {job.id} {job.title!r}: {src} (retried next pass, not counted)")
+            continue
         if not text:
             entry["tries"] = entry.get("tries", 0) + 1
             print(f"  jd-check: JD unreadable for {job.board} {job.id} {job.title!r}: {src} (try {entry['tries']})")
@@ -330,6 +338,9 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
                     ok, live_why = check_live(c, job)
             else:
                 ok, live_why = liveness(c, job)
+            if not ok and blocked(live_why):
+                print(f"  blocked: {job.board} {job.id} {job.title!r}: {live_why} (retried next pass, not counted)")
+                continue
             if not ok:
                 entry["tries"] = entry.get("tries", 0) + 1
                 if entry["tries"] >= cfg["max_liveness_tries"]:
@@ -413,7 +424,8 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
                          if prior.get("shown_at") else "\nRepost of a requisition shown before")
             if v and not dry_run:
                 print(f"  kit: {screen.save_kit(job, v)}")
-            sent = notify.push(title, body, click=job.url, tags=["briefcase"], dry_run=dry_run,
+            sent = notify.push(title, body, click=ledger.click_url(f"{job.board}:{job.id}", job.url),
+                               tags=["briefcase"], dry_run=dry_run,
                                priority=4 if v and v["verdict"] == "IN" else 3,
                                actions=ledger.actions(job),
                                sequence_id=ledger.sequence_id(f"{job.board}:{job.id}"))

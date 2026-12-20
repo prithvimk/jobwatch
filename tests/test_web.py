@@ -45,6 +45,19 @@ def test_click_survives_a_pass_that_loaded_the_ledger_earlier(site):
     assert ledger.load()["roles"][K]["status"] == "APPLIED" and stale["roles"][K]["status"] == "APPLIED"
 
 
+def test_page_is_rebuilt_when_the_ledger_is_newer(site, monkeypatch):
+    import os
+    url, _ = site
+    rebuilt = []
+    monkeypatch.setattr(status, "rewrite", lambda: rebuilt.append(1) or status.OUT.write_text("new", encoding="utf-8"))
+    status.OUT.write_text("old", encoding="utf-8")
+    t = ledger.LEDGER_FILE.stat().st_mtime
+    os.utime(status.OUT, (t + 10, t + 10))  # page written after the last ledger change: served as is
+    assert httpx.get(url + "/").text == "old" and not rebuilt
+    os.utime(status.OUT, (t - 10, t - 10))  # a pass saved new alerts after the page was written
+    assert httpx.get(url + "/").text == "new" and rebuilt == [1]
+
+
 def test_older_phone_tap_does_not_override_a_later_click(site):
     for click in ("APPLIED", "SHOWN"):  # a mark, then an undo
         ledger.set_status(K, click)

@@ -117,7 +117,7 @@ def env(tmp_path, monkeypatch):
     pushed = []
     monkeypatch.setattr(runmod.notify, "push", lambda title, *a, **k: pushed.append(title) or True)
     live = {"ok": True}
-    monkeypatch.setattr(runmod, "liveness", lambda c, j: (live["ok"], "test"))
+    monkeypatch.setattr(runmod, "liveness", lambda c, j: (live["ok"], live.get("why", "test")))
     postings = []
     monkeypatch.setitem(runmod.FETCHERS, "fake", lambda c, b, **k: list(postings))
     return tmp_path, postings, pushed, live
@@ -163,6 +163,19 @@ def test_not_live_retries_then_dead(env):
         runmod.run(None, dry_run=False)
     assert pushed == [] and seen(tmp)["5"]["status"] == "dead"
 
+
+
+def test_bot_challenge_never_marks_a_posting_dead(env):
+    tmp, postings, pushed, live = env
+    runmod.run(None, dry_run=False)
+    live.update(ok=False, why="JD HTTP 429 Cloudflare bot challenge")
+    postings.append(Job("Acme", "6", "ML Engineer", ["Pune, India"], "u", "a", None))
+    for _ in range(5):
+        runmod.run(None, dry_run=False)
+    assert seen(tmp)["6"]["status"] == "pending" and "tries" not in seen(tmp)["6"]
+    live.update(ok=True)
+    runmod.run(None, dry_run=False)
+    assert len(pushed) == 1
 
 def test_dry_run_writes_nothing(env):
     tmp, *_ = env

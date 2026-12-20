@@ -5,7 +5,12 @@ Served by detector/web.py, so the roles can be checked and marked from a browser
     applied roles that have closed, replies recorded
   - roles to act on: SHOWN ledger entries, best fit first, with the screener's verdict, gaps,
     stated closing date, kit and links. Applied / Skip / Undo buttons post to the service, which records
-    the mark at once.
+    the mark at once. This is the only place roles are marked besides the CLI: phone notifications only
+    notify, and tapping one opens <JOBWATCH_DASHBOARD_URL>#<ledger.anchor(key)>. Every role row (to act
+    on and resolved) has that id; on load the page scrolls to it and flashes it, says "Already marked"
+    in a resolved row, and shows a note at the top for a role marked over 30 days ago (OLDER_MARKS) or not
+    on the page at all. Under 600 px wide (a phone over Tailscale) both sections are stacked cards with
+    44 px tap targets instead of a table.
   - trends: marks per day, apply rate by fit, alerts by company, posting-to-alert and alert-to-mark
     times, the hours relevant postings are first seen, and the skills this week's IN/STRETCH JDs asked
     for. Captions are fixed templates filled in by code (no Claude), and state facts, never causes.
@@ -444,7 +449,7 @@ def roles_section(led: dict, verdicts: dict, now: datetime) -> str:
             _link(f"kits/{quote(kit.name)}", "Kit") if kit else "") if x)
         meta = " · ".join(x for x in (escape(e.get("req") or e.get("id", "")), f"shown {_ist(e.get('shown_at'))}",
                                       f"posted {_ist(e['posted_at'])}" if e.get("posted_at") else "") if x)
-        rows.append(f"""<tr data-key="{escape(k)}">
+        rows.append(f"""<tr id="{ledger.anchor(k)}" data-key="{escape(k)}">
 <td><div class="co">{escape(e.get('board', ''))}</div><div class="title">{escape(e.get('title', '(title unknown: alerted from Actions)'))}</div>
 <div class="meta">{meta}</div>{close}</td>
 <td>{vcell}</td>
@@ -455,6 +460,19 @@ def roles_section(led: dict, verdicts: dict, now: datetime) -> str:
     return ("<table><thead><tr><th style='width:25%'>Role</th><th style='width:12%'>Verdict</th><th>Fit notes</th>"
             "<th style='width:9%'>Links</th><th style='width:150px'>Mark</th></tr></thead><tbody>"
             + "".join(rows) + "</tbody></table>")
+
+
+def _mark_note(e: dict) -> str:
+    """'applied 21 Nov 15:30': what a notification tap shows for a role already marked."""
+    return f"{e['status'].lower()} {_ist(e.get('marked_at'))}".strip()
+
+
+def older_marks(led: dict, now: datetime) -> dict[str, str]:
+    """Row anchor -> mark note for resolved roles not listed (marked over 30 days ago), so a tap on an old
+    notification still says what happened to the role instead of finding nothing."""
+    return {ledger.anchor(k): _mark_note(e) for k, e in led["roles"].items()
+            if e.get("status") in ledger.RESOLVED
+            and not ((t := _t(e.get("marked_at"))) and now - t <= RESOLVED_WINDOW)}
 
 
 def resolved_section(led: dict, now: datetime) -> tuple[str, str]:
@@ -468,7 +486,7 @@ def resolved_section(led: dict, now: datetime) -> tuple[str, str]:
     out = []
     for k, e in rows:
         follow = f"follow-up sent {_ist(e['followed_up_at'])}" if e.get("followed_up_at") else ""
-        out.append(f"""<tr data-key="{escape(k)}"><td><span class="co">{escape(e.get('board', ''))}</span> &nbsp;{escape(e.get('title', ''))}</td>
+        out.append(f"""<tr id="{ledger.anchor(k)}" data-key="{escape(k)}" data-mark="{escape(_mark_note(e))}"><td><span class="co">{escape(e.get('board', ''))}</span> &nbsp;{escape(e.get('title', ''))}</td>
 <td class="mark-{e['status'][0].lower()}">{e['status']}</td><td class="nowrap">{_ist(e.get('marked_at'))}</td>
 <td class="muted small">{follow}</td><td class="nowrap">{_link(e.get('url'), 'JD')}</td>
 <td class="act"><button data-s="shown">Undo</button> <span class="pending"></span></td></tr>""")
@@ -621,6 +639,10 @@ section{scroll-margin-top:12px}
 #side a.top{font-stretch:115%;font-weight:800;font-size:19px;margin-bottom:14px}
 #side .count{color:var(--mute);font-weight:600} #side .count.red{color:var(--red)}
 #stale{display:none;margin:14px 0 0;padding:10px 14px;border-left:5px solid var(--red);background:var(--head);color:var(--red);font-weight:700}
+#rolenote{display:none;margin:14px 0 0;padding:10px 14px;border-left:5px solid var(--acc);background:var(--head);font-weight:600}
+tr[id]{scroll-margin:64px 0 0}
+@keyframes flash{from{background:color-mix(in srgb,var(--acc) 26%,transparent)}to{background:transparent}}
+tr.flash td{animation:flash 2.6s ease-out}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
 th{font-size:12.5px;font-weight:700;color:var(--mute);padding-top:6px;padding-bottom:8px}
@@ -701,6 +723,28 @@ dt,dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)} dt{color:var(-
  #side a{white-space:nowrap;flex:none} #side a.top{margin:0}
  table{display:block;overflow-x:auto} td{min-width:110px}
  .charts{grid-template-columns:minmax(0,1fr)} .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+ #side a{padding:12px}
+ #act table,#resolved table{display:block;overflow:visible}
+ #act thead,#resolved thead{display:none}
+ #act tbody,#resolved tbody{display:block}
+ #act tr,#resolved tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+ #act td,#resolved td{display:block;min-width:0;width:auto;padding:0;border:0;background:none}
+ #act td:nth-child(2){display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:10px}
+ #act .fit{margin-top:0} #act .cov{margin-top:0}
+ #act td:nth-child(3){margin-top:8px}
+ #act td.links,#resolved td:nth-child(5){display:flex;gap:8px;margin-top:12px}
+ #act td.links a,#resolved td:nth-child(5) a{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;
+  border:1.5px solid var(--line);background:var(--btn);font-size:15px}
+ #act td.act{margin-top:8px} #act td.act .nowrap{display:flex;gap:8px}
+ #act td.act button,#resolved td.act button{flex:1;min-height:44px;font-size:15px}
+ #resolved tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:baseline}
+ #resolved td:first-child,#resolved td:nth-child(4){grid-column:1/-1}
+ #resolved td:empty{display:none}
+ #resolved td:nth-child(5),#resolved td.act{margin-top:6px;align-self:start}
+ #resolved td.act{display:flex;flex-wrap:wrap;gap:4px 8px}
+ #resolved td.act .pending{flex-basis:100%;margin-top:0}
+ tr.flash{animation:flash 2.6s ease-out} tr.flash td{animation:none}}
 """
 
 JS = """
@@ -723,6 +767,30 @@ document.querySelectorAll('tr[data-key]').forEach(tr => {
     }
   });
 });
+function focusRole() {
+  // a notification tap opens <dashboard>#<anchor>: bring that role's row into view and flash it
+  const id = decodeURIComponent(location.hash.slice(1)), note = document.getElementById('rolenote');
+  if (!id.startsWith('r-')) return;
+  const tr = document.getElementById(id);
+  note.style.display = 'none';
+  if (tr) {
+    tr.scrollIntoView({block: 'start'});  // scroll-margin keeps it clear of the phone's top bar
+    tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
+    setTimeout(() => tr.classList.remove('flash'), 2600);
+    if (tr.dataset.mark) {
+      const p = tr.querySelector('.pending');
+      p.className = 'pending'; p.textContent = `Already marked: ${tr.dataset.mark}.`;
+    }
+  } else {
+    note.textContent = OLDER_MARKS[id]
+      ? `That role was already marked (${OLDER_MARKS[id]}), over 30 days ago, so it is not listed.`
+      : 'That role is not on this page. If its alert just arrived, reload in a minute; alerts sent from GitHub Actions never reach the ledger.';
+    note.style.display = 'block';
+    scrollTo(0, 0);  // the note sits at the top; the page may already be scrolled (another tap, same tab)
+  }
+  history.replaceState(null, '', location.pathname + location.search);  // the 2-min reload keeps your place
+}
+addEventListener('hashchange', focusRole); focusRole();
 const tip = document.getElementById('tip');
 document.addEventListener('mousemove', e => {
   const t = e.target.closest('[data-tip]');
@@ -771,7 +839,8 @@ def build(now: datetime | None = None) -> str:
     verdicts = screen.load_verdicts()
     seen, health = state.load_seen(), state.load_health()
     n_shown = sum(e.get("status") == ledger.SHOWN for e in led["roles"].values())
-    consts = f"const GENERATED={int(now.timestamp() * 1000)}, STALE={STALE_MIN};"
+    marks = json.dumps(older_marks(led, now), sort_keys=True).replace("</", "<\\/")
+    consts = f"const GENERATED={int(now.timestamp() * 1000)}, STALE={STALE_MIN}, OLDER_MARKS={marks};"
     runner = runner_section(now)
     sections = [
         ("act", "To act on", "To act on", (roles_section(led, verdicts, now), str(n_shown)), n_shown > 0),
@@ -792,6 +861,7 @@ def build(now: datetime | None = None) -> str:
 <h1>jobwatch</h1>
 <p class="sub">Written {now.astimezone(IST):%d %b %H:%M} IST <span id="age"></span></p>
 <div id="stale"></div>
+<div id="rolenote" role="status"></div>
 {tiles(led, verdicts, now)}
 {body}
 </main>

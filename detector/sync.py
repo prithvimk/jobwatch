@@ -139,7 +139,7 @@ def sync() -> int:
     if remote:
         pull()
     detector.load_env()
-    ledger.pull()  # phone taps (Applied / Skip) before the pass, so a skipped role's repost is suppressed
+    ledger.pull()  # legacy phone taps (Applied / Skip on alerts sent before 2026-12-20; drop once aged out) before the pass, so a skipped role's repost is suppressed
     ok, why = screen.available()
     print(f"screening: {'on' if ok else 'off (' + why + ')'}")
     rc = detector.run(None, dry_run=False, screen_roles=ok)
