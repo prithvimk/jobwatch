@@ -12,10 +12,8 @@
   "ok": true
  },
  "Amazon": {
-  "error": "HTTPError: HTTP Error 503: Service Unavailable",
-  "failing_since": "2026-12-21T16:55:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "American Express": {
   "fails": 0,
@@ -157,7 +155,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 516,
+  "fails": 517,
   "ok": false
  },
  "HSBC": {
@@ -206,9 +204,9 @@
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 516,
+  "fails": 517,
   "ok": false
  },
  "MSD": {
@@ -299,7 +297,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 516,
+  "fails": 517,
   "ok": false
  },
  "Qualcomm": {
@@ -314,7 +312,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 468,
+  "fails": 469,
   "ok": false
  },
  "Roche": {
