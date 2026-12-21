@@ -29814,6 +29814,12 @@
      "first_seen": "2026-12-17T11:32:36+00:00",
      "req": "R267439",
      "status": "screened"
+    },
+    "R267483": {
+     "first_seen": "2026-12-21T12:55:53+00:00",
+     "jd_score": 0,
+     "req": "R267483",
+     "status": "filtered"
     }
    }
   },
@@ -89236,6 +89242,12 @@
      "jd_score": 0,
      "req": "PT-JR047780",
      "status": "filtered"
+    },
+    "PT-JR048188": {
+     "first_seen": "2026-12-21T12:55:53+00:00",
+     "jd_score": 0,
+     "req": "PT-JR048188",
+     "status": "filtered"
     }
    }
   },
@@ -129152,6 +129164,11 @@
     "REF091927W": {
      "first_seen": "2026-12-21T07:54:49+00:00",
      "req": "REF091927W",
+     "status": "filtered"
+    },
+    "REF091932W": {
+     "first_seen": "2026-12-21T12:55:53+00:00",
+     "req": "REF091932W",
      "status": "filtered"
     },
     "REF091940W": {
