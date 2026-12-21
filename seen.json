@@ -81408,6 +81408,12 @@
      "jd_score": 0,
      "req": "R431956",
      "status": "filtered"
+    },
+    "R431969": {
+     "first_seen": "2026-12-21T15:05:53+00:00",
+     "jd_score": 3,
+     "req": "R431969",
+     "status": "filtered"
     }
    }
   },
