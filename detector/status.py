@@ -56,6 +56,10 @@ RESOLVED_WINDOW = timedelta(days=30)
 TREND_DAYS = 30
 HEAT_DAYS = 28
 PROBLEM = re.compile(r"failed|UNKNOWN|Traceback|Error|unavailable", re.I)
+# workday.py logs a list row holding only a requisition id (no title or link). The board itself is fine,
+# so these are counted in one muted line, never as problems.
+SKIPPED_ROW = re.compile(r"(.+?): Workday list row with no link")
+RUNNERS = {"laptop": "home server"}  # the state commits' "(laptop)" is the main runner, now on the home server
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 LAT_BINS = ((15, "under 15 min"), (30, "15–30 min"), (60, "30–60 min"), (180, "1–3 h"), (720, "3–12 h"),
@@ -527,22 +531,29 @@ def _last_state_commit() -> tuple[datetime | None, str]:
     return datetime.fromisoformat(when), runner.group(1) if runner else subject
 
 
-def _pass_log() -> list[str]:
-    """Problem lines logged since the last pass header (the pass writing this page, when run by sync)."""
+def _pass_log() -> tuple[list[str], Counter]:
+    """Problem lines logged since the last pass header (the pass writing this page, when run by sync), and
+    the Workday rows skipped for having no link, counted by board."""
     if not LOG.exists():
-        return []
+        return [], Counter()
     with LOG.open(encoding="utf-8", errors="replace") as f:
         lines = f.readlines()[-600:]
     start = max((i for i, ln in enumerate(lines) if ln.startswith("--- ")), default=0)
-    return [ln.rstrip() for ln in lines[start:] if PROBLEM.search(ln)][:30]
+    probs, skipped = [], Counter()
+    for ln in lines[start:]:
+        if m := SKIPPED_ROW.match(ln):
+            skipped[m.group(1).strip()] += 1
+        elif PROBLEM.search(ln):
+            probs.append(ln.rstrip())
+    return probs[:30], skipped
 
 
 def runner_section(now: datetime) -> tuple[str, str]:
     commit_at, runner = _last_state_commit()
-    probs = _pass_log()
+    probs, skipped = _pass_log()
     ok_screen, why = screen.available()
     items = (
-        "<dt>Last state commit</dt><dd>" + (f"{commit_at.astimezone(IST):%d %b %H:%M} IST by {escape(runner)} "
+        "<dt>Last state commit</dt><dd>" + (f"{commit_at.astimezone(IST):%d %b %H:%M} IST by {escape(RUNNERS.get(runner, runner))} "
                                            f"<span class='muted'>· {_ago(commit_at, now)}; healthy passes commit nothing</span>"
                                            if commit_at else "<span class='muted'>unknown</span>") + "</dd>"
         f"<dt>Screening</dt><dd>{'On' if ok_screen else 'Off (' + escape(why) + ')'}</dd>")
@@ -556,6 +567,10 @@ def runner_section(now: datetime) -> tuple[str, str]:
         log = f"<table class='log'><tbody>{''.join(rows)}</tbody></table>"
     else:
         log = '<p class="muted">No problems logged this pass.</p>'
+    if skipped:
+        n = sum(skipped.values())
+        log += (f'<p class="muted small">{n} Workday row{"" if n == 1 else "s"} skipped (no title or link yet): '
+                + escape(", ".join(f"{b} {k}" for b, k in skipped.most_common())) + "</p>")
     return f"<dl>{items}</dl>{log}", f"{len(probs)} problem{'' if len(probs) == 1 else 's'} this pass"
 
 

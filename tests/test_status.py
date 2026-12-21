@@ -209,3 +209,21 @@ def test_hour_grid_counts_only_prefilter_passes():
         "4": {"first_seen": "2026-10-01T05:20:00+00:00", "status": "alerted"}}}}}  # older than 4 weeks
     grid = status.hour_grid(seen, NOW)
     assert grid[0][10] == 2 and sum(map(sum, grid)) == 2
+
+
+def test_skipped_workday_rows_are_counted_apart_from_problems(env, monkeypatch):
+    seed(env)
+    monkeypatch.setattr(status, "_last_state_commit", lambda: (NOW, "laptop"))
+    status.LOG.parent.mkdir(parents=True)
+    row = "{}: Workday list row with no link, unknown ({})\n"
+    skipped = [("Barclays", "JR-1"), ("Takeda", "R1"), ("Takeda", "R2")]
+    status.LOG.write_text("--- new\nRippling       UNKNOWN (fetch failed: HTTP Error 403)\n"
+                          + "".join(row.format(*s) for s in skipped), encoding="utf-8")
+    html = status.build(NOW)
+    assert "(1 problem this pass)" in html and "list row with no link" not in html
+    assert "3 Workday rows skipped (no title or link yet): Takeda 2, Barclays 1" in html
+    assert "IST by home server" in html
+    status.LOG.write_text("--- new\n" + row.format("Citi", "2"), encoding="utf-8")
+    html = status.build(NOW)
+    assert "(0 problems this pass)" in html and "No problems logged this pass." in html
+    assert "1 Workday row skipped (no title or link yet): Citi 1" in html
