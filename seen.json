@@ -47770,6 +47770,11 @@
      "first_seen": "2026-12-18T21:52:36+00:00",
      "req": "P79329",
      "status": "filtered"
+    },
+    "8502459": {
+     "first_seen": "2026-12-21T14:35:53+00:00",
+     "req": "P1371540",
+     "status": "filtered"
     }
    }
   },
@@ -61775,6 +61780,12 @@
      "first_seen": "2026-12-10T06:52:37+00:00",
      "jd_score": 0,
      "req": "R5061124",
+     "status": "filtered"
+    },
+    "R5061133-3": {
+     "first_seen": "2026-12-21T14:35:53+00:00",
+     "jd_score": 1,
+     "req": "R5061133",
      "status": "filtered"
     },
     "R5061138-1": {
@@ -120127,6 +120138,11 @@
      "first_seen": "2026-11-26T12:27:36+00:00",
      "req": "See Opening ID",
      "status": "baseline"
+    },
+    "8318745": {
+     "first_seen": "2026-12-21T14:35:53+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
     },
     "8319452": {
      "first_seen": "2026-11-26T12:27:36+00:00",
