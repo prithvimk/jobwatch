@@ -112056,6 +112056,10 @@
      "first_seen": "2026-12-09T04:42:50+00:00",
      "status": "filtered"
     },
+    "1073cd89-92b8-44cc-a7b1-678b480d9893": {
+     "first_seen": "2026-12-21T15:35:53+00:00",
+     "status": "filtered"
+    },
     "10a57318-ad40-4920-b4da-0b061646d07a": {
      "first_seen": "2026-12-15T20:52:37+00:00",
      "status": "filtered"
@@ -133907,6 +133911,13 @@
      "first_seen": "2026-12-21T15:15:53+00:00",
      "jd_score": 8,
      "req": "R-593707",
+     "status": "screened",
+     "via": "jd"
+    },
+    "R-593710": {
+     "first_seen": "2026-12-21T15:35:53+00:00",
+     "jd_score": 8,
+     "req": "R-593710",
      "status": "screened",
      "via": "jd"
     },
