@@ -133896,10 +133896,24 @@
      "req": "R-593679",
      "status": "filtered"
     },
+    "R-593704": {
+     "first_seen": "2026-12-21T15:25:53+00:00",
+     "jd_score": 8,
+     "req": "R-593704",
+     "status": "screened",
+     "via": "jd"
+    },
     "R-593707": {
      "first_seen": "2026-12-21T15:15:53+00:00",
      "jd_score": 8,
      "req": "R-593707",
+     "status": "screened",
+     "via": "jd"
+    },
+    "R-593714": {
+     "first_seen": "2026-12-21T15:25:53+00:00",
+     "jd_score": 8,
+     "req": "R-593714",
      "status": "screened",
      "via": "jd"
     },
