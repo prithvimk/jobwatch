@@ -98317,6 +98317,11 @@
      "req": "REQ5502",
      "status": "filtered"
     },
+    "8498051": {
+     "first_seen": "2026-12-21T18:35:53+00:00",
+     "req": "REQ5489",
+     "status": "filtered"
+    },
     "8499496": {
      "first_seen": "2026-12-18T15:12:37+00:00",
      "req": "SRC675",
@@ -128716,6 +128721,12 @@
      "first_seen": "2026-11-21T16:10:33+00:00",
      "req": "REF082829W",
      "status": "baseline"
+    },
+    "REF082988W": {
+     "first_seen": "2026-12-21T18:35:53+00:00",
+     "jd_score": 0,
+     "req": "REF082988W",
+     "status": "filtered"
     },
     "REF083019W": {
      "first_seen": "2026-11-21T16:10:33+00:00",
