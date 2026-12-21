@@ -155,7 +155,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 488,
+  "fails": 489,
   "ok": false
  },
  "HSBC": {
@@ -206,7 +206,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 488,
+  "fails": 489,
   "ok": false
  },
  "MSD": {
@@ -295,9 +295,9 @@
  },
  "Principal": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 488,
+  "fails": 489,
   "ok": false
  },
  "Qualcomm": {
@@ -312,7 +312,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 440,
+  "fails": 441,
   "ok": false
  },
  "Roche": {
