@@ -28114,6 +28114,11 @@
      "req": "JR-0000124687",
      "status": "screened"
     },
+    "JR-0000124703": {
+     "first_seen": "2026-12-22T08:05:53+00:00",
+     "req": "JR-0000124703",
+     "status": "screened"
+    },
     "JR-0000124719": {
      "first_seen": "2026-11-21T16:10:33+00:00",
      "req": "JR-0000124719",
@@ -41199,6 +41204,12 @@
      "first_seen": "2026-12-22T07:35:53+00:00",
      "jd_score": 3,
      "req": "261015066",
+     "status": "filtered"
+    },
+    "261015069": {
+     "first_seen": "2026-12-22T08:05:53+00:00",
+     "jd_score": 3,
+     "req": "261015069",
      "status": "filtered"
     },
     "261015074": {
@@ -62353,6 +62364,13 @@
      "req": "R5061740",
      "status": "filtered"
     },
+    "R5061763": {
+     "first_seen": "2026-12-22T08:05:53+00:00",
+     "jd_score": 5,
+     "req": "R5061763",
+     "status": "screened",
+     "via": "jd"
+    },
     "R5061766-1": {
      "first_seen": "2026-12-14T10:12:36+00:00",
      "jd_score": 0,
@@ -73554,6 +73572,12 @@
      "first_seen": "2026-11-27T15:42:36+00:00",
      "jd_score": 0,
      "req": "210776310",
+     "status": "filtered"
+    },
+    "210776624": {
+     "first_seen": "2026-12-22T08:05:53+00:00",
+     "jd_score": 0,
+     "req": "210776624",
      "status": "filtered"
     },
     "210776625": {
@@ -117963,6 +117987,12 @@
      "jd_score": 0,
      "req": "R-802557",
      "status": "filtered"
+    },
+    "R-802580": {
+     "first_seen": "2026-12-22T08:05:53+00:00",
+     "jd_score": 0,
+     "req": "R-802580",
+     "status": "filtered"
     }
    }
   },
@@ -122537,6 +122567,11 @@
     },
     "8461461": {
      "first_seen": "2026-12-08T22:12:39+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8462861": {
+     "first_seen": "2026-12-22T08:05:53+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
@@ -130257,6 +130292,11 @@
      "req": "REF091543W",
      "status": "screened",
      "via": "jd"
+    },
+    "REF091566W": {
+     "first_seen": "2026-12-22T08:05:53+00:00",
+     "req": "REF091566W",
+     "status": "filtered"
     },
     "REF091567W": {
      "first_seen": "2026-12-16T10:52:37+00:00",
