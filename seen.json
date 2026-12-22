@@ -17362,6 +17362,12 @@
      "req": "10631905",
      "status": "filtered"
     },
+    "10631906": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 2,
+     "req": "10631906",
+     "status": "filtered"
+    },
     "10632018": {
      "first_seen": "2026-12-17T18:07:37+00:00",
      "jd_score": 0,
@@ -19660,6 +19666,12 @@
     "26018276": {
      "first_seen": "2026-12-17T06:32:37+00:00",
      "req": "26018276",
+     "status": "filtered"
+    },
+    "26018277": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 1,
+     "req": "26018277",
      "status": "filtered"
     },
     "26018308": {
@@ -58407,6 +58419,12 @@
      "req": "Gurgaon Office",
      "status": "filtered"
     },
+    "J74044": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 0,
+     "req": "FIL Bengaluru Office",
+     "status": "filtered"
+    },
     "J74097": {
      "first_seen": "2026-12-21T13:15:54+00:00",
      "req": "Gurgaon Office",
@@ -72631,6 +72649,12 @@
      "req": "JR0290225",
      "status": "filtered"
     },
+    "JR0290275": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 0,
+     "req": "JR0290275",
+     "status": "filtered"
+    },
     "JR0290287-1": {
      "first_seen": "2026-12-18T15:22:39+00:00",
      "jd_score": 0,
@@ -76931,6 +76955,12 @@
      "req": "210816227",
      "status": "filtered"
     },
+    "210816262": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 0,
+     "req": "210816262",
+     "status": "filtered"
+    },
     "210816283": {
      "first_seen": "2026-12-19T07:17:38+00:00",
      "req": "210816283",
@@ -77276,6 +77306,12 @@
      "first_seen": "2026-12-21T06:04:49+00:00",
      "jd_score": 3,
      "req": "210818258",
+     "status": "filtered"
+    },
+    "210818281": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 0,
+     "req": "210818281",
      "status": "filtered"
     },
     "210818649": {
@@ -94201,6 +94237,11 @@
     "1460580500": {
      "first_seen": "2026-12-22T05:05:53+00:00",
      "jd_score": 0,
+     "status": "filtered"
+    },
+    "1460589200": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 1,
      "status": "filtered"
     }
    }
@@ -131996,10 +132037,22 @@
      "req": "R-2728546",
      "status": "filtered"
     },
+    "R-2728548": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 2,
+     "req": "R-2728548",
+     "status": "filtered"
+    },
     "R-2728550": {
      "first_seen": "2026-12-09T08:52:37+00:00",
      "jd_score": 2,
      "req": "R-2728550",
+     "status": "filtered"
+    },
+    "R-2728551": {
+     "first_seen": "2026-12-22T07:45:54+00:00",
+     "jd_score": 2,
+     "req": "R-2728551",
      "status": "filtered"
     },
     "R-2728553": {
