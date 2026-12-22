@@ -57468,6 +57468,12 @@
      "req": "R0461294",
      "status": "filtered"
     },
+    "R0461298": {
+     "first_seen": "2026-12-22T12:35:53+00:00",
+     "jd_score": 0,
+     "req": "R0461298",
+     "status": "filtered"
+    },
     "R0461389": {
      "first_seen": "2026-12-17T07:22:37+00:00",
      "req": "R0461389",
@@ -110360,6 +110366,12 @@
      "req": "333111",
      "status": "filtered"
     },
+    "333144-1": {
+     "first_seen": "2026-12-22T12:35:53+00:00",
+     "jd_score": 0,
+     "req": "333144",
+     "status": "filtered"
+    },
     "333149-1": {
      "first_seen": "2026-12-07T11:22:37+00:00",
      "jd_score": 0,
@@ -125268,6 +125280,12 @@
      "first_seen": "2026-12-22T11:55:53+00:00",
      "jd_score": 0,
      "req": "REF2449Q",
+     "status": "filtered"
+    },
+    "6000000001668895": {
+     "first_seen": "2026-12-22T12:35:53+00:00",
+     "jd_score": 0,
+     "req": "REF3111X",
      "status": "filtered"
     }
    }
