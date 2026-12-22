@@ -100875,6 +100875,12 @@
      "req": "R0139730",
      "status": "filtered"
     },
+    "R0139731": {
+     "first_seen": "2026-12-22T18:05:53+00:00",
+     "jd_score": 0,
+     "req": "R0139731",
+     "status": "filtered"
+    },
     "R0139835": {
      "first_seen": "2026-12-22T09:25:53+00:00",
      "jd_score": 0,
