@@ -17820,6 +17820,12 @@
      "req": "10634955",
      "status": "filtered"
     },
+    "10634968": {
+     "first_seen": "2026-12-22T04:15:54+00:00",
+     "jd_score": 0,
+     "req": "10634968",
+     "status": "filtered"
+    },
     "3104755": {
      "first_seen": "2026-11-21T17:06:02+00:00",
      "req": "3104755",
@@ -41299,6 +41305,12 @@
      "first_seen": "2026-12-21T10:24:49+00:00",
      "req": "261017597",
      "status": "filtered"
+    },
+    "261017787": {
+     "alerted_at": "2026-12-22T04:21:14+00:00",
+     "first_seen": "2026-12-22T04:15:54+00:00",
+     "req": "261017787",
+     "status": "alerted"
     },
     "261017833": {
      "first_seen": "2026-12-21T04:24:49+00:00",
@@ -72345,6 +72357,12 @@
      "req": "JR0290123",
      "status": "filtered"
     },
+    "JR0290143": {
+     "first_seen": "2026-12-22T04:15:54+00:00",
+     "jd_score": 0,
+     "req": "JR0290143",
+     "status": "filtered"
+    },
     "JR0290144": {
      "first_seen": "2026-12-22T04:05:53+00:00",
      "jd_score": 0,
@@ -92293,6 +92311,13 @@
      "jd_score": 3,
      "req": "R-99144",
      "status": "filtered"
+    },
+    "R-99192": {
+     "first_seen": "2026-12-22T04:15:54+00:00",
+     "jd_score": 6,
+     "req": "R-99192",
+     "status": "screened",
+     "via": "jd"
     }
    }
   },
@@ -100822,6 +100847,11 @@
     "8960110002": {
      "first_seen": "2026-12-03T13:52:37+00:00",
      "req": "Intl Trade Support Analyst _6158",
+     "status": "filtered"
+    },
+    "8962015002": {
+     "first_seen": "2026-12-22T04:15:54+00:00",
+     "req": "Proprietary Research Senior Data Engineer_6117",
      "status": "filtered"
     },
     "8968707002": {
@@ -126404,6 +126434,11 @@
      "first_seen": "2026-12-16T06:07:36+00:00",
      "req": "221148",
      "status": "screened"
+    },
+    "221150": {
+     "first_seen": "2026-12-22T04:15:54+00:00",
+     "req": "221150",
+     "status": "filtered"
     },
     "221159": {
      "first_seen": "2026-12-14T15:52:37+00:00",
