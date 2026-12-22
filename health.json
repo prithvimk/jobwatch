@@ -155,7 +155,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 643,
+  "fails": 644,
   "ok": false
  },
  "HSBC": {
@@ -206,7 +206,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 643,
+  "fails": 644,
   "ok": false
  },
  "MSD": {
@@ -254,10 +254,8 @@
   "ok": true
  },
  "Netomi": {
-  "error": "HTTPError: HTTP Error 500: Internal Server Error",
-  "failing_since": "2026-12-22T14:05:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nike": {
   "fails": 0,
@@ -299,7 +297,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 643,
+  "fails": 644,
   "ok": false
  },
  "Qualcomm": {
@@ -314,7 +312,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 595,
+  "fails": 596,
   "ok": false
  },
  "Roche": {
