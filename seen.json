@@ -125497,6 +125497,11 @@
      "req": "See Opening ID",
      "status": "filtered"
     },
+    "8470904": {
+     "first_seen": "2026-12-23T16:45:53+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
     "8470912": {
      "first_seen": "2026-12-16T22:02:37+00:00",
      "req": "See Opening ID",
@@ -127433,6 +127438,11 @@
     "6000000001672595": {
      "first_seen": "2026-12-23T16:25:53+00:00",
      "req": "REF2412B",
+     "status": "filtered"
+    },
+    "6000000001672618": {
+     "first_seen": "2026-12-23T16:45:53+00:00",
+     "req": "REF3069H",
      "status": "filtered"
     }
    }
