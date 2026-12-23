@@ -74227,6 +74227,12 @@
      "req": "JR0290349",
      "status": "filtered"
     },
+    "JR0290378": {
+     "first_seen": "2026-12-23T15:25:53+00:00",
+     "jd_score": 0,
+     "req": "JR0290378",
+     "status": "filtered"
+    },
     "JR0290379": {
      "first_seen": "2026-12-23T06:25:54+00:00",
      "jd_score": 0,
@@ -125613,6 +125619,11 @@
     },
     "8501360": {
      "first_seen": "2026-12-18T17:52:39+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8501492": {
+     "first_seen": "2026-12-23T15:25:53+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
