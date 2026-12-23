@@ -155,7 +155,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 799,
+  "fails": 800,
   "ok": false
  },
  "HSBC": {
@@ -206,7 +206,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 799,
+  "fails": 800,
   "ok": false
  },
  "MSD": {
@@ -214,8 +214,10 @@
   "ok": true
  },
  "Maersk": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 520 from https://maersk.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-23T16:15:54+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Mastercard": {
   "fails": 0,
@@ -297,7 +299,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 799,
+  "fails": 800,
   "ok": false
  },
  "Qualcomm": {
@@ -312,7 +314,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 751,
+  "fails": 752,
   "ok": false
  },
  "Roche": {
