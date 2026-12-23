@@ -586,6 +586,11 @@
      "req": "R173681",
      "status": "filtered"
     },
+    "R173683": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "req": "R173683",
+     "status": "filtered"
+    },
     "R173685": {
      "first_seen": "2026-11-24T08:32:37+00:00",
      "req": "R173685",
@@ -25908,6 +25913,12 @@
      "req": "84592",
      "status": "filtered"
     },
+    "84630": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "jd_score": 0,
+     "req": "84630",
+     "status": "filtered"
+    },
     "84645": {
      "first_seen": "2026-12-16T12:52:37+00:00",
      "req": "84645",
@@ -35277,6 +35288,12 @@
      "first_seen": "2026-12-21T10:35:54+00:00",
      "jd_score": 0,
      "req": "2034076",
+     "status": "filtered"
+    },
+    "2034200": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "jd_score": 0,
+     "req": "2034200",
      "status": "filtered"
     },
     "2034217": {
@@ -59270,6 +59287,12 @@
      "first_seen": "2026-11-26T07:47:37+00:00",
      "req": "Gurgaon Office",
      "status": "baseline"
+    },
+    "J71301-1": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "jd_score": 0,
+     "req": "FIL Bengaluru Office",
+     "status": "filtered"
     },
     "J71419-1": {
      "first_seen": "2026-11-26T07:47:37+00:00",
@@ -91800,6 +91823,12 @@
     "REQ-059555": {
      "first_seen": "2026-12-18T08:32:36+00:00",
      "req": "REQ-059555",
+     "status": "filtered"
+    },
+    "REQ-059566-1": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "jd_score": 0,
+     "req": "REQ-059566",
      "status": "filtered"
     }
    }
@@ -126425,6 +126454,12 @@
      "req": "REF2228W",
      "status": "alerted",
      "via": "jd"
+    },
+    "6000000001671368": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "jd_score": 0,
+     "req": "REF3118Q",
+     "status": "filtered"
     }
    }
   },
@@ -130263,6 +130298,22 @@
      "first_seen": "2026-12-07T02:32:38+00:00",
      "jd_score": 0,
      "req": "344178BR",
+     "status": "filtered"
+    },
+    "351731": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "jd_score": 0,
+     "req": "344262BR",
+     "status": "filtered"
+    },
+    "351732": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "status": "filtered"
+    },
+    "351733": {
+     "first_seen": "2026-12-23T07:35:53+00:00",
+     "jd_score": 0,
+     "req": "344401BR",
      "status": "filtered"
     },
     "351744": {

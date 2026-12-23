@@ -46,7 +46,7 @@
  "Barclays": {
   "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://barclays.wd3.myworkdayjobs.com",
   "failing_since": "2026-12-23T07:25:54+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "BlackRock": {
@@ -60,7 +60,7 @@
  "Bristol Myers Squibb": {
   "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
   "failing_since": "2026-12-23T07:25:54+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Capital One": {
@@ -76,8 +76,10 @@
   "ok": true
  },
  "Citi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://citi.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-23T07:35:53+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Cloudflare": {
   "fails": 0,
@@ -128,20 +130,16 @@
   "ok": true
  },
  "GE HealthCare": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://gehc.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:25:54+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "GE Vernova": {
   "fails": 0,
   "ok": true
  },
  "GSK": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://gsk.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:25:54+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Glance": {
   "fails": 0,
@@ -161,9 +159,9 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 747,
+  "fails": 748,
   "ok": false
  },
  "HSBC": {
@@ -199,37 +197,45 @@
   "ok": true
  },
  "Johnson & Johnson": {
-  "fails": 0,
-  "ok": true
- },
- "LSEG": {
-  "fails": 0,
-  "ok": true
- },
- "Lowe's": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://lowes.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:25:54+00:00",
+  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://jj.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-23T07:35:53+00:00",
   "fails": 1,
   "ok": false
  },
+ "LSEG": {
+  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://lseg.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-23T07:35:53+00:00",
+  "fails": 1,
+  "ok": false
+ },
+ "Lowe's": {
+  "fails": 0,
+  "ok": true
+ },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 747,
+  "fails": 748,
   "ok": false
  },
  "MSD": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://msd.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-23T07:35:53+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Maersk": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://maersk.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-23T07:35:53+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Mastercard": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://mastercard.wd1.myworkdayjobs.com",
+  "failing_since": "2026-12-23T07:35:53+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Meesho": {
   "fails": 0,
@@ -280,8 +286,10 @@
   "ok": true
  },
  "Novartis": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://novartis.wd3.myworkdayjobs.com",
+  "failing_since": "2026-12-23T07:35:53+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Okta": {
   "fails": 0,
@@ -292,10 +300,8 @@
   "ok": true
  },
  "PayPal": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://paypal.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:25:54+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Pfizer": {
   "fails": 0,
@@ -309,7 +315,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 747,
+  "fails": 748,
   "ok": false
  },
  "Qualcomm": {
@@ -324,7 +330,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 699,
+  "fails": 700,
   "ok": false
  },
  "Roche": {
@@ -344,10 +350,8 @@
   "ok": true
  },
  "Sanofi": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://sanofi.wd3.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:25:54+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Sarvam": {
   "fails": 0,
@@ -390,10 +394,8 @@
   "ok": true
  },
  "Target": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://target.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:25:54+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Teradata": {
   "fails": 0,
