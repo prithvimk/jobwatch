@@ -18143,6 +18143,11 @@
      "req": "10636041",
      "status": "filtered"
     },
+    "10636314": {
+     "first_seen": "2026-12-23T04:55:53+00:00",
+     "req": "10636314",
+     "status": "screened"
+    },
     "3104755": {
      "first_seen": "2026-11-21T17:06:02+00:00",
      "req": "3104755",
@@ -107048,6 +107053,11 @@
      "jd_score": 2,
      "req": "3101399",
      "status": "filtered"
+    },
+    "446722928379": {
+     "first_seen": "2026-12-23T04:55:53+00:00",
+     "req": "3101287",
+     "status": "filtered"
     }
    }
   },
@@ -122955,6 +122965,11 @@
     },
     "8348332": {
      "first_seen": "2026-12-15T12:52:37+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8348606": {
+     "first_seen": "2026-12-23T04:55:53+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
