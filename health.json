@@ -40,10 +40,8 @@
   "ok": true
  },
  "Bank of America": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://ghr.wd1.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:55:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Barclays": {
   "fails": 0,
@@ -74,10 +72,8 @@
   "ok": true
  },
  "Citi": {
-  "error": "WorkdayError: HTTP 429 Cloudflare bot challenge from https://citi.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-23T07:55:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Cloudflare": {
   "fails": 0,
@@ -157,9 +153,9 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 750,
+  "fails": 751,
   "ok": false
  },
  "HSBC": {
@@ -210,7 +206,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 750,
+  "fails": 751,
   "ok": false
  },
  "MSD": {
@@ -299,9 +295,9 @@
  },
  "Principal": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 750,
+  "fails": 751,
   "ok": false
  },
  "Qualcomm": {
@@ -316,7 +312,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 702,
+  "fails": 703,
   "ok": false
  },
  "Roche": {
