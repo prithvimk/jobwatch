@@ -40,16 +40,12 @@
   "ok": true
  },
  "Bank of America": {
-  "error": "DNSError: curl: (6) Could not resolve host: ghr.wd1.myworkdayjobs.com (DNS server returned general failure).",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Barclays": {
-  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "BlackRock": {
   "fails": 0,
@@ -104,10 +100,8 @@
   "ok": true
  },
  "Eightfold AI": {
-  "error": "Timeout: curl: (28) Resolving timed out after 10000 milliseconds.",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Eli Lilly": {
   "fails": 0,
@@ -150,10 +144,8 @@
   "ok": true
  },
  "Goldman Sachs": {
-  "error": "Timeout: curl: (28) Resolving timed out after 10000 milliseconds.",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Groww": {
   "fails": 0,
@@ -161,9 +153,9 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Resolving timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 833,
+  "fails": 834,
   "ok": false
  },
  "HSBC": {
@@ -212,9 +204,9 @@
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 833,
+  "fails": 834,
   "ok": false
  },
  "MSD": {
@@ -230,10 +222,8 @@
   "ok": true
  },
  "Meesho": {
-  "error": "DNSError: curl: (6) Could not resolve host: api.lever.co (DNS server returned general failure).",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Microsoft": {
   "fails": 0,
@@ -248,10 +238,8 @@
   "ok": true
  },
  "Moody's": {
-  "error": "DNSError: curl: (6) Could not resolve host: careers.moodys.com (DNS server returned general failure).",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Morgan Stanley": {
   "fails": 0,
@@ -309,7 +297,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 833,
+  "fails": 834,
   "ok": false
  },
  "Qualcomm": {
@@ -324,7 +312,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 785,
+  "fails": 786,
   "ok": false
  },
  "Roche": {
@@ -332,10 +320,8 @@
   "ok": true
  },
  "Rubrik": {
-  "error": "Timeout: curl: (28) Resolving timed out after 10000 milliseconds.",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "S&P Global": {
   "fails": 0,
@@ -410,10 +396,8 @@
   "ok": true
  },
  "Visa": {
-  "error": "DNSError: curl: (6) Could not resolve host: visa.wd5.myworkdayjobs.com (DNS server returned general failure).",
-  "failing_since": "2026-12-23T21:45:53+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Walmart Global Tech": {
   "fails": 0,
