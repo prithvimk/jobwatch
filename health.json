@@ -144,8 +144,10 @@
   "ok": true
  },
  "Goldman Sachs": {
-  "fails": 0,
-  "ok": true
+  "error": "HTTPError: HTTP Error 504: ",
+  "failing_since": "2026-12-24T11:40:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Groww": {
   "fails": 0,
@@ -155,7 +157,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 915,
+  "fails": 916,
   "ok": false
  },
  "HSBC": {
@@ -190,7 +192,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-24T03:05:54+00:00",
-  "fails": 51,
+  "fails": 52,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -207,9 +209,9 @@
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 915,
+  "fails": 916,
   "ok": false
  },
  "MSD": {
@@ -300,7 +302,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 915,
+  "fails": 916,
   "ok": false
  },
  "Qualcomm": {
@@ -315,7 +317,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 867,
+  "fails": 868,
   "ok": false
  },
  "Roche": {
