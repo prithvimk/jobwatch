@@ -507,3 +507,10 @@ def test_dropped_connection_never_marks_a_role_closed(monkeypatch):
     monkeypatch.setattr(sources, "detail_hooks", lambda kind: (dropped, dropped))
     entry = {"board": "Acme", "id": "1", "title": "ML Engineer", "url": "u", "apply_url": "a"}
     assert outcomes.role_open(None, entry, "workday")[0] is None
+
+
+def test_workday_inc_dotted_location_codes():
+    """Workday's own board writes IND.BLR.Home Office, not IND-BLR."""
+    pf = Prefilter.load()
+    assert pf.location_ok("IND.BLR.Home Office") and pf.location_ok("IND.Pune")
+    assert not pf.location_ok("IND.DEL.Home Office") and pf.india.search("IND.DEL.Home Office")

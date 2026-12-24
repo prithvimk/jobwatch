@@ -30,6 +30,7 @@ summary:
   - Razorpay
   - Okta
   - Stripe
+  - OpenAI
   adapter:
   - JPMC
   - Goldman Sachs
@@ -80,6 +81,10 @@ summary:
   - Johnson & Johnson
   - Roche
   - American Express
+  - Workday
+  - HPE
+  - Thomson Reuters
+  - HP
   custom-json:
   - Amazon
   - Eightfold AI
@@ -1735,3 +1740,95 @@ boards:
   - GET https://careers.americanexpress.com/en/sites/CX_1/jobs -> 200 https://careers.americanexpress.com/en/sites/CX_1/jobs
   - confirmed oracle ('egug.fa.us2.oraclecloud.com', 'CX_1')
   - probed 2026-11-30
+- name: Workday
+  careers_url: https://www.workday.com/en-us/company/careers/open-positions.html
+  note: Added 2026-12-24. Workday Inc's own board. Pune
+  ats: workday
+  effort: adapter
+  locator:
+  - workday
+  - wd5
+  - Workday
+  endpoint: https://workday.wd5.myworkdayjobs.com/wday/cxs/workday/Workday/jobs
+  total: 350
+  india: 15
+  india_facet:
+    param: Location_Country
+    id: c4f78be1a8f14da0ab49ce1162348a5e
+  evidence:
+  - from seed hints
+  - GET https://www.workday.com/en-us/company/careers/open-positions.html -> 200 https://workday.wd5.myworkdayjobs.com/Workday
+  - confirmed workday ('workday', 'wd5', 'Workday')
+  - probed 2026-12-24
+- name: HPE
+  careers_url: https://careers.hpe.com/us/en
+  note: Added 2026-12-24. Hewlett Packard Enterprise, not HP Inc. Mostly Bengaluru
+  ats: workday
+  effort: adapter
+  locator:
+  - hpe
+  - wd5
+  - Jobsathpe
+  endpoint: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/Jobsathpe/jobs
+  total: 1679
+  india: unknown
+  evidence:
+  - from seed hints
+  - GET https://careers.hpe.com/us/en -> 200 https://careers.hpe.com/us/en
+  - confirmed workday ('hpe', 'wd5', 'Jobsathpe')
+  - probed 2026-12-24
+- name: Thomson Reuters
+  careers_url: https://careers.thomsonreuters.com/us/en
+  note: Added 2026-12-24
+  ats: workday
+  effort: adapter
+  locator:
+  - thomsonreuters
+  - wd5
+  - External_Career_Site
+  endpoint: https://thomsonreuters.wd5.myworkdayjobs.com/wday/cxs/thomsonreuters/External_Career_Site/jobs
+  total: 618
+  india: 30
+  india_facet:
+    param: Location_Country
+    id: c4f78be1a8f14da0ab49ce1162348a5e
+  evidence:
+  - from seed hints
+  - GET https://careers.thomsonreuters.com/us/en -> 200 https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site
+  - confirmed workday ('thomsonreuters', 'wd5', 'External_Career_Site')
+  - probed 2026-12-24
+- name: HP
+  careers_url: https://apply.hp.com/careers
+  note: Added 2026-12-24. HP Inc, not HPE
+  ats: workday
+  effort: adapter
+  locator:
+  - hp
+  - wd5
+  - ExternalCareerSite
+  endpoint: https://hp.wd5.myworkdayjobs.com/wday/cxs/hp/ExternalCareerSite/jobs
+  total: 831
+  india: 79
+  india_facet:
+    param: Location_Country
+    id: c4f78be1a8f14da0ab49ce1162348a5e
+  evidence:
+  - from seed hints
+  - GET https://apply.hp.com/careers -> 200 https://apply.hp.com/careers
+  - confirmed workday ('hp', 'wd5', 'ExternalCareerSite')
+  - probed 2026-12-24
+- name: OpenAI
+  careers_url: https://openai.com/careers/search/
+  note: Added 2026-12-24
+  ats: ashby
+  effort: easy
+  locator:
+  - openai
+  endpoint: https://api.ashbyhq.com/posting-api/job-board/openai
+  total: 885
+  india: 11
+  evidence:
+  - from seed hints
+  - GET https://openai.com/careers/search/ -> 200 https://openai.com/careers/search/
+  - confirmed ashby ('openai',)
+  - probed 2026-12-24
