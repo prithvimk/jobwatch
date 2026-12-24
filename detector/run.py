@@ -139,9 +139,18 @@ def live(c: requests.Session, url: str) -> tuple[bool, str]:
     return True, "ok"
 
 
+# A board this well populated that suddenly lists nothing has moved or broken, so it is reported as failing
+# (Atlassian's feed emptied with the iCIMS outage and ServiceNow left SmartRecruiters, both read as healthy).
+EMPTY_SUSPECT = 20
+
+# curl_cffi exception names for a request that got no HTTP answer (iCIMS was down from 2026-12-17 for days).
+NO_ANSWER = re.compile(r"\b(Timeout|ConnectTimeout|ReadTimeout|ConnectionError|DNSError|SSLError|CertificateVerifyError)\b")
+
+
 def blocked(why: str) -> bool:
-    """A bot challenge says nothing about the posting, so it never counts as a failed try."""
-    return "Cloudflare bot challenge" in why
+    """A bot challenge, a site that never answers (timeout, DNS, TLS) or an outage page says nothing about
+    the posting, so it never counts as a failed try. An HTTP error status still counts."""
+    return "Cloudflare bot challenge" in why or "outage page" in why or bool(NO_ANSWER.search(why))
 
 
 def liveness(c: requests.Session, job: Job) -> tuple[bool, str]:
@@ -262,6 +271,8 @@ def run(names: list[str] | None, dry_run: bool, screen_roles: bool | None = None
             attempted += 1
             try:
                 jobs = FETCHERS[kind(b)](c, b, skip=skip, location_ok=pf.location_ok, full=full)
+                if not jobs and len(known) >= EMPTY_SUSPECT:
+                    raise RuntimeError(f"list is empty, but {len(known)} postings were seen before")
             except Exception as e:
                 h.update(ok=False, error=f"{type(e).__name__}: {brief(e)[:150]}", fails=h.get("fails", 0) + 1)
                 h.setdefault("failing_since", ts)

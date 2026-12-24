@@ -67,3 +67,10 @@ def test_closed_posting_has_no_detail():
     [j] = oracle.fetch(c, BOARD)
     with pytest.raises(oracle.OracleError):
         oracle.enrich(c, j)
+
+
+def test_outage_page_is_named():
+    page = "<html><head><title>Unplanned Outage</title></head><body>temporarily unavailable</body></html>"
+    c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, html=page)))
+    with pytest.raises(oracle.OracleError, match="outage page"):
+        oracle.fetch(c, BOARD)

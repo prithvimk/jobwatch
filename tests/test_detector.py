@@ -180,6 +180,37 @@ def test_bot_challenge_never_marks_a_posting_dead(env):
     runmod.run(None, dry_run=False)
     assert len(pushed) == 1
 
+
+@pytest.mark.parametrize("why", ["apply Timeout", "JD DNSError", "detail API OracleError: Oracle outage page (x)"])
+def test_an_outage_never_marks_a_posting_dead(env, why):
+    tmp, postings, pushed, live = env
+    runmod.run(None, dry_run=False)
+    live.update(ok=False, why=why)
+    postings.append(Job("Acme", "6", "ML Engineer", ["Pune, India"], "u", "a", None))
+    for _ in range(5):
+        runmod.run(None, dry_run=False)
+    assert seen(tmp)["6"]["status"] == "pending" and "tries" not in seen(tmp)["6"]
+    live.update(ok=True)
+    runmod.run(None, dry_run=False)
+    assert len(pushed) == 1
+
+
+def test_a_busy_board_gone_empty_is_failing_not_healthy(env):
+    tmp, postings, pushed, live = env
+    many = [Job("Acme", f"m{i}", "Accountant", ["Pune, India"], "u", "a", None) for i in range(runmod.EMPTY_SUSPECT)]
+    postings.extend(many)
+    runmod.run(None, dry_run=False)
+    postings.clear()
+    runmod.run(None, dry_run=False)
+    h = json.loads((tmp / "health.json").read_text(encoding="utf-8"))["Acme"]
+    assert not h["ok"] and "list is empty" in h["error"]
+
+
+def test_an_answered_error_still_counts():
+    assert not runmod.blocked("apply HTTP 504") and not runmod.blocked("JD HTTP 404")
+    assert not runmod.blocked("detail API has no such open posting")
+
+
 def test_dry_run_writes_nothing(env):
     tmp, *_ = env
     runmod.run(None, dry_run=True)

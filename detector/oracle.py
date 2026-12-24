@@ -25,10 +25,17 @@ class OracleError(RuntimeError):
     pass
 
 
+def _json(r: requests.Response) -> dict:
+    """During an outage Oracle answers every URL with an HTML page and a 302 that has no Location."""
+    r.raise_for_status()
+    if "outage</title>" in r.text[:2000].lower():
+        raise OracleError("Oracle outage page (service temporarily unavailable)")
+    return r.json()
+
+
 def _get(c: requests.Session, url: str, finder: str, expand: str) -> dict:
     r = c.get(url, params={"onlyData": "true", "expand": expand, "finder": finder})
-    r.raise_for_status()
-    return r.json()
+    return _json(r)
 
 
 def country_id(c: requests.Session, host: str, site: str, country: str = "India") -> int:
@@ -69,8 +76,7 @@ def fetch(c: requests.Session, board: dict, **_) -> list[Job]:
 def enrich(c: requests.Session, job: Job) -> None:
     """Exact posting time and closing date. Raises if the posting is closed or unknown."""
     r = c.get(job.check_urls[0])
-    r.raise_for_status()
-    items = r.json().get("items") or []
+    items = _json(r).get("items") or []
     if not items:
         raise OracleError("detail API has no such open posting")
     d = items[0]
