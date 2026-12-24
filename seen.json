@@ -66892,6 +66892,11 @@
      "first_seen": "2026-12-21T05:34:49+00:00",
      "req": "1221",
      "status": "filtered"
+    },
+    "4766971005": {
+     "first_seen": "2026-12-24T06:45:54+00:00",
+     "req": "1232",
+     "status": "filtered"
     }
    }
   },
@@ -74587,6 +74592,12 @@
      "first_seen": "2026-12-23T04:35:53+00:00",
      "jd_score": 0,
      "req": "JR0290349",
+     "status": "filtered"
+    },
+    "JR0290353": {
+     "first_seen": "2026-12-24T06:45:54+00:00",
+     "jd_score": 0,
+     "req": "JR0290353",
      "status": "filtered"
     },
     "JR0290378": {
@@ -82689,6 +82700,12 @@
      "req": "R0125897",
      "status": "filtered"
     },
+    "R0125914": {
+     "first_seen": "2026-12-24T06:45:54+00:00",
+     "jd_score": 0,
+     "req": "R0125914",
+     "status": "filtered"
+    },
     "R0125963": {
      "first_seen": "2026-12-18T17:52:39+00:00",
      "req": "R0125963",
@@ -90615,6 +90632,12 @@
      "req": "200071363",
      "status": "filtered"
     },
+    "1970393557139048": {
+     "first_seen": "2026-12-24T06:45:54+00:00",
+     "jd_score": 0,
+     "req": "200071445",
+     "status": "filtered"
+    },
     "1970393557139080": {
      "first_seen": "2026-12-23T09:55:54+00:00",
      "jd_score": 0,
@@ -91914,6 +91937,12 @@
      "first_seen": "2026-12-10T11:22:37+00:00",
      "jd_score": 0,
      "req": "JR047176",
+     "status": "filtered"
+    },
+    "JR047177-1": {
+     "first_seen": "2026-12-24T06:45:54+00:00",
+     "jd_score": 0,
+     "req": "JR047177",
      "status": "filtered"
     },
     "JR047180": {
@@ -104199,6 +104228,11 @@
      "first_seen": "2026-12-16T21:22:37+00:00",
      "req": "2360",
      "status": "filtered"
+    },
+    "8996505002": {
+     "first_seen": "2026-12-24T06:45:54+00:00",
+     "req": "Application Support Engineer_6378",
+     "status": "filtered"
     }
    }
   },
@@ -114731,6 +114765,12 @@
     "R2884178": {
      "first_seen": "2026-12-23T05:45:53+00:00",
      "req": "R2884178",
+     "status": "filtered"
+    },
+    "R2884348": {
+     "first_seen": "2026-12-24T06:45:54+00:00",
+     "jd_score": 0,
+     "req": "R2884348",
      "status": "filtered"
     }
    }
