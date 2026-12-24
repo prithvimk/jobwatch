@@ -121205,6 +121205,12 @@
      "req": "R-801838",
      "status": "filtered"
     },
+    "R-801847": {
+     "first_seen": "2026-12-24T08:30:35+00:00",
+     "jd_score": 0,
+     "req": "R-801847",
+     "status": "filtered"
+    },
     "R-801872": {
      "first_seen": "2026-12-07T02:32:38+00:00",
      "jd_score": 0,
