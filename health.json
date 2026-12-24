@@ -153,9 +153,9 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 860,
+  "fails": 861,
   "ok": false
  },
  "HSBC": {
@@ -204,9 +204,9 @@
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 860,
+  "fails": 861,
   "ok": false
  },
  "MSD": {
@@ -297,7 +297,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 860,
+  "fails": 861,
   "ok": false
  },
  "Qualcomm": {
@@ -312,7 +312,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 812,
+  "fails": 813,
   "ok": false
  },
  "Roche": {
