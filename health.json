@@ -35,7 +35,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 100,
+  "fails": 101,
   "ok": false
  },
  "BNY": {
@@ -156,9 +156,9 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1029,
+  "fails": 1030,
   "ok": false
  },
  "HP": {
@@ -201,7 +201,7 @@
   "alerted": true,
   "error": "OracleError: Oracle outage page (service temporarily unavailable)",
   "failing_since": "2026-12-24T03:05:54+00:00",
-  "fails": 165,
+  "fails": 166,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -220,7 +220,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1029,
+  "fails": 1030,
   "ok": false
  },
  "MSD": {
@@ -315,7 +315,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1029,
+  "fails": 1030,
   "ok": false
  },
  "Qualcomm": {
@@ -330,7 +330,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 981,
+  "fails": 982,
   "ok": false
  },
  "Roche": {
@@ -361,7 +361,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 100,
+  "fails": 101,
   "ok": false
  },
  "Shell": {
