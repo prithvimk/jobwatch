@@ -4,9 +4,10 @@
   "ok": true
  },
  "Adobe": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "AlphaGrep": {
@@ -22,15 +23,17 @@
   "ok": true
  },
  "Amgen": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Apollo": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "AstraZeneca": {
@@ -41,7 +44,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 249,
+  "fails": 250,
   "ok": false
  },
  "BNY": {
@@ -49,34 +52,38 @@
   "ok": true
  },
  "Bank of America": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Barclays": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "BlackRock": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Blackstone": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Bristol Myers Squibb": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Capital One": {
@@ -88,15 +95,17 @@
   "ok": true
  },
  "Cisco": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Citi": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Cloudflare": {
@@ -120,9 +129,10 @@
   "ok": true
  },
  "Deutsche Bank": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Eightfold AI": {
@@ -142,9 +152,10 @@
   "ok": true
  },
  "Fidelity International": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Franklin Templeton": {
@@ -152,23 +163,24 @@
   "ok": true
  },
  "GE HealthCare": {
-  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "alerted": true,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "GE Vernova": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "GSK": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Glance": {
@@ -189,23 +201,23 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1178,
+  "fails": 1179,
   "ok": false
  },
  "HP": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "HPE": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "HSBC": {
@@ -225,9 +237,10 @@
   "ok": true
  },
  "Intel": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Intuit": {
@@ -235,61 +248,66 @@
   "ok": true
  },
  "Invesco": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "JPMC": {
   "alerted": true,
   "error": "OracleError: Oracle outage page (service temporarily unavailable)",
   "failing_since": "2026-12-24T03:05:54+00:00",
-  "fails": 314,
+  "fails": 315,
   "ok": false
  },
  "Johnson & Johnson": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "LSEG": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Lowe's": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1178,
+  "fails": 1179,
   "ok": false
  },
  "MSD": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Maersk": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Mastercard": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Meesho": {
@@ -313,21 +331,24 @@
   "ok": true
  },
  "Morgan Stanley": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Morningstar": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "NVIDIA": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Netomi": {
@@ -335,9 +356,10 @@
   "ok": true
  },
  "Nike": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Nomura": {
@@ -345,15 +367,17 @@
   "ok": true
  },
  "Northern Trust": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Novartis": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Okta": {
@@ -365,21 +389,24 @@
   "ok": true
  },
  "P&G": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "PayPal": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Pfizer": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Point72": {
@@ -390,7 +417,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1178,
+  "fails": 1179,
   "ok": false
  },
  "Qualcomm": {
@@ -405,14 +432,14 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 1130,
+  "fails": 1131,
   "ok": false
  },
  "Roche": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Rubrik": {
@@ -420,9 +447,10 @@
   "ok": true
  },
  "S&P Global": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Salesforce": {
@@ -430,9 +458,10 @@
   "ok": true
  },
  "Sanofi": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Sarvam": {
@@ -443,13 +472,14 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 249,
+  "fails": 250,
   "ok": false
  },
  "Shell": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Sigmoid": {
@@ -465,9 +495,10 @@
   "ok": true
  },
  "State Street": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Stripe": {
@@ -486,7 +517,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Teradata": {
@@ -497,7 +528,7 @@
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "Twilio": {
@@ -509,15 +540,17 @@
   "ok": true
  },
  "Vanguard": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Visa": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Walmart Global Tech": {
@@ -525,16 +558,17 @@
   "ok": true
  },
  "Wells Fargo": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Workday": {
   "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2026-12-26T07:00:36+00:00",
-  "fails": 3,
+  "fails": 4,
   "ok": false
  },
  "WorldQuant": {
