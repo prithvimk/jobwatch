@@ -20,11 +20,8 @@
   "ok": true
  },
  "Amgen": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Apollo": {
   "fails": 0,
@@ -38,7 +35,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 259,
+  "fails": 260,
   "ok": false
  },
  "BNY": {
@@ -46,29 +43,20 @@
   "ok": true
  },
  "Bank of America": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Barclays": {
   "fails": 0,
   "ok": true
  },
  "BlackRock": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Blackstone": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Bristol Myers Squibb": {
   "fails": 0,
@@ -170,7 +158,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1188,
+  "fails": 1189,
   "ok": false
  },
  "HP": {
@@ -198,28 +186,22 @@
   "ok": true
  },
  "Intel": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Intuit": {
   "fails": 0,
   "ok": true
  },
  "Invesco": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "JPMC": {
   "alerted": true,
   "error": "OracleError: Oracle outage page (service temporarily unavailable)",
   "failing_since": "2026-12-24T03:05:54+00:00",
-  "fails": 324,
+  "fails": 325,
   "ok": false
  },
  "Johnson & Johnson": {
@@ -238,7 +220,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1188,
+  "fails": 1189,
   "ok": false
  },
  "MSD": {
@@ -250,11 +232,8 @@
   "ok": true
  },
  "Mastercard": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Meesho": {
   "fails": 0,
@@ -293,22 +272,16 @@
   "ok": true
  },
  "Nike": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Nomura": {
   "fails": 0,
   "ok": true
  },
  "Northern Trust": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Novartis": {
   "fails": 0,
@@ -327,18 +300,12 @@
   "ok": true
  },
  "PayPal": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Pfizer": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Point72": {
   "fails": 0,
@@ -348,7 +315,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1188,
+  "fails": 1189,
   "ok": false
  },
  "Qualcomm": {
@@ -363,7 +330,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 1140,
+  "fails": 1141,
   "ok": false
  },
  "Roche": {
@@ -394,7 +361,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 259,
+  "fails": 260,
   "ok": false
  },
  "Shell": {
@@ -414,11 +381,8 @@
   "ok": true
  },
  "State Street": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Stripe": {
   "fails": 0,
@@ -465,11 +429,8 @@
   "ok": true
  },
  "Wells Fargo": {
-  "alerted": true,
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2026-12-26T07:10:37+00:00",
-  "fails": 12,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "Workday": {
   "fails": 0,
