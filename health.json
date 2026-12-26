@@ -35,7 +35,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 246,
+  "fails": 247,
   "ok": false
  },
  "BNY": {
@@ -59,8 +59,10 @@
   "ok": true
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -131,12 +133,16 @@
   "ok": true
  },
  "GE Vernova": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 502 from https://gevernova.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GSK": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://gsk.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Glance": {
   "fails": 0,
@@ -158,16 +164,20 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1175,
+  "fails": 1176,
   "ok": false
  },
  "HP": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "HPE": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "HSBC": {
   "fails": 0,
@@ -201,12 +211,14 @@
   "alerted": true,
   "error": "OracleError: Oracle outage page (service temporarily unavailable)",
   "failing_since": "2026-12-24T03:05:54+00:00",
-  "fails": 311,
+  "fails": 312,
   "ok": false
  },
  "Johnson & Johnson": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "LSEG": {
   "fails": 0,
@@ -218,14 +230,16 @@
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1175,
+  "fails": 1176,
   "ok": false
  },
  "MSD": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://msd.wd5.myworkdayjobs.com",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Maersk": {
   "fails": 0,
@@ -315,7 +329,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1175,
+  "fails": 1176,
   "ok": false
  },
  "Qualcomm": {
@@ -330,12 +344,14 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 1127,
+  "fails": 1128,
   "ok": false
  },
  "Roche": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Rubrik": {
   "fails": 0,
@@ -361,7 +377,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 246,
+  "fails": 247,
   "ok": false
  },
  "Shell": {
@@ -397,16 +413,20 @@
   "ok": true
  },
  "Target": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Teradata": {
   "fails": 0,
   "ok": true
  },
  "Thomson Reuters": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Twilio": {
   "fails": 0,
@@ -433,8 +453,10 @@
   "ok": true
  },
  "Workday": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2026-12-26T07:00:36+00:00",
+  "fails": 1,
+  "ok": false
  },
  "WorldQuant": {
   "fails": 0,
