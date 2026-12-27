@@ -86868,6 +86868,12 @@
      "req": "R431798",
      "status": "filtered"
     },
+    "R431874-1": {
+     "first_seen": "2026-12-27T05:10:37+00:00",
+     "jd_score": 0,
+     "req": "R431874",
+     "status": "filtered"
+    },
     "R431956-1": {
      "first_seen": "2026-12-17T13:07:36+00:00",
      "jd_score": 0,
