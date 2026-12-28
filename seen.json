@@ -146465,6 +146465,12 @@
      "req": "R-592779",
      "status": "filtered"
     },
+    "R-592842": {
+     "first_seen": "2026-12-28T17:40:48+00:00",
+     "jd_score": 0,
+     "req": "R-592842",
+     "status": "filtered"
+    },
     "R-592883": {
      "first_seen": "2026-12-21T10:55:53+00:00",
      "jd_score": 0,
