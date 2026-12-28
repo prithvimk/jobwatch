@@ -64770,11 +64770,23 @@
      "req": "R5062741",
      "status": "filtered"
     },
+    "R5062763-1": {
+     "first_seen": "2026-12-28T05:20:48+00:00",
+     "jd_score": 0,
+     "req": "R5062763",
+     "status": "filtered"
+    },
     "R5062871-1": {
      "first_seen": "2026-12-23T06:05:53+00:00",
      "jd_score": 0,
      "req": "R5062871",
      "status": "filtered"
+    },
+    "R5062872-2": {
+     "alerted_at": "2026-12-28T05:28:55+00:00",
+     "first_seen": "2026-12-28T05:20:48+00:00",
+     "req": "R5062872",
+     "status": "alerted"
     },
     "R5062910-1": {
      "first_seen": "2026-12-24T11:20:35+00:00",
@@ -93458,6 +93470,13 @@
      "status": "screened",
      "via": "jd"
     },
+    "1970393557141572": {
+     "first_seen": "2026-12-28T05:20:48+00:00",
+     "jd_score": 13,
+     "req": "200072022",
+     "status": "screened",
+     "via": "jd"
+    },
     "1970393557146556": {
      "first_seen": "2026-12-23T04:35:53+00:00",
      "jd_score": 6,
@@ -113620,6 +113639,11 @@
      "first_seen": "2026-11-27T06:22:37+00:00",
      "req": "3098206",
      "status": "baseline"
+    },
+    "446721599635": {
+     "first_seen": "2026-12-28T05:20:48+00:00",
+     "req": "3098122",
+     "status": "filtered"
     },
     "446721599870": {
      "first_seen": "2026-12-15T05:42:36+00:00",
@@ -134530,6 +134554,12 @@
      "first_seen": "2026-12-28T04:50:48+00:00",
      "req": "REF1701V",
      "status": "filtered"
+    },
+    "6000000001673869": {
+     "first_seen": "2026-12-28T05:20:48+00:00",
+     "jd_score": 0,
+     "req": "REF2279G",
+     "status": "filtered"
     }
    }
   },
@@ -137146,6 +137176,12 @@
      "first_seen": "2026-12-24T13:30:35+00:00",
      "req": "Hyderabad; Bangalore",
      "status": "baseline"
+    },
+    "JREQ203723": {
+     "first_seen": "2026-12-28T05:20:48+00:00",
+     "jd_score": 1,
+     "req": "Bangalore",
+     "status": "filtered"
     },
     "JREQ204220-1": {
      "first_seen": "2026-12-24T13:30:35+00:00",
