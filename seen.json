@@ -133437,6 +133437,11 @@
      "req": "See Opening ID",
      "status": "filtered"
     },
+    "8473601": {
+     "first_seen": "2026-12-28T19:00:49+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
     "8474043": {
      "first_seen": "2026-12-21T20:15:53+00:00",
      "req": "See Opening ID",
@@ -133569,6 +133574,11 @@
     },
     "8488861": {
      "first_seen": "2026-12-17T13:07:36+00:00",
+     "req": "See Opening ID",
+     "status": "filtered"
+    },
+    "8495249": {
+     "first_seen": "2026-12-28T19:00:49+00:00",
      "req": "See Opening ID",
      "status": "filtered"
     },
