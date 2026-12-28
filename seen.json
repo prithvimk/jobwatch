@@ -18280,6 +18280,12 @@
      "req": "10634418",
      "status": "filtered"
     },
+    "10634461": {
+     "first_seen": "2026-12-28T12:00:48+00:00",
+     "jd_score": 1,
+     "req": "10634461",
+     "status": "filtered"
+    },
     "10634469": {
      "first_seen": "2026-12-22T05:35:53+00:00",
      "jd_score": 0,
@@ -25610,6 +25616,12 @@
      "first_seen": "2026-12-24T04:25:54+00:00",
      "jd_score": 0,
      "req": "R-266797",
+     "status": "filtered"
+    },
+    "563877692163612": {
+     "first_seen": "2026-12-28T12:00:48+00:00",
+     "jd_score": 0,
+     "req": "R-267329",
      "status": "filtered"
     }
    }
@@ -120743,6 +120755,11 @@
      "req": "JR368679",
      "status": "filtered"
     },
+    "JR368736": {
+     "first_seen": "2026-12-28T12:00:48+00:00",
+     "req": "JR368736",
+     "status": "filtered"
+    },
     "JR368748": {
      "first_seen": "2026-11-21T20:12:36+00:00",
      "req": "JR368748",
@@ -138040,6 +138057,12 @@
      "first_seen": "2026-12-24T13:30:35+00:00",
      "req": "Hyderabad; Bangalore",
      "status": "baseline"
+    },
+    "JREQ207012": {
+     "first_seen": "2026-12-28T12:00:48+00:00",
+     "jd_score": 0,
+     "req": "Bangalore",
+     "status": "filtered"
     },
     "JREQ207096": {
      "first_seen": "2026-12-24T13:30:35+00:00",
