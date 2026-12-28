@@ -119910,6 +119910,12 @@
      "first_seen": "2026-12-28T07:40:49+00:00",
      "req": "333911",
      "status": "filtered"
+    },
+    "333912-1": {
+     "first_seen": "2026-12-28T10:40:48+00:00",
+     "jd_score": 1,
+     "req": "333912",
+     "status": "filtered"
     }
    }
   },
@@ -135212,6 +135218,11 @@
      "first_seen": "2026-12-28T08:40:48+00:00",
      "jd_score": 0,
      "req": "REF1341O",
+     "status": "filtered"
+    },
+    "6000000001674224": {
+     "first_seen": "2026-12-28T10:40:48+00:00",
+     "req": "REF3188L",
      "status": "filtered"
     }
    }
