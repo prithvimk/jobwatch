@@ -120030,6 +120030,12 @@
      "jd_score": 1,
      "req": "333912",
      "status": "filtered"
+    },
+    "333914-1": {
+     "first_seen": "2026-12-28T13:10:50+00:00",
+     "jd_score": 3,
+     "req": "333914",
+     "status": "filtered"
     }
    }
   },
@@ -143343,10 +143349,22 @@
      "req": "R-2728514",
      "status": "filtered"
     },
+    "R-2728515": {
+     "first_seen": "2026-12-28T13:10:50+00:00",
+     "jd_score": 2,
+     "req": "R-2728515",
+     "status": "filtered"
+    },
     "R-2728516": {
      "first_seen": "2026-12-28T12:30:48+00:00",
      "jd_score": 2,
      "req": "R-2728516",
+     "status": "filtered"
+    },
+    "R-2728517-1": {
+     "first_seen": "2026-12-28T13:10:50+00:00",
+     "jd_score": 2,
+     "req": "R-2728517",
      "status": "filtered"
     },
     "R-2728527": {
