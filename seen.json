@@ -64930,6 +64930,12 @@
      "req": "447850",
      "status": "filtered"
     },
+    "447854": {
+     "first_seen": "2026-12-28T04:20:48+00:00",
+     "jd_score": 0,
+     "req": "447854",
+     "status": "filtered"
+    },
     "447858": {
      "first_seen": "2026-12-01T11:12:36+00:00",
      "jd_score": 0,
@@ -145354,6 +145360,12 @@
      "first_seen": "2026-12-21T10:55:53+00:00",
      "jd_score": 0,
      "req": "R-592883",
+     "status": "filtered"
+    },
+    "R-593023": {
+     "first_seen": "2026-12-28T04:20:48+00:00",
+     "jd_score": 0,
+     "req": "R-593023",
      "status": "filtered"
     },
     "R-593025": {
