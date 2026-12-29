@@ -19,8 +19,10 @@ Rules:
   - One item per bullet, exactly as the posting lists them. Never split a bullet into several items or
     merge bullets. A requirement stated in prose counts as one item per sentence. At most 15 per list.
   - Leave out: the overall years-of-experience ask (the verdict already uses it), soft skills
-    (communication, teamwork, ownership, passion, fast learner), and work-authorization lines. A bullet
-    that is only one of these is left out; a bullet that also asks for something else is kept.
+    (communication, teamwork, ownership, passion, fast learner), work-authorization lines, and yes/no
+    conditions that are not skills or qualifications (minimum age, willingness to travel, relocate, work
+    on site, in shifts or on call, background or drug checks, a driving licence). A bullet that is only
+    one of these is left out; a bullet that also asks for something else is kept.
   - `req`: the requirement in at most 15 words, in the posting's own terms.
   - `status`: "shown" when the resume or facts clearly show it; "partial" when they show part of it or
     something close (a related tool, less of a stated duration, one of several things the bullet asks
@@ -70,7 +72,7 @@ Reply with exactly one JSON object and nothing else:
   "verdict": "IN" | "STRETCH" | "OUT",
   "location": "the allowed location named, or why none is allowed",
   "experience_asked": "e.g. '3+ years in ML' or 'not stated'",
-  "one_line": "one sentence on fit, at most 25 words",
+  "one_line": "one sentence on fit, at most 25 words; then, only if the posting states travel, shift or on-call work, a short second sentence naming it as stated",
   "required": [{{"req": "...", "status": "shown" | "partial" | "missing", "hard": true | false, "evidence": "..."}}],
   "preferred": [{{"req": "...", "status": "shown" | "partial" | "missing", "hard": false, "evidence": "..."}}],
   "out_reason": "the spec rule that excludes it, or empty if not OUT",
