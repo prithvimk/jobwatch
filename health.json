@@ -35,7 +35,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 760,
+  "fails": 761,
   "ok": false
  },
  "BNY": {
@@ -47,8 +47,10 @@
   "ok": true
  },
  "Barclays": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "failing_since": "2026-12-29T20:41:20+00:00",
+  "fails": 1,
+  "ok": false
  },
  "BlackRock": {
   "fails": 0,
@@ -99,8 +101,10 @@
   "ok": true
  },
  "Deutsche Bank": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
+  "failing_since": "2026-12-29T20:41:20+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Eightfold AI": {
   "fails": 0,
@@ -158,7 +162,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1689,
+  "fails": 1690,
   "ok": false
  },
  "HP": {
@@ -215,9 +219,9 @@
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1689,
+  "fails": 1690,
   "ok": false
  },
  "MSD": {
@@ -312,7 +316,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1689,
+  "fails": 1690,
   "ok": false
  },
  "Qualcomm": {
@@ -327,7 +331,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 1641,
+  "fails": 1642,
   "ok": false
  },
  "Roche": {
@@ -358,7 +362,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 760,
+  "fails": 761,
   "ok": false
  },
  "Shell": {
