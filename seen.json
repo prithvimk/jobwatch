@@ -138939,6 +138939,11 @@
      "req": "Bangalore",
      "status": "baseline"
     },
+    "JREQ206478-1": {
+     "first_seen": "2026-12-29T18:21:09+00:00",
+     "req": "London; Bangalore; Toronto; Gdansk",
+     "status": "filtered"
+    },
     "JREQ206541": {
      "first_seen": "2026-12-24T13:30:35+00:00",
      "req": "Bangalore",
