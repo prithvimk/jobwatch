@@ -100827,6 +100827,10 @@
      "first_seen": "2026-12-29T10:11:10+00:00",
      "jd_score": 0,
      "status": "filtered"
+    },
+    "1461547400": {
+     "first_seen": "2026-12-29T11:01:09+00:00",
+     "status": "filtered"
     }
    }
   },
@@ -136075,6 +136079,11 @@
      "first_seen": "2026-12-29T10:51:09+00:00",
      "req": "REF3027G",
      "status": "filtered"
+    },
+    "6000000001675303": {
+     "first_seen": "2026-12-29T11:01:09+00:00",
+     "req": "REF3188L",
+     "status": "filtered"
     }
    }
   },
@@ -144843,6 +144852,12 @@
      "first_seen": "2026-12-29T10:51:09+00:00",
      "jd_score": 2,
      "req": "R-2747686",
+     "status": "filtered"
+    },
+    "R-2747689": {
+     "first_seen": "2026-12-29T11:01:09+00:00",
+     "jd_score": 2,
+     "req": "R-2747689",
      "status": "filtered"
     }
    }
