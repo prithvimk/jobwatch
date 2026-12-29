@@ -73888,6 +73888,12 @@
      "req": "69097",
      "status": "filtered"
     },
+    "563774612730141": {
+     "first_seen": "2026-12-29T06:31:09+00:00",
+     "jd_score": 0,
+     "req": "69110",
+     "status": "filtered"
+    },
     "563774612730154": {
      "first_seen": "2026-12-02T14:12:37+00:00",
      "jd_score": 0,
@@ -96203,6 +96209,12 @@
      "first_seen": "2026-12-15T09:02:36+00:00",
      "jd_score": 0,
      "req": "PT-JR047780",
+     "status": "filtered"
+    },
+    "PT-JR047953": {
+     "first_seen": "2026-12-29T06:31:09+00:00",
+     "jd_score": 0,
+     "req": "PT-JR047953",
      "status": "filtered"
     },
     "PT-JR048188": {
