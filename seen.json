@@ -43709,6 +43709,12 @@
      "req": "261017870",
      "status": "filtered"
     },
+    "261018106": {
+     "first_seen": "2026-12-29T12:11:09+00:00",
+     "jd_score": 1,
+     "req": "261018106",
+     "status": "filtered"
+    },
     "261018144": {
      "first_seen": "2026-12-29T05:11:09+00:00",
      "req": "261018144",
@@ -61232,6 +61238,12 @@
     "J74176-1": {
      "first_seen": "2026-12-28T03:00:37+00:00",
      "req": "Dalian Office",
+     "status": "filtered"
+    },
+    "J74618": {
+     "first_seen": "2026-12-29T12:11:09+00:00",
+     "jd_score": 0,
+     "req": "FIL Bengaluru Office",
      "status": "filtered"
     }
    }
@@ -105705,6 +105717,11 @@
     "8505874": {
      "first_seen": "2026-12-21T09:34:49+00:00",
      "req": "REQ5549",
+     "status": "filtered"
+    },
+    "8506507": {
+     "first_seen": "2026-12-29T12:11:09+00:00",
+     "req": "REQ5535",
      "status": "filtered"
     },
     "8508640": {
