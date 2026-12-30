@@ -96799,6 +96799,12 @@
      "req": "PT-JR047780",
      "status": "filtered"
     },
+    "PT-JR047825": {
+     "first_seen": "2026-12-30T08:51:19+00:00",
+     "jd_score": 0,
+     "req": "PT-JR047825",
+     "status": "filtered"
+    },
     "PT-JR047953": {
      "first_seen": "2026-12-29T06:31:09+00:00",
      "jd_score": 0,
