@@ -139364,6 +139364,11 @@
      "first_seen": "2026-12-22T05:45:54+00:00",
      "req": "221208",
      "status": "alerted"
+    },
+    "221213": {
+     "first_seen": "2026-12-30T15:51:33+00:00",
+     "req": "221213",
+     "status": "filtered"
     }
    }
   },
@@ -143134,6 +143139,24 @@
     "REF092081W": {
      "first_seen": "2026-12-28T17:10:48+00:00",
      "req": "REF092081W",
+     "status": "filtered"
+    },
+    "REF092108W": {
+     "first_seen": "2026-12-30T15:51:33+00:00",
+     "jd_score": 0,
+     "req": "REF092108W",
+     "status": "filtered"
+    },
+    "REF092112W": {
+     "first_seen": "2026-12-30T15:51:33+00:00",
+     "jd_score": 0,
+     "req": "REF092112W",
+     "status": "filtered"
+    },
+    "REF092115W": {
+     "first_seen": "2026-12-30T15:51:33+00:00",
+     "jd_score": 0,
+     "req": "REF092115W",
      "status": "filtered"
     },
     "REF092125W": {
