@@ -35,7 +35,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 961,
+  "fails": 962,
   "ok": false
  },
  "BNY": {
@@ -156,9 +156,9 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1890,
+  "fails": 1891,
   "ok": false
  },
  "HP": {
@@ -215,9 +215,9 @@
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1890,
+  "fails": 1891,
   "ok": false
  },
  "MSD": {
@@ -312,7 +312,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1890,
+  "fails": 1891,
   "ok": false
  },
  "Qualcomm": {
@@ -327,7 +327,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 1842,
+  "fails": 1843,
   "ok": false
  },
  "Roche": {
@@ -358,7 +358,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 961,
+  "fails": 962,
   "ok": false
  },
  "Shell": {
@@ -430,10 +430,8 @@
   "ok": true
  },
  "Workday": {
-  "error": "WorkdayError: HTTP 500 from https://workday.wd5.myworkdayjobs.com",
-  "failing_since": "2026-12-31T06:01:34+00:00",
-  "fails": 1,
-  "ok": false
+  "fails": 0,
+  "ok": true
  },
  "WorldQuant": {
   "fails": 0,
