@@ -19319,6 +19319,78 @@
      "req": "10639715",
      "status": "screened"
     },
+    "10639791": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639791",
+     "status": "filtered"
+    },
+    "10639792": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639792",
+     "status": "filtered"
+    },
+    "10639793": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639793",
+     "status": "filtered"
+    },
+    "10639794": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639794",
+     "status": "filtered"
+    },
+    "10639795": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639795",
+     "status": "filtered"
+    },
+    "10639796": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639796",
+     "status": "filtered"
+    },
+    "10639797": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639797",
+     "status": "filtered"
+    },
+    "10639798": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639798",
+     "status": "filtered"
+    },
+    "10639800": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639800",
+     "status": "filtered"
+    },
+    "10639801": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639801",
+     "status": "filtered"
+    },
+    "10639802": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639802",
+     "status": "filtered"
+    },
+    "10639803": {
+     "first_seen": "2026-12-31T02:21:35+00:00",
+     "jd_score": 0,
+     "req": "10639803",
+     "status": "filtered"
+    },
     "3104755": {
      "first_seen": "2026-11-21T17:06:02+00:00",
      "req": "3104755",
