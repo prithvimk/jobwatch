@@ -35,7 +35,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 963,
+  "fails": 964,
   "ok": false
  },
  "BNY": {
@@ -158,7 +158,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1892,
+  "fails": 1893,
   "ok": false
  },
  "HP": {
@@ -217,7 +217,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1892,
+  "fails": 1893,
   "ok": false
  },
  "MSD": {
@@ -312,7 +312,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 1892,
+  "fails": 1893,
   "ok": false
  },
  "Qualcomm": {
@@ -327,7 +327,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 1844,
+  "fails": 1845,
   "ok": false
  },
  "Roche": {
@@ -358,7 +358,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 963,
+  "fails": 964,
   "ok": false
  },
  "Shell": {
