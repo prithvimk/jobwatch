@@ -20,12 +20,16 @@
   "ok": true
  },
  "Amgen": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://amgen.wd1.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Apollo": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://athene.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "AstraZeneca": {
   "fails": 0,
@@ -35,7 +39,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 1254,
+  "fails": 1255,
   "ok": false
  },
  "BNY": {
@@ -55,12 +59,16 @@
   "ok": true
  },
  "Blackstone": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Bristol Myers Squibb": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://bristolmyerssquibb.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Capital One": {
   "fails": 0,
@@ -75,8 +83,10 @@
   "ok": true
  },
  "Citi": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Cloudflare": {
   "fails": 0,
@@ -119,24 +129,32 @@
   "ok": true
  },
  "Fidelity International": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Franklin Templeton": {
   "fails": 0,
   "ok": true
  },
  "GE HealthCare": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GE Vernova": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "GSK": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://gsk.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Glance": {
   "fails": 0,
@@ -158,16 +176,20 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2183,
+  "fails": 2184,
   "ok": false
  },
  "HP": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://hp.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "HPE": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://hpe.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "HSBC": {
   "fails": 0,
@@ -194,39 +216,49 @@
   "ok": true
  },
  "Invesco": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "JPMC": {
   "fails": 0,
   "ok": true
  },
  "Johnson & Johnson": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://jj.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "LSEG": {
   "fails": 0,
   "ok": true
  },
  "Lowe's": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2183,
+  "fails": 2184,
   "ok": false
  },
  "MSD": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://msd.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Maersk": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Mastercard": {
   "fails": 0,
@@ -257,8 +289,10 @@
   "ok": true
  },
  "Morningstar": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "NVIDIA": {
   "fails": 0,
@@ -269,20 +303,26 @@
   "ok": true
  },
  "Nike": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30001 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Nomura": {
   "fails": 0,
   "ok": true
  },
  "Northern Trust": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://ntrs.wd1.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Novartis": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Okta": {
   "fails": 0,
@@ -293,16 +333,20 @@
   "ok": true
  },
  "P&G": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://pg.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "PayPal": {
   "fails": 0,
   "ok": true
  },
  "Pfizer": {
-  "fails": 0,
-  "ok": true
+  "error": "Timeout: curl: (28) Operation timed out after 30000 milliseconds with 0 bytes received.",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Point72": {
   "fails": 0,
@@ -312,7 +356,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2183,
+  "fails": 2184,
   "ok": false
  },
  "Qualcomm": {
@@ -327,12 +371,14 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 2135,
+  "fails": 2136,
   "ok": false
  },
  "Roche": {
-  "fails": 0,
-  "ok": true
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Rubrik": {
   "fails": 0,
@@ -347,8 +393,10 @@
   "ok": true
  },
  "Sanofi": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://sanofi.wd3.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Sarvam": {
   "fails": 0,
@@ -358,7 +406,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 1254,
+  "fails": 1255,
   "ok": false
  },
  "Shell": {
@@ -394,16 +442,20 @@
   "ok": true
  },
  "Target": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://target.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Teradata": {
   "fails": 0,
   "ok": true
  },
  "Thomson Reuters": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://thomsonreuters.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Twilio": {
   "fails": 0,
@@ -414,8 +466,10 @@
   "ok": true
  },
  "Vanguard": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 500 from https://vanguard.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Visa": {
   "fails": 0,
@@ -430,8 +484,10 @@
   "ok": true
  },
  "Workday": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 503 from https://workday.wd5.myworkdayjobs.com",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "WorldQuant": {
   "fails": 0,
