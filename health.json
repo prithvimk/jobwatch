@@ -35,7 +35,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 1245,
+  "fails": 1246,
   "ok": false
  },
  "BNY": {
@@ -115,8 +115,10 @@
   "ok": true
  },
  "FactSet": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 504 from https://factset.wd108.myworkdayjobs.com",
+  "failing_since": "2027-01-02T05:31:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Fidelity International": {
   "fails": 0,
@@ -156,9 +158,9 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2174,
+  "fails": 2175,
   "ok": false
  },
  "HP": {
@@ -217,7 +219,7 @@
   "alerted": true,
   "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2174,
+  "fails": 2175,
   "ok": false
  },
  "MSD": {
@@ -312,7 +314,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2174,
+  "fails": 2175,
   "ok": false
  },
  "Qualcomm": {
@@ -327,7 +329,7 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 2126,
+  "fails": 2127,
   "ok": false
  },
  "Roche": {
@@ -343,8 +345,10 @@
   "ok": true
  },
  "Salesforce": {
-  "fails": 0,
-  "ok": true
+  "error": "WorkdayError: HTTP 502 from https://salesforce.wd12.myworkdayjobs.com",
+  "failing_since": "2027-01-02T05:31:34+00:00",
+  "fails": 1,
+  "ok": false
  },
  "Sanofi": {
   "fails": 0,
@@ -358,7 +362,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 1245,
+  "fails": 1246,
   "ok": false
  },
  "Shell": {
