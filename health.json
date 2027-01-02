@@ -4,9 +4,9 @@
   "ok": true
  },
  "Adobe": {
-  "error": "WorkdayError: HTTP 500 from https://adobe.wd5.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "AlphaGrep": {
@@ -22,15 +22,17 @@
   "ok": true
  },
  "Amgen": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Apollo": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "AstraZeneca": {
@@ -41,7 +43,7 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 38 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 1256,
+  "fails": 1257,
   "ok": false
  },
  "BNY": {
@@ -51,31 +53,33 @@
  "Bank of America": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Barclays": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "BlackRock": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Blackstone": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Bristol Myers Squibb": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Capital One": {
@@ -89,13 +93,14 @@
  "Cisco": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Citi": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Cloudflare": {
@@ -119,9 +124,9 @@
   "ok": true
  },
  "Deutsche Bank": {
-  "error": "WorkdayError: HTTP 500 from https://db.wd3.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Eightfold AI": {
@@ -141,9 +146,10 @@
   "ok": true
  },
  "Fidelity International": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Franklin Templeton": {
@@ -151,21 +157,24 @@
   "ok": true
  },
  "GE HealthCare": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "GE Vernova": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "GSK": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Glance": {
@@ -186,21 +195,23 @@
  },
  "HERE": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timeout after 10000 ms.",
+  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2185,
+  "fails": 2186,
   "ok": false
  },
  "HP": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "HPE": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "HSBC": {
@@ -220,9 +231,9 @@
   "ok": true
  },
  "Intel": {
-  "error": "WorkdayError: HTTP 500 from https://intel.wd1.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Intuit": {
@@ -230,9 +241,10 @@
   "ok": true
  },
  "Invesco": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "JPMC": {
@@ -240,46 +252,50 @@
   "ok": true
  },
  "Johnson & Johnson": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "LSEG": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Lowe's": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "MSCI": {
   "alerted": true,
-  "error": "Timeout: curl: (28) Connection timed out after 10000 milliseconds.",
+  "error": "Timeout: curl: (28) Connection timed out after 10001 milliseconds.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2185,
+  "fails": 2186,
   "ok": false
  },
  "MSD": {
-  "error": "WorkdayError: HTTP 500 from https://msd.wd5.myworkdayjobs.com",
+  "alerted": true,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Maersk": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Mastercard": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Meesho": {
@@ -305,19 +321,20 @@
  "Morgan Stanley": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
-  "ok": false
- },
- "Morningstar": {
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-  "failing_since": "2027-01-02T07:01:34+00:00",
   "fails": 2,
   "ok": false
  },
+ "Morningstar": {
+  "alerted": true,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "failing_since": "2027-01-02T07:01:34+00:00",
+  "fails": 3,
+  "ok": false
+ },
  "NVIDIA": {
-  "error": "WorkdayError: HTTP 500 from https://nvidia.wd5.myworkdayjobs.com",
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Netomi": {
@@ -325,9 +342,10 @@
   "ok": true
  },
  "Nike": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Nomura": {
@@ -335,15 +353,17 @@
   "ok": true
  },
  "Northern Trust": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Novartis": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Okta": {
@@ -355,21 +375,23 @@
   "ok": true
  },
  "P&G": {
-  "error": "WorkdayError: HTTP 500 from https://pg.wd5.myworkdayjobs.com",
+  "alerted": true,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "PayPal": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Pfizer": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Point72": {
@@ -380,7 +402,7 @@
   "alerted": true,
   "error": "CertificateVerifyError: curl: (60) SSL: no alternative certificate subject name matches target hostname 'careers.principal.com'.",
   "failing_since": "2026-12-17T16:12:36+00:00",
-  "fails": 2185,
+  "fails": 2186,
   "ok": false
  },
  "Qualcomm": {
@@ -395,13 +417,14 @@
   "alerted": true,
   "error": "HTTPError: HTTP Error 403: ",
   "failing_since": "2026-12-18T00:17:36+00:00",
-  "fails": 2137,
+  "fails": 2138,
   "ok": false
  },
  "Roche": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Rubrik": {
@@ -411,7 +434,7 @@
  "S&P Global": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Salesforce": {
@@ -419,9 +442,10 @@
   "ok": true
  },
  "Sanofi": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Sarvam": {
@@ -432,13 +456,13 @@
   "alerted": true,
   "error": "RuntimeError: list is empty, but 91 postings were seen before",
   "failing_since": "2026-12-24T14:00:35+00:00",
-  "fails": 1256,
+  "fails": 1257,
   "ok": false
  },
  "Shell": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Sigmoid": {
@@ -456,7 +480,7 @@
  "State Street": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Stripe": {
@@ -472,9 +496,10 @@
   "ok": true
  },
  "Target": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Teradata": {
@@ -482,9 +507,10 @@
   "ok": true
  },
  "Thomson Reuters": {
-  "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+  "alerted": true,
+  "error": "WorkdayError: HTTP 500 from https://thomsonreuters.wd5.myworkdayjobs.com",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Twilio": {
@@ -496,15 +522,16 @@
   "ok": true
  },
  "Vanguard": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "Visa": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Walmart Global Tech": {
@@ -514,13 +541,14 @@
  "Wells Fargo": {
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:13:16+00:00",
-  "fails": 1,
+  "fails": 2,
   "ok": false
  },
  "Workday": {
+  "alerted": true,
   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
   "failing_since": "2027-01-02T07:01:34+00:00",
-  "fails": 2,
+  "fails": 3,
   "ok": false
  },
  "WorldQuant": {
